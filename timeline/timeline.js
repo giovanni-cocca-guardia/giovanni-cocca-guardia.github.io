@@ -4,10 +4,10 @@
   if(!root)return;
   const all=(key,parent=root)=>Array.from(parent.querySelectorAll(key));
   const one=(key,parent=root)=>parent.querySelector(key);
-  const track=one('.mt-track'), ruler=one('.mt-ruler'), cards=all('.mt-slide'), dates=all('[data-point]'), filters=all('[data-filter]');
+  const track=one('.mt-track'), ruler=one('.mt-ruler'), cards=all('.mt-slide'), dates=all('[data-point]');
   const groups=all('li',ruler);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let order=cards.map((_,i)=>i),current=0,waiting=null;
+  let current=0,waiting=null;
   const pad=n=>String(n).padStart(2,'0');
   const leftOf=i=>cards[i].offsetLeft;
   function alignMarker(i,instant){
@@ -15,28 +15,25 @@
     if(ruler.scrollWidth<=ruler.clientWidth+1)return;
     const count=Math.max(1,Math.round(b.width/a.width));
     const anchor=Math.floor((count-1)/2);
-    const visible=groups.filter(g=>!g.hidden);
-    const index=visible.indexOf(dates[i].parentElement);
-    const target=Math.min(visible.length-count,Math.max(0,index-anchor))*a.width;
+    const index=groups.indexOf(dates[i].parentElement);
+    const target=Math.min(groups.length-count,Math.max(0,index-anchor))*a.width;
     if(Math.abs(ruler.scrollLeft-target)>1)ruler.scrollTo({left:target,behavior:instant||motion.matches?'instant':'smooth'});
   }
   function mark(i,instant=false){
     current=i;
-    const pos=order.indexOf(i);
     dates.forEach((button,j)=>{
       if(i===j)button.setAttribute('aria-current','step');
       else button.removeAttribute('aria-current');
       cards[j].inert=i!==j;
     });
-    const visible=groups.filter(g=>!g.hidden);
-    const active=visible.indexOf(dates[i].parentElement);
-    visible.forEach((group,k)=>{
+    const active=groups.indexOf(dates[i].parentElement);
+    groups.forEach((group,k)=>{
       group.classList.toggle('mt-first',k===0);
-      group.classList.toggle('mt-last',k===visible.length-1);
+      group.classList.toggle('mt-last',k===groups.length-1);
       group.classList.toggle('mt-past',k<active);
     });
-    one('.mt-count').innerHTML='<strong>'+pad(pos+1)+'</strong> / '+pad(order.length);
-    one('.mt-status').textContent=(pos+1)+' of '+order.length+'. '+dates[i].getAttribute('aria-label');
+    one('.mt-count').innerHTML='<strong>'+pad(i+1)+'</strong> / '+pad(cards.length);
+    one('.mt-status').textContent=(i+1)+' of '+cards.length+'. '+dates[i].getAttribute('aria-label');
     alignMarker(i,instant);
   }
   function zoom(card,open,figure){
@@ -60,9 +57,9 @@
     }else{art.removeAttribute('tabindex');}
   }
   function go(i,immediate=false){
-    if(!order.includes(i))return;
+    if(!cards[i])return;
     if(i!==current)zoom(cards[current],false);
-    const fast=immediate||motion.matches||Math.abs(order.indexOf(current)-order.indexOf(i))!==1;
+    const fast=immediate||motion.matches||Math.abs(current-i)!==1;
     const delta=Math.abs(track.scrollLeft-leftOf(i));
     waiting=!fast&&delta>1?i:null;
     mark(i,fast);
@@ -92,38 +89,23 @@
     if(!start.active)return;
     const distance=start.x-e.clientX;
     const delta=Math.abs(distance)>44?Math.sign(distance):0;
-    const next=Math.max(0,Math.min(order.length-1,order.indexOf(start.index)+delta));
+    const next=Math.max(0,Math.min(cards.length-1,start.index+delta));
     track.classList.remove('mt-drag');
     suppress=true;setTimeout(()=>{suppress=false},0);
-    go(order[next]);
+    go(next);
   }
   track.addEventListener('pointerup',finishDrag);
   track.addEventListener('pointercancel',finishDrag);
   track.addEventListener('click',e=>{if(suppress){e.stopPropagation();e.preventDefault();} },true);
   function step(n) {
-    const k=order.indexOf(current)+n;
-    go(order[(k+order.length)%order.length]);
-  }
-  function mode(key){
-    filters.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.filter===key)));
-    order=[];
-    cards.forEach((card,i)=>{
-      const include=key==='all'||card.dataset.kind===key;
-      dates[i].hidden=card.hidden=!include;
-      if(include)order.push(i);
-    });
-    groups.forEach(group=>group.hidden=!one('button:not([hidden])',group));
-    root.classList.toggle('mt-only',order.length===1);
-    one('.mt-next').disabled=one('.mt-prev').disabled=order.length===1;
-    go(order.includes(current)?current:order[0],true);
+    go((current+n+cards.length)%cards.length);
   }
   dates.forEach((btn,i)=>btn.addEventListener('click',()=>go(i)));
-  filters.forEach(btn=>btn.addEventListener('click',()=>mode(btn.dataset.filter)));
   one('.mt-prev').addEventListener('click',()=>step(-1));
   one('.mt-next').addEventListener('click',()=>step(1));
   function settle(){
     if(drag?.active)return;
-    const nearest=order.reduce((best,i)=>Math.abs(leftOf(i)-track.scrollLeft)<Math.abs(leftOf(best)-track.scrollLeft)?i:best);
+    const nearest=cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-track.scrollLeft)<Math.abs(leftOf(best)-track.scrollLeft)?i:best,0);
     if(waiting!==null){
       if(Math.abs(leftOf(waiting)-track.scrollLeft)>1)return;
       waiting=null;
@@ -146,10 +128,10 @@
       zoom(cards[current],false);
       return;
     }
-    if(order.length===1||e.target.closest('.mt-expanded .mp-art'))return;
+    if(e.target.closest('.mt-expanded .mp-art'))return;
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
     e.preventDefault();
-    if(e.key==='Home'||e.key==='End')go(e.key==='Home'?order[0]:order.at(-1));
+    if(e.key==='Home'||e.key==='End')go(e.key==='Home'?0:cards.length-1);
     else step(e.key==='ArrowLeft'?-1:1);
     if(e.target.closest('[data-point],article'))dates[current].focus({preventScroll:true});
   });
@@ -184,7 +166,7 @@
   function locate(){
     const key=location.hash.slice(1);
     const i=cards.findIndex(c=>c.id===key);
-    if(i>=0){if(!order.includes(i))mode('all');go(i,true);}
+    if(i>=0)go(i,true);
     if(i>=0||key==='timeline'||key==='gallery')root.scrollIntoView({block:'start',behavior:'instant'});
   }
   go(0,true);

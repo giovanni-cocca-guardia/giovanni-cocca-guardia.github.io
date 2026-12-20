@@ -1,12 +1,11 @@
 /* Horizontal research timeline */
 header {background:white}
 #timeline {background:rgba(255,255,255,.975);padding:clamp(27px,3vw,45px) 0 clamp(24px,2.5vw,38px);border-top:1px solid var(--line);--green:#006c78;--sky:#e5f2f2;--slate:#52656f;--hair:#d7e1e4;--frame:clamp(292px,28vw,355px)}
-#timeline [hidden] {display:none!important}
 #timeline button {appearance:none;cursor:pointer;border:none;padding:0;background:none;color:inherit;font:inherit;text-align:center;-webkit-tap-highlight-color:transparent}
 #timeline :is(button,input):focus-visible,#timeline:focus-visible {outline:2px solid #b06902;outline-offset:2px}
 #timeline img {display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
 #timeline figure,#timeline ol,#timeline li {margin:0;padding:0}
-.mt-heading,.mt-controls,.mt-filter {display:flex;align-items:center}
+.mt-heading,.mt-controls {display:flex;align-items:center}
 .mt-heading {gap:24px}
 #mt-title {margin-right:auto;font:400 clamp(2rem,3.2vw,2.72rem)/1.1 Georgia,serif;letter-spacing:-.037em}
 .mt-controls {gap:8px}
@@ -14,10 +13,6 @@ header {background:white}
 .mt-count strong {color:var(--green)}
 #timeline .mt-controls button,#timeline .mt-zoom {display:grid;place-items:center;width:42px;height:42px;border:1px solid #afc5c8;border-radius:50%;color:var(--ink);flex:none}
 #timeline .mt-controls button:hover {color:white;background:var(--green);border-color:var(--green)}
-.mt-filter {border-radius:6px;background:#f2f6f7;padding:3px;gap:2px}
-#timeline .mt-filter button {border-radius:4px;padding:8px 15px;font-size:.87rem;line-height:1.4;font-weight:580;color:#42606b}
-#timeline .mt-filter [aria-pressed=true] {background:var(--green);color:white}
-#timeline .mt-filter button[aria-pressed=false]:hover {background:#dfebee}
 .mt-ruler {margin:24px 0 26px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
 .mt-ruler::-webkit-scrollbar,.mt-track::-webkit-scrollbar {display:none}
 #timeline ol {list-style:none;display:flex;isolation:isolate;position:relative}
@@ -67,10 +62,8 @@ header {background:white}
  #timeline {padding:21px 0;--frame:clamp(202px,57vw,298px)}
  .mt-heading {display:grid;grid-template-columns:1fr auto;gap:10px}
  #mt-title {font-size:clamp(1.51rem,6.5vw,1.95rem)}
- .mt-filter {grid-area:2/1/3/3;justify-self:start}
  .mt-controls {grid-area:1/2;gap:5px}
  #timeline .mt-controls button {width:36px;height:36px}
- #timeline .mt-filter button {font-size:.79rem;padding:6px 14px}
  .mt-ruler {margin:9px 0 8px}
  #timeline li {flex-basis:88px}
  #timeline li button {gap:6px;grid-template-rows:18px 14px 18px}
@@ -114,8 +107,6 @@ header {background:white}
 .mp-heading {margin-right:auto}
 .mp-heading p {color:var(--green);margin:0 0 5px;font-size:.71rem;text-transform:uppercase;letter-spacing:.155em;font-weight:700;line-height:1.35}
 #timeline .mt-controls button:disabled {cursor:default;opacity:.38;color:var(--ink);background:white;border-color:var(--hair)}
-#timeline.mt-only .mt-controls,#timeline.mt-only .mt-ruler {display:none}
-#timeline.mt-only .mt-track {margin-top:24px}
 .mt-ruler {margin:18px 0 21px}
 .mt-view {--mp-height:clamp(424px,49vh,488px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);gap:1px;height:var(--mp-height);position:relative;isolation:isolate;background:var(--hair);padding:1px;border-radius:5px;overflow:hidden;align-self:center}
 .mp-tile {display:grid;min-width:0;min-height:0;grid-template-rows:34px minmax(0,1fr);grid-template-columns:minmax(0,1fr);background:white;overflow:hidden}
@@ -292,17 +283,17 @@ header {background:white}
 }
 /* Two later qualifications share their column with the related conference. */
 .mt-degree {display:none}
-#timeline li button:not([hidden]) + button {display:flex;align-items:center;justify-content:center;width:100%;padding:2px 0 5px}
-#timeline li button:not([hidden]) + button > :not(.mt-degree) {display:none}
-#timeline li button:not([hidden]) + button .mt-degree {display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 7px;border-radius:5px;background:#ecf5f5;color:#185d66;font-size:.715rem;font-weight:575;line-height:1.2;white-space:nowrap}
+#timeline li button + button {display:flex;align-items:center;justify-content:center;width:100%;padding:2px 0 5px}
+#timeline li button + button > :not(.mt-degree) {display:none}
+#timeline li button + button .mt-degree {display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 7px;border-radius:5px;background:#ecf5f5;color:#185d66;font-size:.715rem;font-weight:575;line-height:1.2;white-space:nowrap}
 #timeline .mt-degree span:last-child {font-variant-numeric:tabular-nums;font-size:.69rem;font-weight:500}
-#timeline li button:not([hidden]) + button:is(:hover,[aria-current]) .mt-degree {background:var(--green);color:white}
+#timeline li button + button:is(:hover,[aria-current]) .mt-degree {background:var(--green);color:white}
 #timeline li:has(button+button[aria-current]) .mt-dot {background:var(--green);border-color:var(--green);box-shadow:0 0 0 3px white,0 0 0 5px #66aaa7}
 #timeline button[data-kind=education] .mt-dot {border-radius:3px}
 #timeline .mt-ruler {margin:12px 0 13px}
-@container (min-width:1031px){#timeline li button:not([hidden]) + button .mt-degree {font-size:.68rem;padding-inline:5px;gap:4px}}
+@container (min-width:1031px){#timeline li button + button .mt-degree {font-size:.68rem;padding-inline:5px;gap:4px}}
 @container (max-width:1000px){
- #timeline li button:not([hidden]) + button .mt-degree {gap:3px;padding:5px;font-size:.68rem}
+ #timeline li button + button .mt-degree {gap:3px;padding:5px;font-size:.68rem}
  .mt-degree svg {width:14px}
 }
 @container (max-width:800px) {
@@ -311,22 +302,19 @@ header {background:white}
 }
 @media(max-width:960px) {
  .mt-heading {gap:10px}
- #timeline .mt-filter button {padding-inline:10px}
  .mt-venue {font-size:.75rem}
  .mp-phd .mp-art {padding:7px}
 }
 @media(max-width:760px) {
  #timeline .mt-ruler {margin:8px 0 7px}
  .mt-venue {font-size:clamp(.68rem,2.65vw,.74rem)}
- #timeline li button:not([hidden]) + button .mt-degree {font-size:.625rem;gap:3px;padding:5px 3px}
- #timeline li button:not([hidden]) + button {padding:0 0 3px}
- #timeline .mt-filter button {font-size:clamp(.71rem,3.14vw,.79rem);padding:7px clamp(7px,2.47vw,12px)}
+ #timeline li button + button .mt-degree {font-size:.625rem;gap:3px;padding:5px 3px}
+ #timeline li button + button {padding:0 0 3px}
 
  :is(.mp-undergraduate,.mp-masters,.mp-phd) .mp-selected.mp-still .mp-photo {width:100%;height:100%}
  :is(.mp-undergraduate,.mp-masters,.mp-phd) .mp-selected.mp-still img {height:100%}
 }
 @media(max-width:365px){
- #timeline .mt-filter button {padding-inline:6px}
  #timeline .mt-venue {font-size:.66rem}
 }
 
@@ -340,7 +328,7 @@ header {background:white}
 .mt-copy:has(h3[data-length=long]) .mt-reference {margin-top:14px}
 .mt-degree > span {white-space:normal}
 @container (max-width:1030px) {
- #timeline li button:not([hidden]) + button .mt-degree {display:grid;gap:1px;grid-template-rows:auto auto;padding:3px 5px}
+ #timeline li button + button .mt-degree {display:grid;gap:1px;grid-template-rows:auto auto;padding:3px 5px}
  #timeline .mt-degree svg {display:none}
 }
 @container (max-width:395px) {
