@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giovanni-cocca-guardia.github.io/sitemap.xml

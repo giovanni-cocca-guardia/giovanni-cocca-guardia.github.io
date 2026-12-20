@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giovanni Cocca-Guardia | Electrical Engineering &amp; AI at PUCV</title>
+<meta name="description" content="Giovanni Cocca-Guardia is a PhD candidate in Electrical Engineering at PUCV, Chile. His research spans AI, remote sensing and computer vision.">
+<meta name="author" content="Giovanni Cocca-Guardia">
+<link rel="canonical" href="https://giovanni-cocca-guardia.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://giovanni-cocca-guardia.github.io/">
+<meta property="og:title" content="Giovanni Cocca-Guardia | Electrical Engineering &amp; AI at PUCV">
+<meta property="og:description" content="Giovanni Cocca-Guardia is a PhD candidate in Electrical Engineering at PUCV, Chile. His research spans AI, remote sensing and computer vision.">
+<meta property="og:image" content="https://giovanni-cocca-guardia.github.io/giovanni-cocca-guardia.jpg">
+<meta property="og:image:alt" content="Portrait of Giovanni Cocca-Guardia">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://giovanni-cocca-guardia.github.io/",
+  "name": "Giovanni Cocca-Guardia",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://giovanni-cocca-guardia.github.io/#person",
+    "name": "Giovanni Cocca-Guardia",
+    "alternateName": "Giovanni Cocca Guardia",
+    "givenName": "Giovanni",
+    "familyName": "Cocca-Guardia",
+    "url": "https://giovanni-cocca-guardia.github.io/",
+    "image": "https://giovanni-cocca-guardia.github.io/giovanni-cocca-guardia.jpg",
+    "jobTitle": "PhD Candidate in Electrical Engineering",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Pontificia Universidad Católica de Valparaíso",
+      "alternateName": "PUCV"
+    },
+    "sameAs": [
+      "https://orcid.org/0009-0006-4962-0659",
+      "https://scholar.google.com/citations?user=Te23tr8AAAAJ",
+      "https://www.linkedin.com/in/alfergar-lk",
+      "https://github.com/Templariem",
+      "https://www.researchgate.net/profile/Giovanni-Cocca-Guardia"
+    ]
+  }
+}
+</script>
+<meta name="theme-color" content="#132e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23132e3a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='36' fill='white'%3EG%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root {
+  --ink: #172f3b;
+  --muted: #50616b;
+  --accent: #006c78;
+  --line: #d9e1e5;
+  --paper: #fff;
+  --wash: #f2f6f8;
+  --section-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: #003e48; }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid #cc7500;
+  outline-offset: 5px;
+}
+.skip {
+  position: absolute;
+  top: -80px;
+  left: 20px;
+  background: white;
+  padding: 10px;
+  z-index: 10;
+}
+.skip:focus { top: 8px; }
+.wrap { max-width: 1160px; margin: auto; padding: 0 40px; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.wordmark {
+  font-weight: 750;
+  letter-spacing: 0;
+  font-size: .9375rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+nav { display: flex; gap: 6px 27px; flex-wrap: wrap; }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  column-gap: 75px;
+  row-gap: 0;
+  grid-template-areas: "fields portrait" "copy portrait";
+  grid-template-rows: min-content auto;
+  padding: 78px 0 66px;
+  align-items: center;
+}
+.hero > .hero-fields { grid-area: fields; }
+.hero > .portrait { grid-area: portrait; }
+.hero > .hero-copy { grid-area: copy; }
+.hero-copy, .entry > div, .pub > div, .split > * { min-width: 0; }
+.eyebrow {
+  font-size: .8125rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+h1 {
+  font-size: clamp(2.7rem, 5.4vw, 4.5rem);
+  line-height: 1.08;
+  margin: 0 0 25px;
+  overflow-wrap: anywhere;
+}
+h1 span { display: block; }
+.role { font-size: 1.1875rem; margin: 0 0 8px; font-weight: 600; }
+.intro { max-width: 620px; color: var(--muted); font-size: 1.0625rem; }
+.intro p { margin: 0 0 1rem; }
+.intro p:last-child { margin-bottom: 0; }
+.portrait { margin: 0; }
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 354px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--wash);
+}
+.portrait figcaption {
+  margin-top: 1rem;
+  padding: .15rem 0 .15rem .85rem;
+  border-left: 2px solid var(--accent);
+  line-height: 1.5;
+}
+.portrait-credentials .degree-name {
+  display: block;
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.portrait-credentials .degree-detail {
+  display: block;
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .875rem;
+  text-wrap: pretty;
+}
+.links { display: flex; gap: 10px 22px; flex-wrap: wrap; margin-top: 25px; }
+.links a { font-size: .9375rem; font-weight: 600; }
+.button {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  border-radius: 3px;
+  padding: 10px 18px;
+  text-decoration: none;
+  font-size: .9375rem;
+  font-weight: 600;
+  margin-top: 24px;
+}
+.button:hover { background: var(--accent); color: white; }
+section { padding: 4rem 0; border-bottom: 1px solid var(--line); }
+h2 { font-size: var(--section-size); line-height: 1.25; margin: 0; }
+.section-head { margin-bottom: 2rem; break-after: avoid; }
+/* Keep the number aligned with the first line, including wrapped headings. */
+.section-head h2 {
+  display: grid;
+  grid-template-columns: 1.1ch minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: .65em;
+}
+.section-number {
+  color: var(--accent);
+  font: inherit;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.section-title { min-width: 0; overflow-wrap: anywhere; }
+.pub {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 20px;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.pub:first-of-type { border-top: 0; padding-top: 0; }
+.pub:last-child { padding-bottom: 0; }
+.year {
+  font-size: .9375rem;
+  color: var(--muted);
+  padding-top: .1rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+h3 { font-size: 1.125rem; line-height: 1.5; margin: 0 0 .5rem; font-weight: 650; }
+.pub h3 a { color: var(--ink); text-decoration: none; }
+.pub h3 a:hover { color: var(--accent); text-decoration: underline; }
+.authors { font-size: .9375rem; color: var(--muted); margin: 0 0 .5rem; }
+.venue { font-size: .9375rem; margin: 0; }
+.doi { font-size: .875rem; display: inline-block; margin-top: .6rem; overflow-wrap: anywhere; }
+.entry {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  gap: 25px;
+  margin-bottom: 2rem;
+}
+.entry:last-child { margin-bottom: 0; }
+.entry p { margin: .25rem 0; color: var(--muted); }
+.entry .org { color: var(--accent); font-size: .9375rem; }
+.entry .detail { font-size: .9375rem; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 45px; }
+.split .entry { display: block; }
+.split .year { margin-bottom: .4rem; }
+.tool { background: var(--wash); padding: 28px; border-top: 3px solid var(--accent); }
+.tool p { color: var(--muted); }
+.tool .eyebrow { color: var(--accent); margin-top: 0; }
+.tool .links { margin-top: 16px; }
+.minor-list { margin: 0; padding: 0; list-style: none; }
+.minor-list li { padding: 1rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+.minor-list li:first-child { border-top: 0; padding-top: 0; }
+.minor-list li:last-child { padding-bottom: 0; }
+.minor-list strong { color: var(--ink); }
+.tag {
+  font-size: .8125rem;
+  display: inline-block;
+  background: #e8f1f3;
+  color: #24525b;
+  padding: 1px 7px;
+  margin-left: 7px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.contact { padding: 52px 0; background: var(--ink); color: white; }
+.contact .wrap { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+.contact h2 { font-size: 1.8125rem; margin-bottom: 8px; }
+.contact a { color: #c0e8ee; overflow-wrap: anywhere; }
+.contact p { margin: 0; color: #c8d6dc; font-size: .9375rem; }
+footer { padding: 22px 0; color: var(--muted); font-size: .875rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+@media (max-width: 850px) {
+  .wrap { padding: 0 25px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 230px; column-gap: 35px; padding: 50px 0; }
+  .portrait img { height: 290px; }
+  nav { column-gap: 15px; }
+  .split { gap: 28px; }
+  h1 { font-size: 3.1rem; }
+}
+@media (max-width: 620px) {
+  html { scroll-padding-top: 1.5rem; }
+  .wrap { padding: 0 22px; }
+  header { position: static; }
+  .header-inner { align-items: flex-start; flex-direction: column; gap: 6px; padding: 14px 0; }
+  nav { gap: 0 19px; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fields" "portrait" "copy"; grid-template-rows: auto; gap: 24px; padding: 38px 0; }
+  .hero > .hero-fields { margin-bottom: 0; }
+  .portrait { max-width: 180px; }
+  .portrait img { height: 190px; }
+  h1 { font-size: clamp(2.25rem, 8vw, 2.8rem); }
+  .role { font-size: 1.0625rem; }
+  section { padding: 2.75rem 0; }
+  .section-head { margin-bottom: 1.5rem; }
+  .section-head h2 { column-gap: .5em; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .pub { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .contact .wrap, footer .wrap { flex-direction: column; align-items: flex-start; }
+  .tool { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  header, .button, .skip { display: none; }
+  .wrap { max-width: none; padding: 0; }
+  .hero { padding: 10px 0; grid-template-columns: minmax(0, 1fr) 150px; grid-template-areas: "fields portrait" "copy portrait"; row-gap: 0; }
+  .portrait img { height: 180px; }
+  h1 { font-size: 2.25rem; }
+  section { padding: 24px 0; }
+  .pub, .entry, .tool { break-inside: avoid; }
+  .contact { background: white; color: var(--ink); }
+  .contact a, .contact p { color: var(--ink); }
+  a { color: inherit; }
+}
+
+/* A quiet network behind the reading surface. */
+#graph-space {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+main.wrap {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,.68) 8%, rgba(255,255,255,.68) 92%, rgba(255,255,255,.28));
+}
+.contact, footer { position: relative; z-index: 1; }
+footer { background: rgba(255,255,255,.93); }
+@media (max-width: 620px) {
+  main.wrap { background: rgba(255,255,255,.70); }
+  #graph-space { opacity: .8; }
+}
+@media print {
+  #graph-space { display: none !important; }
+  main.wrap, footer { background: white; }
+  footer { padding-bottom: 0; }
+}
+
+/* Academic focus followed by linked research topics. */
+.hero-fields {
+  margin-bottom: 1.5rem;
+}
+.hero-fields .eyebrow {
+  margin: 0 0 .75rem;
+  font-size: .8125rem;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+.hero-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .015em;
+}
+.hero-specialties li {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+.hero-specialties li::before {
+  content: "";
+  display: inline-block;
+  width: .3rem;
+  height: .3rem;
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero-specialties a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+</style>
+<link rel="stylesheet" href="timeline/timeline.css">
+<style>
+/* Direct citations in the research timeline and conference record. */
+.source-link {display:inline-flex;align-items:center;gap:.35rem;width:fit-content;min-height:31px;margin:3px 0 0;font:600 .875rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.21em}
+.source-link svg {width:15px;height:15px;flex-shrink:0}
+.source-link:hover {color:#003f48;text-decoration-thickness:2px}
+#timeline .mt-reference .source-link {display:flex;font-size:.85rem;margin-top:6px}
+.profile-actions {display:contents}
+.hero-fields .eyebrow {text-wrap:balance}
+@media screen and (min-width:881px) and (max-width:1399px) {
+  .header-inner nav {margin-left:auto}
+  .hero .links {gap:5px 14px}
+}
+@media screen and (min-width:881px) and (max-width:980px) {
+  .hero {grid-template-columns:minmax(0,1fr) 260px;column-gap:45px}
+  .hero .portrait img {max-width:100%;height:auto}
+}
+@media screen and (min-width:621px) and (max-width:685px) {
+  .hero .links a {font-size:.845rem}
+}
+@media screen and (min-width:1025px) {
+  .hero-specialties {max-width:490px}
+}
+.header-inner .nav-toggle {display:none}
+@media screen and (min-width:881px) and (max-width:1040px) {
+  .header-inner {gap:12px}
+  nav {column-gap:clamp(12px,1.6vw,19px)}
+  nav a {font-size:.85rem}
+}
+@media screen and (max-width:880px) {
+  html {scroll-padding-top:1rem}
+  header {position:relative}
+  .header-inner {display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:60px;padding:7px 0;align-items:center;gap:0 13px}
+  .wordmark {font-size:clamp(.79rem,3.9vw,.94rem);line-height:1.26;letter-spacing:-.02em}
+  .header-inner .nav-toggle:not([hidden]) {display:inline-flex;grid-column:2;align-items:center;justify-content:flex-end;gap:7px;min-height:44px;background:none;padding:0 1px;color:var(--accent);font:600 .875rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:0;cursor:pointer}
+  .nav-toggle::after {content:"";width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-right:2px}
+  .nav-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+  .nav-toggle:focus-visible {outline:2px solid #cc7500;outline-offset:2px}
+  .header-inner nav {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:6px 0 8px}
+  .header-inner nav a {border-top:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.93rem}
+  .header-inner .nav-toggle:not([hidden])[aria-expanded=false] + nav {display:none}
+  .source-link, #timeline .mt-reference .source-link {min-height:40px}
+}
+@media screen and (min-width:621px) and (max-width:880px) {
+  .hero {padding:35px 0 28px;grid-template-columns:minmax(0,1fr) minmax(165px,25vw);column-gap:26px}
+  .portrait img {width:100%;height:auto;aspect-ratio:300/354}
+  .hero h1 {font-size:clamp(2.4rem,5.9vw,3.1rem);margin-bottom:12px}
+  .hero-fields {margin-bottom:1rem}
+  .hero-fields .eyebrow {font-size:.72rem;letter-spacing:.1em}
+  .hero .intro {font-size:1rem;line-height:1.52}
+  .hero .links {margin-top:15px;gap:4px 14px}
+  .hero .button {margin-top:15px}
+}
+@media screen and (max-width:620px) {
+  .wrap {padding-inline:clamp(16px,5.2vw,26px)}
+  .hero {
+    grid-template-columns:clamp(82px,25.5vw,126px) minmax(0,1fr);
+    grid-template-areas:"photo name" "photo role" "credentials credentials" "intro intro" "fields fields" "actions actions";
+    gap:0 clamp(13px,4.3vw,24px);grid-template-rows:repeat(6,auto);
+    padding:24px 0 26px;align-items:center
+  }
+  .hero > .portrait, .hero > .hero-copy {display:contents}
+  .hero .portrait img {grid-area:photo;max-width:100%;height:auto;aspect-ratio:300/354;align-self:center}
+  .hero h1 {grid-area:name;align-self:end;font-size:clamp(1.77rem,8vw,2.85rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 7px;overflow-wrap:normal}
+  .hero .role {grid-area:role;align-self:start;font-size:clamp(.875rem,3.8vw,1.04rem);line-height:1.34;max-width:22ch;text-wrap:balance;margin:0}
+  .hero .portrait-credentials {grid-area:credentials;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:1px 0;margin:13px 0 16px;padding:0;border:0}
+  .hero .portrait-credentials span {font-size:clamp(.765rem,3.38vw,.9rem);font-weight:500;margin:0;color:var(--muted);line-height:1.4}
+  .portrait-credentials .degree-detail:before {content:'·';padding:0 .45em;color:var(--accent)}
+  .hero .intro {grid-area:intro;font-size:.975rem;line-height:1.52}
+  .hero .intro p {margin-bottom:.5rem}
+  .hero .intro p:last-child {margin-bottom:0}
+  .hero > .hero-fields {grid-area:fields;margin:17px 0 0}
+  .hero-fields .eyebrow {text-wrap:balance;letter-spacing:.105em;line-height:1.5;font-size:.6875rem;margin:0 0 7px}
+  .hero-specialties {font-size:clamp(.742rem,3.27vw,.875rem);line-height:1.52;gap:3px 12px;letter-spacing:0}
+  .hero-specialties li {gap:5px;white-space:nowrap}
+  .hero-specialties li::before {width:4px;height:4px}
+  .hero .profile-actions {display:grid;grid-area:actions;grid-template-columns:repeat(3,max-content);justify-content:space-between;align-items:center;gap:2px 4px;margin-top:13px;max-width:405px}
+  .hero .profile-actions .links {display:contents}
+  .hero .profile-actions .links a {display:inline-flex;align-items:center;justify-self:start;min-height:40px;font-size:clamp(.785rem,3.5vw,.915rem)}
+  .hero .profile-actions .button {justify-self:start;margin:0;line-height:1.3;padding:11px clamp(9px,3vw,14px);font-size:clamp(.77rem,3.4vw,.875rem)}
+}
+@media screen and (max-width:448px) {
+  .hero .portrait-credentials {display:block;padding-left:9px;border-left:2px solid var(--accent)}
+  .portrait-credentials .degree-detail::before {display:none}
+}
+@media screen and (max-width:364px) {
+  .header-inner {column-gap:8px}
+  .hero h1 {font-size:8vw}
+  .hero .role {font-size:.835rem}
+}
+</style>
+</head>
+<body>
+<canvas id="graph-space" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><div class="header-inner"><a class="wordmark" href="#main" aria-label="Giovanni Cocca-Guardia, home">Giovanni Cocca-Guardia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button><nav id="primary-nav" aria-label="Main navigation"><a href="#timeline">Timeline</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#education">Education</a><a href="#teaching">Teaching</a><a href="#conferences">Conferences</a><a href="#contact">Contact</a></nav></div></div></header>
+<main id="main" class="wrap">
+<div class="hero"><div class="hero-fields"><p class="eyebrow">Electrical Engineering: Artificial Intelligence and Automation Specialization</p><ul class="hero-specialties" aria-label="Research topics"><li>Remote Sensing</li><li>Generative AI</li><li>Physics AI</li><li>Graph Neural Networks</li><li>Efficient Machine Learning</li></ul></div><figure class="portrait"><img src="giovanni-cocca-guardia.jpg" width="300" height="354" alt="Portrait of Giovanni Cocca-Guardia"><figcaption class="portrait-credentials"><span class="degree-name">Electrical Civil Engineer</span><span class="degree-detail">M.Sc. in Electrical Engineering</span></figcaption></figure><div class="hero-copy"><h1>Giovanni <span>Cocca-Guardia</span></h1><p class="role">PhD Candidate in Electrical Engineering</p><div class="intro"><p>I study how physics can guide machine learning. I’ve used graph neural networks to estimate voltages in power grids and combined satellite imagery with geographic data to assess the stability of tailings storage facilities in Chile.</p><p>I’m a researcher at the Robotics and Vision Laboratory at Pontificia Universidad Católica de Valparaíso (PUCV).</p></div><div class="profile-actions"><div class="links"><a href="https://orcid.org/0009-0006-4962-0659">ORCID</a><a href="https://scholar.google.com/citations?user=Te23tr8AAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/alfergar-lk">LinkedIn</a><a href="https://github.com/Templariem">GitHub</a><a href="https://www.researchgate.net/profile/Giovanni-Cocca-Guardia">ResearchGate</a></div><a class="button" href="Giovanni_Cocca_Guardia_CV.pdf" download="Giovanni_Cocca_Guardia_CV.pdf">Download CV <span aria-hidden="true">↓</span></a></div></div></div>
+
+<section id="timeline" aria-labelledby="mt-title" aria-roledescription="carousel" tabindex="0">
+ <div class="mt-heading"><div class="mp-heading"><p>First-author work &amp; education</p><h2 id="mt-title">Research timeline</h2></div>
+  <div role="group" class="mt-filter" aria-label="Milestone type"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="events" aria-pressed="false">Conferences</button><button type="button" data-filter="papers" aria-pressed="false">Papers</button><button type="button" data-filter="education" aria-pressed="false">Education</button></div>
+  <div class="mt-controls">
+   <span class="mt-count" aria-hidden="true"><strong>01</strong> / 9</span>
+   <button class="mt-prev" type="button" aria-label="Previous milestone"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <button class="mt-next" type="button" aria-label="Next milestone"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <div class="mt-ruler">
+  <ol aria-label="Research milestones">
+  <li data-kind="events"><button type="button" data-point="0" data-kind="events" aria-controls="rt-sccc" aria-label="Oct 2023, SCCC, Talk. Comparing Graph Neural Network and Newton-Raphson for Power Flow" aria-current="step">
+  <span class="mt-date">Oct 2023</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">SCCC</span></button></li>
+<li data-kind="events"><button type="button" data-point="1" data-kind="events" aria-controls="rt-power-flow" aria-label="Dec 2023, EVIC, Poster. Supervised Learning for Power Flow with Graph Transformer Network Architecture" >
+  <span class="mt-date">Dec 2023</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">EVIC</span></button><button type="button" data-point="2" data-kind="education" aria-controls="rt-undergraduate" aria-label="2024, Undergraduate, Professional degree. Topological study and application of neural networks associated with the graph of a power system" >
+  <span class="mt-date">2024</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">Undergraduate</span><span class="mt-degree"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg><span>Undergraduate</span><span>2024</span></span></button></li>
+<li data-kind="events"><button type="button" data-point="3" data-kind="events" aria-controls="rt-energy" aria-label="Nov 2024, CLAGTEE, Talk. Assessing the Energy Impact and Carbon Footprint of AI Model Training: A Case Study Using GPU Servers" >
+  <span class="mt-date">Nov 2024</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">CLAGTEE</span></button></li>
+<li data-kind="events"><button type="button" data-point="4" data-kind="events" aria-controls="rt-symmetry" aria-label="Mar 2025, KHIPU, Poster. Symmetry-Enhanced AI: Improving Mine Waste Storage Facilities Detection and Segmentation for Simplified Physical Stability Assessment in Chile" >
+  <span class="mt-date">Mar 2025</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">KHIPU</span></button><button type="button" data-point="5" data-kind="education" aria-controls="rt-masters" aria-label="Jul 2025, Master’s, Master’s degree. Simplified Physical Stability Assessment of Chilean Mine Waste Storage Facilities Using GIS and AI: Application in the Antofagasta Region" >
+  <span class="mt-date">Jul 2025</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">Master’s</span><span class="mt-degree"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg><span>Master’s</span><span>2025</span></span></button></li>
+<li data-kind="papers"><button type="button" data-point="6" data-kind="papers" aria-controls="rt-jstars" aria-label="20 Jul 2026, IEEE JSTARS, Paper. Symmetry-Enhanced AI and GIS Framework Using Open Data for Simplified Physical Stability Assessment of Tailings Storage Facilities in Chile" >
+  <span class="mt-date">20 Jul 2026</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">IEEE JSTARS</span></button></li>
+<li data-kind="events"><button type="button" data-point="7" data-kind="events" aria-controls="rt-tesla" aria-label="Oct 2026, CLAGTEE, Talk. A Physics-AI Framework for Video-Assisted Electric Potential Mapping Using 2D FEM: A Tesla Coil Case Study" >
+  <span class="mt-date">Oct 2026</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">CLAGTEE</span></button></li>
+<li data-kind="education"><button type="button" data-point="8" data-kind="education" aria-controls="rt-phd" aria-label="Dec 2026, PhD Candidate, Doctoral candidacy. Ongoing Doctoral Research" >
+  <span class="mt-date">Dec 2026</span><span class="mt-dot" aria-hidden="true"></span><span class="mt-venue">PhD Candidate</span></button></li>
+ </ol>
+ </div>
+ <div class="mt-track"><article class="mt-slide" id="rt-sccc" aria-labelledby="mt-title-0" data-kind="events" >
+   <div class="mt-copy">
+    <p class="mt-kicker">SCCC · Talk</p>
+    <h3 id="mt-title-0" data-length="standard">Comparing Graph Neural Network and Newton-Raphson for Power Flow</h3>
+    <p class="mt-text">At SCCC, I presented my undergraduate work on estimating bus voltages with a graph neural network. I used Newton–Raphson solutions as the reference.</p>
+    <p class="mt-note">In a follow-up study, we trained a graph transformer on both high- and low-voltage grids. The R² scores shown here cover the high-voltage test cases.</p>
+    <p class="mt-reference"><span>Oct 2023</span> <span>Chilean Computer Science Society · Concepción</span><a class="source-link" href="https://events.vtools.ieee.org/m/360268" target="_blank" rel="noopener noreferrer" aria-label="Conference details · SCCC 2023 (opens in a new tab)">Conference details<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
+   </div>
+   <div class="mt-view mp-sccc"><figure class="mp-tile mp-wide mp-print">
+ <figcaption>High-voltage transmission network and graph<button type="button" class="mp-zoom" aria-label="Enlarge High-voltage transmission network and graph" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-plates"><span class="mp-photo "><img src="timeline/hv-network.webp" alt="CIGRE high-voltage transmission network in a single-line diagram." draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/hv-graph.webp" alt="The equivalent graph represents buses as nodes and branches as edges." draggable="false" decoding="async"></span></span></div>
+</figure>
+<figure class="mp-tile  mp-still">
+ <figcaption>Bus voltages · test sample 1<button type="button" class="mp-zoom" aria-label="Enlarge Bus voltages · test sample 1" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/hv-sample.png" alt="Follow-up study, figure 10. Graph transformer and Newton–Raphson estimates nearly overlap for this high-voltage test case." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile mp-table mp-accuracy"><figcaption>Follow-up study · HV test set</figcaption><div class="mp-art"><table aria-label="Follow-up study · HV test set"><thead><tr><th scope="col">Voltage</th><th scope="col">R²</th></tr></thead><tbody><tr><th scope="row">Magnitude</th><td>0.994</td></tr><tr><th scope="row">Phase angle</th><td>0.999</td></tr></tbody></table></div></figure></div>
+ </article>
+<article class="mt-slide" id="rt-power-flow" aria-labelledby="mt-title-1" data-kind="events" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">EVIC · Poster</p>
+    <h3 id="mt-title-1" data-length="standard">Supervised Learning for Power Flow with Graph Transformer Network Architecture</h3>
+    <p class="mt-text">I used 200,000 simulated graphs with a fixed topology to train and evaluate a transformer that predicts voltage magnitude and phase at each bus.</p>
+    <p class="mt-note">First prize in the EVIC 2023 poster competition. The transformer averaged 2.11 ms per case, compared with 15.34 ms for Newton–Raphson.</p>
+    <p class="mt-reference"><span>Dec 2023</span> <span>Summer School in Computational Intelligence</span><a class="source-link" href="https://idia.uchile.cl/2023/12/exitosa-edicion-numero-20-de-la-escuela-de-verano-en-inteligencia-computacional/#attachment_1601:~:text=el%20primer%20lugar%20lo%20gan%C3%B3%20Giovanni%20Cocca" target="_blank" rel="noopener noreferrer" aria-label="Poster award · EVIC 2023 (opens in a new tab)">Poster award<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
+   </div>
+   <div class="mt-view mp-power-flow"><figure class="mp-tile mp-wide mp-still">
+ <figcaption>Network and graph transformer architecture<button type="button" class="mp-zoom" aria-label="Enlarge Network and graph transformer architecture" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/power-flow.webp" alt="Two-bus circuit, input graph, graph transformer layers, attention and voltage predictions from the EVIC poster." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile  mp-still">
+ <figcaption>Evaluation metrics<button type="button" class="mp-zoom" aria-label="Enlarge Evaluation metrics" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/metrics.png" alt="Training, validation and test results. On the test set the root mean square errors were 0.421 kV and 1.118 degrees." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile  mp-still">
+ <figcaption>Mean execution time<button type="button" class="mp-zoom" aria-label="Enlarge Mean execution time" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/timing.png" alt="Newton–Raphson took 15.34 ms on average and the transformer took 2.11 ms." draggable="false" decoding="async"></span></div>
+</figure></div>
+ </article>
+<article class="mt-slide" id="rt-undergraduate" aria-labelledby="mt-title-2" data-kind="education" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">Undergraduate thesis · Electrical Engineering</p>
+    <h3 id="mt-title-2" data-length="medium">Topological study and application of neural networks associated with the graph of a power system</h3>
+    <p class="mt-text">I used 120,000 simulated cases to train and test a graph attention network that predicts voltage magnitude and phase at all 39 buses. In the six snapshots, node color shows voltage and line color shows loading.</p>
+    <p class="mt-note">The network averaged 10.6 ms per case, compared with 14.4 ms for Newton–Raphson.</p>
+    <p class="mt-reference"><span>2024</span> <span>Pontificia Universidad Católica de Valparaíso</span></p>
+   </div>
+   <div class="mt-view mp-undergraduate"><figure class="mp-tile mp-buses mp-print">
+ <figcaption>Fig. 16 · IEEE 39-bus system<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 16 · IEEE 39-bus system" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-plates"><span class="mp-photo "><img src="timeline/ieee39-map.webp" alt="The map locates generators and buses with and without loads on the IEEE 39-bus test system." draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/ieee39-graph.webp" alt="The same network as a bidirectional graph. Numbered nodes represent buses and the lines show connections." draggable="false" decoding="async"></span></span></div>
+<div class="mp-detail">The map and the bidirectional graph show the same 39 buses. The network model comes from pandapower (Thurner et al., 2018).</div></figure>
+<figure class="mp-tile mp-gat mp-still">
+ <figcaption>Fig. 23 · Graph attention network<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 23 · Graph attention network" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/gat-architecture.webp" alt="Two graph attention layers process bus and branch features. Separate outputs estimate voltage magnitude and phase angle at each bus." draggable="false" decoding="async"></span></div>
+<div class="mp-detail">Two graph attention layers combine information from neighboring buses. The two output branches estimate voltage magnitude and phase angle.</div></figure>
+<figure class="mp-tile mp-sweep mp-still">
+ <figcaption>Fig. 26 · Bus voltages and line loading<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 26 · Bus voltages and line loading" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/voltage-sweep.webp" alt="Six views of the same network as active power changes from −1.0 to −3.5 with reactive power fixed at −0.1. Node colors indicate voltage and edge colors indicate line loading." draggable="false" decoding="async"></span></div>
+<div class="mp-detail">Node colors show bus voltage (0.9–1.1 p.u.). Line colors show loading (0–100%). The six panels vary active power while keeping reactive power fixed.</div></figure>
+<figure class="mp-tile mp-runtime mp-still">
+ <figcaption>Fig. 28 · Power flow execution time<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 28 · Power flow execution time" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/gat-runtime.webp" alt="Execution time in milliseconds for each test sample. The graph attention network averaged 10.6 milliseconds and Newton–Raphson averaged 14.4 milliseconds." draggable="false" decoding="async"></span></div>
+<div class="mp-detail">Each point shows the time for one sample. Blue marks the graph attention network and orange marks Newton–Raphson.</div></figure></div>
+ </article>
+<article class="mt-slide" id="rt-energy" aria-labelledby="mt-title-3" data-kind="events" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">CLAGTEE · Talk</p>
+    <h3 id="mt-title-3" data-length="medium">Assessing the Energy Impact and Carbon Footprint of AI Model Training: A Case Study Using GPU Servers</h3>
+    <p class="mt-text">We monitored two NVIDIA H100 GPUs at PUCV for a week and matched their power use to the carbon intensity of Chile’s grid. Shading marks the period from 6 pm to 3 am.</p>
+    <p class="mt-note">The GPUs used 40.81 kWh over the week, with estimated emissions of 9.52 kg CO₂e.</p>
+    <p class="mt-reference"><span>Nov 2024</span> <span>Mar del Plata, Argentina</span><a class="source-link" href="https://clagtee.fi.mdp.edu.ar/full-papers-search-engine/papers/ID071.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full paper (PDF) · CLAGTEE 2024 (opens in a new tab)">Full paper (PDF)<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
+   </div>
+   <div class="mt-view mp-energy"><figure class="mp-tile mp-wide mp-still">
+ <figcaption>GPU emissions, generation mix and marginal cost<button type="button" class="mp-zoom" aria-label="Enlarge GPU emissions, generation mix and marginal cost" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/energy.webp" alt="Three time series comparing the carbon footprint, electricity generation by source and marginal cost in Valparaíso." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile  mp-still">
+ <figcaption>PUCV server and GPUs<button type="button" class="mp-zoom" aria-label="Enlarge PUCV server and GPUs" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/server.webp" alt="The EIE server and two NVIDIA H100 80 GB GPUs." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile  mp-still">
+ <figcaption>Monitoring workflow<button type="button" class="mp-zoom" aria-label="Enlarge Monitoring workflow" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/monitoring.jpg" alt="GPU power logs and grid data are combined to estimate the carbon footprint." draggable="false" decoding="async"></span></div>
+</figure></div>
+ </article>
+<article class="mt-slide" id="rt-symmetry" aria-labelledby="mt-title-4" data-kind="events" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">KHIPU · Poster</p>
+    <h3 id="mt-title-4" data-length="long">Symmetry-Enhanced AI: Improving Mine Waste Storage Facilities Detection and Segmentation for Simplified Physical Stability Assessment in Chile</h3>
+    <p class="mt-text">Tailings facilities vary in shape, color and orientation. We rotated each Sentinel-2 image together with its mask to teach the model how the boundary should move.</p>
+    <p class="mt-note">In the KHIPU experiment, rotation augmentation increased segmentation mean average precision from 0.555 to 0.922.</p>
+    <p class="mt-reference"><span>Mar 2025</span> <span>Latin American Meeting in Artificial Intelligence</span><a class="source-link" href="https://khipu.ai/khipu2025/poster-sessions-2025/#:~:text=Symmetry%2DEnhanced%20AI%3A%20Improving%20Mine%20Waste%20Storage%20Facilities" target="_blank" rel="noopener noreferrer" aria-label="Poster 131 abstract · KHIPU 2025 (opens in a new tab)">Poster 131 abstract<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
+   </div>
+   <div class="mt-view mp-symmetry"><figure class="mp-tile mp-examples">
+ <figcaption>Sentinel-2 · four sites<button type="button" class="mp-zoom" aria-label="Enlarge Sentinel-2 · four sites" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-sites"><span class="mp-photo "><img src="timeline/site-7.webp" alt="A dark tailings surface bounded by pale embankments" draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/site-9.webp" alt="A pale deposit surrounded by desert terrain" draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/site-2.webp" alt="A site with contrasting light and dark areas" draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/site-4.webp" alt="Several mine facilities in a single satellite scene" draggable="false" decoding="async"></span></span></div>
+</figure>
+<figure class="mp-tile mp-scene mp-still">
+ <figcaption>Mine waste segmentation<button type="button" class="mp-zoom" aria-label="Enlarge Mine waste segmentation" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/mine-segmentation.webp" alt="Frame from the SERNAGEOMIN demonstration. Colored masks mark tailings, leach residues and waste rock." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile mp-table mp-wide"><figcaption>Segmentation results · IoU 0.50–0.95</figcaption><div class="mp-art"><table aria-label="Segmentation results · IoU 0.50–0.95"><thead><tr><th scope="col">Training</th><th scope="col">mAP</th><th scope="col">AR</th></tr></thead><tbody><tr><th scope="row">Without rotations</th><td>0.555</td><td>0.461</td></tr><tr><th scope="row">With rotations</th><td>0.922</td><td>0.668</td></tr></tbody></table></div></figure></div>
+ </article>
+<article class="mt-slide" id="rt-masters" aria-labelledby="mt-title-5" data-kind="education" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">Master’s thesis · Electrical Engineering</p>
+    <h3 id="mt-title-5" data-length="long">Simplified Physical Stability Assessment of Chilean Mine Waste Storage Facilities Using GIS and AI: Application in the Antofagasta Region</h3>
+    <p class="mt-text">I used Sentinel-2 imagery to map waste rock and leaching waste deposits. I then combined their outlines with six GIS layers to assess physical stability and set inspection priorities.</p>
+    <p class="mt-note">Of the 124 deposits we assessed in Antofagasta, 105 received moderate inspection priority. Only one, a leaching waste deposit, received high priority.</p>
+    <p class="mt-reference"><span>Jul 2025</span> <span>Pontificia Universidad Católica de Valparaíso</span></p>
+   </div>
+   <div class="mt-view mp-masters"><figure class="mp-tile mp-assess mp-still">
+ <figcaption>Fig. 8 · Physical stability assessment workflow<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 8 · Physical stability assessment workflow" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/assessment-workflow.webp" alt="Satellite imagery, segmentation, GIS layers and four scoring matrices lead to a physical stability index and an inspection priority for each mine waste deposit." draggable="false" decoding="async"></span></div>
+<div class="mp-detail">Four matrices score foundation conditions, deposit geometry, material properties and regional hazards. Their combined score guides inspection priorities.</div></figure>
+<figure class="mp-tile mp-deposits mp-print">
+ <figcaption>Fig. 15 · Chuquicamata<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 15 · Chuquicamata" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-plates"><span class="mp-photo "><img src="timeline/mine-view.webp" alt="Satellite image of the Chuquicamata study area before segmentation." draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/mine-segmentation-rtd.webp" alt="Six deposits segmented from the same image. Yellow marks waste rock dumps and green marks leaching waste dumps." draggable="false" decoding="async"></span></span></div>
+<div class="mp-detail"><span class="mp-key mp-rock">Waste rock dumps (WRD)</span><span class="mp-key mp-leach">Leaching waste dumps (LWD)</span></div></figure>
+<figure class="mp-tile mp-table mp-priorities"><figcaption>Table 7 · Inspection priority</figcaption><div class="mp-art"><table aria-label="Table 7 · Inspection priority"><thead><tr><th scope="col">Priority</th><th scope="col">Waste<br>rock</th><th scope="col">Leaching<br>waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><span>II · </span>Low</th><td>13</td><td>5</td><td>18</td></tr><tr><th scope="row"><span>III · </span>Moderate</th><td>57</td><td>48</td><td>105</td></tr><tr><th scope="row"><span>IV · </span>High</th><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">Total</th><td>70</td><td>54</td><td>124</td></tr></tbody></table></div></figure></div>
+ </article>
+<article class="mt-slide" id="rt-jstars" aria-labelledby="mt-title-6" data-kind="papers" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">IEEE JSTARS · Journal article</p>
+    <h3 id="mt-title-6" data-length="long">Symmetry-Enhanced AI and GIS Framework Using Open Data for Simplified Physical Stability Assessment of Tailings Storage Facilities in Chile</h3>
+    <p class="mt-text">We used Sentinel-2 imagery to map tailings facilities in Chile. We combined these maps with GIS layers and the national inventory to identify which sites to inspect first.</p>
+    <p class="mt-note">The red outlines extend 1 km beyond each purple mask to capture nearby features such as faults.</p>
+    <p class="mt-reference"><span>20 Jul 2026</span> <span>doi 10.1109/JSTARS.2026.3715431</span><a class="source-link" href="https://doi.org/10.1109/JSTARS.2026.3715431" target="_blank" rel="noopener noreferrer" aria-label="Read paper · IEEE JSTARS 2026 (opens in a new tab)">Read paper<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
+   </div>
+   <div class="mt-view mp-jstars"><figure class="mp-tile mp-methodology mp-still">
+ <figcaption>Fig. 4 · Tailings stability assessment<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 4 · Tailings stability assessment" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/jstars-methodology.webp" alt="Sentinel-2 images feed detection, segmentation and classification models. GIS layers and the Chilean inventory inform inspection priorities. Specialists provide reference data, and a language model explains results and drafts reports." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile  mp-still">
+ <figcaption>Fig. 9 · Detection results<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 9 · Detection results" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/detection.webp" alt="Figure 9. True positives, false positives and false negatives for small, medium and large facilities." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile  mp-still">
+ <figcaption>Fig. 11 · 1 km buffers<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 11 · 1 km buffers" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/buffers.webp" alt="Figure 11. Two examples with highlighted masks in purple and buffer zones in red." draggable="false" decoding="async"></span></div>
+</figure></div>
+ </article>
+<article class="mt-slide" id="rt-tesla" aria-labelledby="mt-title-7" data-kind="events" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">CLAGTEE · Talk</p>
+    <h3 id="mt-title-7" data-length="medium">A Physics-AI Framework for Video-Assisted Electric Potential Mapping Using 2D FEM: A Tesla Coil Case Study</h3>
+    <p class="mt-text">We estimated electric potential from the geometry of a Tesla coil and a metal ruler. We then tested whether visual features from DINOv3 or I-JEPA could improve that estimate.</p>
+    <p class="mt-note">Across 92 video frames, the physical adapter matched the finite element simulations most closely. Its mean absolute error was 0.0182 LED-equivalent volts.</p>
+    <p class="mt-reference"><span>Oct 2026</span> <span>Santiago, Chile</span><a class="source-link" href="https://www.clagtee2026.org/actas/CLAGTEE2026_Book_of_Abstracts.pdf#page=121" target="_blank" rel="noopener noreferrer" aria-label="Abstract (PDF) · CLAGTEE 2026 (opens in a new tab)">Abstract (PDF)<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
+   </div>
+   <div class="mt-view mp-tesla"><figure class="mp-tile mp-adapters mp-still">
+ <figcaption>Fig. 12 · Physical and visual residual adapters<button type="button" class="mp-zoom" aria-label="Enlarge Fig. 12 · Physical and visual residual adapters" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/tesla-adapters.webp" alt="Slide 22, Section 4.5. The physical adapter predicts normalized potential from geometry and a cached FEM solution. Frozen DINOv3 and I-JEPA encoders provide visual corrections. The diagrams illustrate FEM supervision and signed residuals." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile mp-field mp-actual mp-still">
+ <figcaption>Discharge<button type="button" class="mp-zoom" aria-label="Enlarge Discharge" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/discharge.jpg" alt="A purple discharge between the coil terminal and a metal ruler in the laboratory." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile mp-field mp-still">
+ <figcaption>Field strength<button type="button" class="mp-zoom" aria-label="Enlarge Field strength" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/ruler-field.webp" alt="The field is strongest in the gap between the spherical terminal and the metal ruler." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile mp-field mp-still">
+ <figcaption>Potential<button type="button" class="mp-zoom" aria-label="Enlarge Potential" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/ruler-potential.webp" alt="Normalized potential around the terminal with a metal ruler nearby." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile mp-field mp-still">
+ <figcaption>Field lines<button type="button" class="mp-zoom" aria-label="Enlarge Field lines" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/ruler-lines.webp" alt="Electric field lines curve toward the ruler beside the terminal." draggable="false" decoding="async"></span></div>
+</figure>
+<figure class="mp-tile mp-analysis mp-print">
+ <figcaption>LED calibration and fit<button type="button" class="mp-zoom" aria-label="Enlarge LED calibration and fit" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-plates"><span class="mp-photo "><img src="timeline/led-calibration.webp" alt="Figure 4a. Finite element contours with five LED activation points." draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/test-predictions.webp" alt="Figure 4b. Predictions for 736 points across 92 frames plotted against the simulation targets." draggable="false" decoding="async"></span></span></div>
+</figure>
+<figure class="mp-tile mp-table mp-analysis mp-accuracy"><figcaption>LED-equivalent volts</figcaption><div class="mp-art"><table aria-label="LED-equivalent volts"><thead><tr><th scope="col">Adapter</th><th scope="col">Test MAE</th></tr></thead><tbody><tr><th scope="row">Physical</th><td>0.0182</td></tr><tr><th scope="row">DINOv3</th><td>0.0212</td></tr><tr><th scope="row">I-JEPA</th><td>0.0186</td></tr></tbody></table></div></figure></div>
+ </article>
+<article class="mt-slide" id="rt-phd" aria-labelledby="mt-title-8" data-kind="education" inert>
+   <div class="mt-copy">
+    <p class="mt-kicker">PhD Candidate · Electrical Engineering</p>
+    <h3 id="mt-title-8" data-length="standard">Ongoing Doctoral Research</h3>
+    <p class="mt-text">I study how energy-based models can help assess the physical stability of mine waste facilities in Chile. I examine how these models learn relationships across different data sources and modalities.</p>
+    <p class="mt-note">For cases A and B, I vary one input at a time and hold the others fixed. Each curve traces how the two model outputs change together.</p>
+    <p class="mt-reference"><span>Dec 2026</span> <span>Pontificia Universidad Católica de Valparaíso</span></p>
+   </div>
+   <div class="mt-view mp-phd"><figure class="mp-tile mp-trajectory mp-still">
+ <figcaption>Prediction trajectories · Cases A and B<button type="button" class="mp-zoom" aria-label="Enlarge Prediction trajectories · Cases A and B" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/case-trajectories.webp" alt="The circle marks case A and the diamond marks case B. Three paths show how the two model outputs change as each input varies separately." draggable="false" decoding="async"></span></div>
+<div class="mp-detail">Each curve varies one input at a time. Both outputs are scaled to the range 0–1. Dashed lines mark category boundaries.</div></figure>
+<figure class="mp-tile mp-rep mp-still">
+ <figcaption>Representation space<button type="button" class="mp-zoom" aria-label="Enlarge Representation space" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/output-space.webp" alt="Model outputs on two axes. The circle and diamond identify cases A and B." draggable="false" decoding="async"></span></div>
+<div class="mp-detail">Each point represents one case. The shaded contours show where model outputs cluster. Both axes use the same 0–1 scale as the trajectories.</div></figure>
+<figure class="mp-tile mp-landscape mp-still">
+ <figcaption>Energy landscape<button type="button" class="mp-zoom" aria-label="Enlarge Energy landscape" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/energy-surface.webp" alt="A conceptual surface with two valleys. Two paths from a common starting point reach different minima." draggable="false" decoding="async"></span></div>
+<div class="mp-detail"><span>Illustrative energy surface</span><span class="mp-key">Path 1</span><span class="mp-key mp-noise">Path 2</span></div></figure></div>
+ </article></div>
+ <div class="mt-status" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<section id="publications"><div class="section-head"><h2><span class="section-number" aria-hidden="true">1</span><span class="section-title">Peer-reviewed publications</span></h2></div>
+<article class="pub"><div class="year">2026</div><div><h3><a href="https://doi.org/10.1109/ACCESS.2026.3731153">Thermal Face Recognition from Synthetic Data: FLUX.1 Kontext Image-to-Image Adaptation and Cross-Sensor Evaluation</a></h3><p class="authors">G. Hermosilla, A. Jara, G. Olmos, L. Soto, and <strong>G. Cocca-Guardia</strong></p><p class="venue"><em>IEEE Access</em> · vol. 14, pp. 137824–137840 · 2026</p><a class="doi" href="https://doi.org/10.1109/ACCESS.2026.3731153">DOI: 10.1109/ACCESS.2026.3731153</a></div></article>
+<article class="pub"><div class="year">2026</div><div><h3><a href="https://doi.org/10.1109/JSTARS.2026.3715431">Symmetry-enhanced AI and GIS framework using open data for simplified physical stability assessment of tailings storage facilities in Chile</a></h3><p class="authors"><strong>G. Cocca-Guardia</strong>, G. Villavicencio, G. Hermosilla, V. Minatogawa, J. Rojas-Vivanco, M. Silva, G. Olmos, and P. Breul</p><p class="venue"><em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em> · vol. 19, pp. 24965–24990 · 2026</p><a class="doi" href="https://doi.org/10.1109/JSTARS.2026.3715431">DOI: 10.1109/JSTARS.2026.3715431</a></div></article>
+<article class="pub"><div class="year">2026</div><div><h3><a href="https://doi.org/10.1016/j.eswa.2026.133465">AsyncMultiQuery TSF-RAG: Improving retrieval robustness in Spanish technical reports for tailings storage facility physical stability evaluation</a></h3><p class="authors">G. Olmos, G. Villavicencio, G. Hermosilla, <strong>G. Cocca-Guardia</strong>, M. Silva, V. Minatogawa, and P. Breul</p><p class="venue"><em>Expert Systems with Applications</em> · vol. 332, article 133465 · 2026</p><a class="doi" href="https://doi.org/10.1016/j.eswa.2026.133465">DOI: 10.1016/j.eswa.2026.133465</a></div></article>
+<article class="pub"><div class="year">2025</div><div><h3><a href="https://doi.org/10.1109/ACCESS.2025.3546150">Automated detection of Chilean mine waste storage facilities using advanced deep learning models and Sentinel-2 satellite imagery</a></h3><p class="authors">M. Silva, G. Hermosilla, G. Villavicencio, <strong>G. Cocca-Guardia</strong>, P. Breul, and V. Aprigliano</p><p class="venue"><em>IEEE Access</em> · vol. 13, pp. 39666–39679 · 2025</p><a class="doi" href="https://doi.org/10.1109/ACCESS.2025.3546150">DOI: 10.1109/ACCESS.2025.3546150</a></div></article>
+<article class="pub"><div class="year">2025</div><div><h3><a href="https://doi.org/10.1109/ACCESS.2025.3530856">Simplified physical stability assessment of Chilean mine waste storage facilities using GIS and AI: Application in the Antofagasta region</a></h3><p class="authors">G. Hermosilla, G. Villavicencio, <strong>G. Cocca-Guardia</strong>, V. Aprigliano, M. Silva, J. C. Quezada, P. Breul, V. Minatogawa, and J. Morales</p><p class="venue"><em>IEEE Access</em> · vol. 13, pp. 14453–14470 · 2025</p><a class="doi" href="https://doi.org/10.1109/ACCESS.2025.3530856">DOI: 10.1109/ACCESS.2025.3530856</a></div></article>
+</section>
+<section id="research"><div class="section-head"><h2><span class="section-number" aria-hidden="true">2</span><span class="section-title">Research projects and visits</span></h2></div>
+<div class="entry" id="research-visit"><div class="year">Feb–Jul 2027</div><div><h3>Visiting PhD Researcher <span class="tag">Upcoming</span></h3><p class="org">Institut Pascal · Université Clermont Auvergne · France</p><p>I will work with Prof. Pierre Breul on using satellite imagery and machine learning to assess the physical stability of tailings storage facilities.</p></div></div>
+<div class="entry"><div class="year">2026–Present</div><div><h3>Research Assistant</h3><p class="org">DI-PUCV Interdisciplinary Grant · PUCV</p><p>Explainable artificial intelligence to estimate the probability of incidents in Chilean tailings storage facilities during seismic events.</p></div></div>
+<div class="entry"><div class="year">2024–Present</div><div><h3>Project Engineer</h3><p class="org">ANID / Fondecyt Regular Grant 1240573 · PUCV</p><p>AI-Minesafe: Safety in Mining Waste Management Through Artificial Intelligence.</p></div></div>
+<div class="entry"><div class="year">2024–2025</div><div><h3>Research Assistant</h3><p class="org">DI-PUCV Centenary &amp; Interdisciplinary Grants · PUCV</p><p>Research on the physical stability of tailings storage facilities using open-source data.</p></div></div>
+<div class="entry"><div class="year">2022–2023</div><div><h3>Research Assistant</h3><p class="org">ANID / Fondecyt Regular Grant 1211968 · University of Chile</p><p>Energy Center, FCFM. Decentralized solutions in energy system planning.</p></div></div>
+<div class="entry"><div class="year">2027–2028</div><div><h3>AI Engineer <span class="tag">Upcoming</span></h3><p class="org">CORFO / ITP Grant 24ITP-I-273138 · SERNAGEOMIN</p><p>National Observatory of Geological and Mining Hazards.</p></div></div>
+</section>
+<section id="education"><div class="section-head"><h2><span class="section-number" aria-hidden="true">3</span><span class="section-title">Education</span></h2></div>
+<div class="entry"><div class="year">2025–Present</div><div><h3>Ph.D. in Electrical Engineering</h3><p class="org">Pontificia Universidad Católica de Valparaíso</p></div></div>
+<div class="entry"><div class="year">2023–2025</div><div><h3>M.Sc. in Electrical Engineering</h3><p class="org">Pontificia Universidad Católica de Valparaíso</p><p class="detail"><strong>Thesis:</strong> Simplified Physical Stability Assessment of Chilean Mine Waste Storage Facilities Using GIS and AI: Application in the Antofagasta Region.</p><p class="detail"><strong>Advisors:</strong> Dr. Gabriel Hermosilla and Dr. Gabriel Villavicencio.</p></div></div>
+<div class="entry"><div class="year">2018–2024</div><div><h3>Electrical Civil Engineer</h3><p class="org">B.Sc. &amp; Professional Degree · Pontificia Universidad Católica de Valparaíso</p><p class="detail"><strong>Thesis:</strong> Topological study and application of neural networks associated with the graph of a power system.</p><p class="detail"><strong>Advisors:</strong> Dr. Gabriel Hermosilla and Dr. Héctor Vargas.</p></div></div>
+</section>
+<section id="tools"><div class="section-head"><h2><span class="section-number" aria-hidden="true">4</span><span class="section-title">Open-source tools</span></h2></div><div class="split"><article class="tool"><p class="eyebrow">2026 · Education</p><h3>Interactive Maxwell Equations Simulator</h3><p>A pedagogical web application to simulate electromagnetic fields in real time for Circuit Theory I.</p><div class="links"><a href="https://simulacionesmaxwell-gcg.streamlit.app/?embed_options=dark_theme">Launch simulator ↗</a><a href="https://github.com/Templariem/simulaciones_maxwell">Source code</a></div></article><article class="tool"><p class="eyebrow">2026 · Research</p><h3>2D Maxwell Solver FEM</h3><p>A Python finite element method solver for two-dimensional electromagnetic problems and self-supervised learning research.</p><div class="links"><a href="https://github.com/Templariem/maxwell_solver_fem_2d">View repository ↗</a></div></article></div></section>
+<section id="teaching"><div class="section-head"><h2><span class="section-number" aria-hidden="true">5</span><span class="section-title">Teaching &amp; technical experience</span></h2></div>
+<div class="entry"><div class="year">2025–Present</div><div><h3>Lead Instructor · Circuit Theory I</h3><p class="org">PUCV · School of Electrical Engineering</p><p>Lead instructor for the undergraduate course.</p></div></div>
+<div class="entry"><div class="year">2023</div><div><h3>Teaching Assistant · AI Outreach Program v2.0</h3><p class="org">PUCV</p><p>Bringing artificial intelligence closer to schools and universities.</p></div></div>
+<div class="entry"><div class="year">2018–2019</div><div><h3>Teaching Assistant · Signals and Systems</h3><p class="org">PUCV</p><p>Undergraduate course assistant for Dr. Sebastián Fingerhuth and Dr. Mauricio Rodríguez.</p></div></div>
+<div class="entry"><div class="year">2023–2024</div><div><h3>Graduate Intern</h3><p class="org">PUCV · Valparaíso</p><p>Configured and managed Slurm workloads on high-capacity servers equipped with NVIDIA H100 GPUs for deep learning applications.</p></div></div>
+</section>
+<section id="conferences"><div class="section-head"><h2><span class="section-number" aria-hidden="true">6</span><span class="section-title">Conferences &amp; presentations</span></h2></div>
+<div class="entry"><div class="year">Oct 2026</div><div><h3>CLAGTEE 2026</h3><p class="org">XVI Latin American Congress on Electricity Generation and Transmission · Santiago, Chile</p><p>Oral presentation of “A Physics-AI Framework for Video-Assisted Electric Potential Mapping Using 2D FEM: A Tesla Coil Case Study”.</p><p class="detail">CLAGTEE 2026 Book of Abstracts, CIE-10, p. 121.</p><a class="source-link" href="https://www.clagtee2026.org/actas/CLAGTEE2026_Book_of_Abstracts.pdf#page=121" target="_blank" rel="noopener noreferrer" aria-label="Abstract (PDF) · CLAGTEE 2026 (opens in a new tab)">Abstract (PDF)<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></div></div>
+<div class="entry"><div class="year">Mar 2025</div><div><h3>KHIPU 2025</h3><p class="org">Latin American Meeting in Artificial Intelligence</p><p>Poster: “Symmetry-Enhanced AI: Improving Mine Waste Storage Facilities Detection and Segmentation for Simplified Physical Stability Assessment in Chile”.</p><a class="source-link" href="https://khipu.ai/khipu2025/poster-sessions-2025/#:~:text=Symmetry%2DEnhanced%20AI%3A%20Improving%20Mine%20Waste%20Storage%20Facilities" target="_blank" rel="noopener noreferrer" aria-label="Poster 131 abstract · KHIPU 2025 (opens in a new tab)">Poster 131 abstract<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></div></div>
+<div class="entry"><div class="year">Nov 2024</div><div><h3>CLAGTEE 2024</h3><p class="org">XV Latin American Congress on Generation and Transmission of Electrical Energy</p><p>Speaker &amp; abstract: “Assessing the Energy Impact and Carbon Footprint of AI Model Training: A Case Study Using GPU Servers”.</p><p class="detail">Book of Abstracts and Proceedings of CLAGTEE 2024, vol. 15, no. 071, p. 54.</p><a class="source-link" href="https://clagtee.fi.mdp.edu.ar/full-papers-search-engine/papers/ID071.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full paper (PDF) · CLAGTEE 2024 (opens in a new tab)">Full paper (PDF)<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></div></div>
+<div class="entry"><div class="year">Dec 2023</div><div><h3>EVIC 2023</h3><p class="org">Summer School in Computational Intelligence</p><p>Poster: “Supervised Learning for Power Flow with Graph Transformer Network Architecture”.</p><a class="source-link" href="https://idia.uchile.cl/2023/12/exitosa-edicion-numero-20-de-la-escuela-de-verano-en-inteligencia-computacional/#attachment_1601:~:text=el%20primer%20lugar%20lo%20gan%C3%B3%20Giovanni%20Cocca" target="_blank" rel="noopener noreferrer" aria-label="Poster award · EVIC 2023 (opens in a new tab)">Poster award<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></div></div>
+<div class="entry"><div class="year">Oct 2023</div><div><h3>SCCC 2023</h3><p class="org">42nd International Conference of the Chilean Computer Science Society</p><p>Speaker: “Comparing Graph Neural Network and Newton-Raphson for Power Flow”.</p><a class="source-link" href="https://events.vtools.ieee.org/m/360268" target="_blank" rel="noopener noreferrer" aria-label="Conference details · SCCC 2023 (opens in a new tab)">Conference details<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></div></div>
+</section>
+<section id="awards"><div class="section-head"><h2><span class="section-number" aria-hidden="true">7</span><span class="section-title">Honors &amp; awards</span></h2></div><div class="split"><div><div class="entry"><div class="year">2025–2028</div><h3>PUCV Doctoral Scholarship</h3><p>Full tuition and living stipend fellowship for Ph.D. studies in Electrical Engineering.</p></div><div class="entry"><div class="year">2023–2024</div><h3>PUCV Master’s Scholarship</h3><p>Full tuition waiver fellowship for M.Sc. studies in Electrical Engineering.</p></div></div><div><div class="entry"><div class="year">Dec 2023</div><h3>1st Place · EVIC Poster Competition</h3><p>“Supervised Learning for Power Flow with Graph Transformer Networks”.</p></div><div class="entry"><div class="year">Mar 2012</div><h3>Academic Excellence Scholarship (BEA)</h3><p>Chilean Ministry of Education. Awarded for ranking in the top 10% of the graduating class.</p></div></div></div></section>
+<section id="training"><div class="section-head"><h2><span class="section-number" aria-hidden="true">8</span><span class="section-title">Certifications &amp; training</span></h2></div><ul class="minor-list"><li><strong>2026 · Cátedras del Futuro (Academia Digital)</strong> — Congreso Futuro</li><li><strong>2025 · Summer School 2025</strong> — Cohere Labs</li><li><strong>2024 · PLP Modeling and Data Analysis</strong> — Energy Center, University of Chile</li><li><strong>2023 · Deep Learning Specialization</strong> — DeepLearning.AI</li><li><strong>2023 · Machine Learning Specialization</strong> — Stanford &amp; DeepLearning.AI</li><li><strong>2023 · Mathematics for Machine Learning and Data Science</strong> — DeepLearning.AI</li></ul></section>
+</main>
+<div id="contact" class="contact"><div class="wrap"><div><h2>Contact</h2><a href="mailto:giovanni.cocca@pucv.cl">giovanni.cocca@pucv.cl</a></div><p>Pontificia Universidad Católica de Valparaíso<br>Valparaíso, Chile</p></div></div>
+<footer><div class="wrap"><span>© 2026 Giovanni Cocca-Guardia</span><a href="#main">Back to top ↑</a></div></footer>
+
+<script>
+(() => {
+  'use strict';
+  const canvas = document.getElementById('graph-space');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const printing = window.matchMedia('print');
+  let width = 0, height = 0, frame = 0, lastTime = 0, elapsed = 0;
+  // Fixed seed keeps the layout stable across reloads and screen sizes.
+  let seed = 7319;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  const nodes = Array.from({length: 64}, () => {
+    const azimuth = random() * Math.PI * 2;
+    const vertical = random() * 2 - 1;
+    const radius = .45 + random() * .55;
+    const ring = Math.sqrt(1 - vertical * vertical);
+    return {
+      x: Math.cos(azimuth) * ring * radius,
+      y: vertical * radius,
+      z: Math.sin(azimuth) * ring * radius,
+      size: .9 + random() * 1.3
+    };
+  });
+  // Each node connects to its three closest neighbours in three dimensions.
+  const edgeKeys = new Set();
+  const edges = [];
+  nodes.forEach((node, i) => {
+    const nearest = nodes.map((other, j) => ({
+      j, distance: (node.x-other.x)**2 + (node.y-other.y)**2 + (node.z-other.z)**2
+    })).filter(item => item.j !== i).sort((a,b) => a.distance-b.distance).slice(0,3);
+    nearest.forEach(({j}) => {
+      const key = Math.min(i,j) + ':' + Math.max(i,j);
+      if (!edgeKeys.has(key)) { edgeKeys.add(key); edges.push([i,j]); }
+    });
+  });
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    const turn = elapsed * .035 + .35;
+    const tilt = Math.sin(elapsed * .022) * .22 + .18;
+    const cy = Math.cos(turn), sy = Math.sin(turn);
+    const cx = Math.cos(tilt), sx = Math.sin(tilt);
+    const points = nodes.map(node => {
+      const x = node.x * cy + node.z * sy;
+      const z = node.z * cy - node.x * sy;
+      const y = node.y * cx - z * sx;
+      const depth = node.y * sx + z * cx;
+      const perspective = 2.8 / (2.8 + depth);
+      return {
+        x: width * .5 + x * width * .61 * perspective,
+        y: height * .52 + y * height * .64 * perspective,
+        depth, perspective, size: node.size
+      };
+    });
+    ctx.lineWidth = .85;
+    edges.forEach(([i,j]) => {
+      const a=points[i], b=points[j];
+      const opacity = .22 + (2-a.depth-b.depth) * .045;
+      ctx.strokeStyle = `rgba(0,108,120,${opacity})`;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    });
+    points.sort((a,b) => b.depth-a.depth).forEach(point => {
+      const radius = point.size * point.perspective;
+      ctx.fillStyle = 'rgba(0,108,120,.045)';
+      ctx.beginPath(); ctx.arc(point.x,point.y,radius*3.5,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = `rgba(0,108,120,${.36 + (1-point.depth)*.13})`;
+      ctx.beginPath(); ctx.arc(point.x,point.y,radius,0,Math.PI*2); ctx.fill();
+    });
+  }
+  function canAnimate() {
+    return !document.hidden && !printing.matches;
+  }
+  function tick(now) {
+    frame = 0;
+    if (!canAnimate()) return;
+    if (!lastTime) lastTime = now;
+    const delta = now-lastTime;
+    // Cap drawing at 30 fps and avoid jumps when a tab becomes visible again.
+    if (delta >= 1000/30) {
+      elapsed += Math.min(delta, 100) / 1000;
+      lastTime = now;
+      draw();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    frame = 0; lastTime = 0;
+    draw();
+    if (canAnimate()) frame = requestAnimationFrame(tick);
+  }
+  function resize() {
+    width = document.documentElement.clientWidth;
+    height = window.innerHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    draw();
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  document.addEventListener('visibilitychange', syncMotion);
+  printing.addEventListener('change', syncMotion);
+  window.addEventListener('pagehide', () => cancelAnimationFrame(frame));
+  window.addEventListener('pageshow', syncMotion);
+  resize();
+  syncMotion();
+})();
+</script>
+<script src="timeline/timeline.js"></script>
+<script>
+(() => {
+  const menu = document.getElementById('primary-nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const narrow = matchMedia('(max-width:880px)');
+  const setOpen = value => toggle.setAttribute('aria-expanded', String(value));
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a') && narrow.matches) setOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  const outside = e => {
+    if (!menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  };
+  document.addEventListener('click', outside);
+  document.addEventListener('focusin', outside);
+  narrow.addEventListener('change', () => setOpen(false));
+})();
+</script>
+</body></html>
