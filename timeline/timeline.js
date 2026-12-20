@@ -10,6 +10,42 @@
   let current=0,waiting=null;
   const pad=n=>String(n).padStart(2,'0');
   const leftOf=i=>cards[i].offsetLeft;
+  // Give each slide a full interval after navigation or interaction.
+  const status=one('.mt-status');
+  const interval=2000;
+  let inView=false, hovering=false, pressing=false, autoplayTimer;
+  function scheduleSlide(){
+    clearTimeout(autoplayTimer);
+    const paused=!inView || document.hidden || motion.matches || hovering || pressing ||
+      one(':focus-visible') || one('.mt-expanded');
+    status.setAttribute('aria-live',paused?'polite':'off');
+    if(!paused)autoplayTimer=setTimeout(()=>step(1),interval);
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      inView=entry.isIntersecting && entry.intersectionRatio>=.1;
+      scheduleSlide();
+    },{threshold:.1}).observe(track);
+  }else{
+    inView=true;
+  }
+  track.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse'){hovering=true;scheduleSlide();}
+  });
+  track.addEventListener('pointerleave',e=>{
+    if(e.pointerType==='mouse'){hovering=false;scheduleSlide();}
+  });
+  root.addEventListener('pointerdown',()=>{pressing=true;scheduleSlide();});
+  const release=()=>{if(pressing){pressing=false;scheduleSlide();}};
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  window.addEventListener('blur',release);
+  root.addEventListener('focusin',scheduleSlide);
+  root.addEventListener('focusout',()=>queueMicrotask(scheduleSlide));
+  motion.addEventListener('change',scheduleSlide);
+  document.addEventListener('visibilitychange',scheduleSlide);
+  window.addEventListener('pageshow',scheduleSlide);
+  window.addEventListener('pagehide',()=>clearTimeout(autoplayTimer));
   function alignMarker(i,instant){
     const a=dates[i].parentElement.getBoundingClientRect(),b=ruler.getBoundingClientRect();
     if(ruler.scrollWidth<=ruler.clientWidth+1)return;
@@ -33,13 +69,15 @@
       group.classList.toggle('mt-past',k<active);
     });
     one('.mt-count').innerHTML='<strong>'+pad(i+1)+'</strong> / '+pad(cards.length);
-    one('.mt-status').textContent=(i+1)+' of '+cards.length+'. '+dates[i].getAttribute('aria-label');
+    scheduleSlide();
+    status.textContent=(i+1)+' of '+cards.length+'. '+dates[i].getAttribute('aria-label');
     alignMarker(i,instant);
   }
   function zoom(card,open,figure){
     const target=figure||one('.mp-selected',card);
     if(!target)return;
     card.classList.toggle('mt-expanded',open);
+    scheduleSlide();
     target.classList.toggle('mp-selected',open);
     const btn=one('.mp-zoom',target);
     btn.setAttribute('aria-pressed',String(open));
