@@ -47,6 +47,21 @@
   });
   labelPlayback();
   all('.mp-zoom').forEach(labelFigure);
+  // Table II, SCCC 2023. Compare one pair of phase angles at a time.
+  const picker=one('.angle-picker');
+  if(picker){
+    const panel=picker.closest('figure');
+    function showAngles(){
+      const bus=one('input:checked',picker);
+      const nr=Number(bus.dataset.nr), gcn=Number(bus.dataset.gcn);
+      const degrees=value=>value.toFixed(2).replace('-', '−').replace('.',spanish()?',':'.')+'°';
+      const values={bus:bus.value,nr:degrees(nr),gcn:degrees(gcn),gap:degrees(Math.abs(nr-gcn))};
+      all('[data-angle]',panel).forEach(el=>el.textContent=values[el.dataset.angle]);
+    }
+    picker.addEventListener('change',showAngles);
+    document.addEventListener('site-language-change',showAngles);
+    showAngles();
+  }
   function scheduleSlide(){
     clearTimeout(autoplayTimer);
     const paused=!playing() || !inView || document.hidden || hovering || pressing ||
@@ -197,12 +212,14 @@
   },{passive:true});
   ['touchstart','wheel','pointerdown'].forEach(type=>track.addEventListener(type,()=>{waiting=null},{passive:true}));
   root.addEventListener('keydown',e=>{
-    if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input'))return;
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key==='Escape'){
+      const back=e.target.closest('.mp-selected')?.querySelector('.mp-zoom');
       zoom(cards[current],false);
+      back?.focus({preventScroll:true});
       return;
     }
-    if(e.target.closest('.mt-expanded .mp-art'))return;
+    if(e.target.matches('input')||e.target.closest('.mt-expanded .mp-art'))return;
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
     e.preventDefault();
     if(e.key==='Home'||e.key==='End')go(e.key==='Home'?0:cards.length-1);
@@ -218,7 +235,7 @@
       let pan=null, moved=false;
       art.addEventListener('pointerdown',e=>{
         moved=false;
-        if(e.pointerType!=='mouse'||e.button!==0||!card.classList.contains('mt-expanded'))return;
+        if(e.pointerType!=='mouse'||e.button!==0||!card.classList.contains('mt-expanded')||e.target.closest('.angle-picker'))return;
         pan={x:e.clientX,y:e.clientY,l:art.scrollLeft,t:art.scrollTop};
         art.setPointerCapture(e.pointerId);
       });
@@ -230,7 +247,7 @@
       });
       art.addEventListener('lostpointercapture',()=>{pan=null});
       art.addEventListener('click',e=>{
-        if(moved)return;
+        if(moved||e.target.closest('.angle-picker'))return;
         const b=art.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;
         toggle();
         if(card.classList.contains('mt-expanded'))art.scrollLeft=x*art.scrollWidth-art.clientWidth/2;

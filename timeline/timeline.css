@@ -443,3 +443,42 @@ header {background:white}
 }
 html[lang=es] #timeline {--pan-hint:"Desliza para mover"}
 .mp-priorities thead th {white-space:pre-line}
+
+/* In the enlarged chart, each bus can be selected by touch, mouse or keyboard. */
+.angle-picker {display:none}
+.mp-angles.mp-selected .mp-art {container-type:size;display:grid;overflow:hidden}
+.mp-sccc .mp-angles.mp-selected.mp-still .mp-photo {
+  position:relative;
+  width:min(100cqw, 100cqh * 400 / 236);
+  height:auto;
+  aspect-ratio:400 / 236;
+}
+/* Plot columns on the 400 × 236 viewBox start at x=49.675 and span 26.65 units each. */
+.mp-selected .angle-picker {
+  display:grid;grid-template-columns:repeat(13,1fr);
+  position:absolute;left:12.41875%;width:86.6125%;top:13%;bottom:0;
+}
+.angle-picker input {
+  appearance:none;cursor:pointer;margin:0;width:100%;height:100%;min-width:0;
+  border:0;border-radius:3px;background:transparent;
+}
+.angle-picker input:hover {background:rgba(41,89,161,.06)}
+.angle-picker input:checked {background:rgba(41,89,161,.09);box-shadow:inset 0 -3px #2959a1}
+.angle-picker input:focus-visible {outline:2px solid #184583;outline-offset:-2px}
+.mp-sccc .mp-angles.mp-selected .mp-detail {flex-direction:column;gap:6px;padding:6px 10px 12px}
+.angle-hint {font-size:.83rem;color:var(--muted)}
+.angle-values {display:flex;align-items:center;justify-content:center;gap:1.5rem;font-variant-numeric:tabular-nums}
+.angle-values > span {white-space:nowrap}
+.angle-values b {margin-left:3px}
+.angle-values [data-angle=nr] {color:#2959a1}
+.angle-values [data-angle=gcn] {color:#b34009}
+@media (max-width:760px) {
+  .mt-expanded .mp-sccc:has(.mp-angles.mp-selected) {height:clamp(338px,92vw,480px)}
+  .angle-values {display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;line-height:1.35}
+  .angle-values > span {display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .angle-values > span:nth-child(2) {grid-area:2 / 1}
+  .angle-values > span:nth-child(4) {grid-column:1/-1;justify-content:center}
+  .angle-values > span:first-child {grid-column:1/-1;justify-content:center}
+  .mp-angles .angle-hint {font-size:.76rem}
+  .mp-angles .angle-values {font-size:clamp(.71rem,3.3vw,.86rem)}
+}
