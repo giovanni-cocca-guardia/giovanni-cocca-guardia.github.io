@@ -19,7 +19,7 @@
 #timeline li::before,#timeline li::after {position:absolute;content:'';height:2px;background:var(--track,#cddbdd);top:41px;left:0;right:50%;z-index:-1}
 #timeline li::after {left:50%;right:0}
 #timeline li.mt-first:before,#timeline li.mt-last:after {display:none}
-#timeline li.mt-past::after,#timeline li.mt-past::before,#timeline li:has([aria-current])::before {background:#329d98}
+#timeline li.mt-past::after,#timeline li.mt-past::before,#timeline li:has([aria-current])::before {background:var(--progress,#329d98)}
 #timeline li button {width:100%;display:grid;gap:9px;place-items:center;grid-template-rows:19px 14px minmax(20px,auto);line-height:1.25;padding:7px 0 8px}
 #timeline li button:focus-visible {outline-offset:-2px}
 .mt-date {color:#52646f;font-size:.76rem;white-space:nowrap;letter-spacing:.005em;font-variant-numeric:tabular-nums}
@@ -28,7 +28,7 @@
 [data-kind=papers] .mt-dot {border-radius:2px;transform:rotate(45deg);width:10px;height:10px}
 .mt-past .mt-dot {background:#e1f1ef;border-color:#3c928f}
 #timeline [aria-current] :is(.mt-date,.mt-venue),#timeline li button:hover :is(.mt-date,.mt-venue) {color:var(--green);font-weight:700}
-#timeline [aria-current] .mt-dot {background:var(--green);border-color:var(--green);box-shadow:0 0 0 3px var(--paper),0 0 0 5px #66aaa7}
+#timeline [aria-current] .mt-dot {background:var(--green);border-color:var(--green);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ring,#66aaa7)}
 #timeline li button:hover .mt-dot {border-color:var(--green)}
 .mt-track {display:flex;overflow-x:auto;overflow-y:hidden;position:relative;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;align-items:stretch;gap:30px;outline:none}
 .mt-slide {display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);grid-template-areas:"figure copy";gap:clamp(22px,3.2vw,45px);align-items:center;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;flex:0 0 100%;min-width:0;padding:4px 0}
@@ -40,7 +40,7 @@
 .mt-note {margin-top:18px;border-left:2px solid #3e9e97;padding-left:12px;font-size:.92rem;color:#284652;line-height:1.48}
 .mt-reference {color:var(--slate);font-size:.78rem;line-height:1.52;margin:20px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mt-reference span:first-child {color:var(--green);font-weight:630}
-.mt-reference span + span:before {content:'·';padding:0 7px;color:#6d9299}
+.mt-reference span + span:before {content:'·';padding:0 7px;color:var(--separator,#6d9299)}
 .mt-status {position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 @media(max-width:1140px){
  .mt-slide {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
@@ -359,7 +359,7 @@
 .mp-priorities :is(td,th) {padding:2px 3px}
 .mp-priorities tr > :not(:first-child){text-align:center}
 .mp-priorities tr > :last-child {font-weight:650;text-align:right}
-.mp-priorities tbody tr:last-child > * {color:var(--green);font-weight:700;border-top:1.5px solid #9dc3c4}
+.mp-priorities tbody tr:last-child > * {color:var(--green);font-weight:700;border-top:1.5px solid var(--separator,#9dc3c4)}
 .mp-priorities tbody tr:not(:last-child) th::before {content:"";display:inline-block;width:.58em;height:.58em;border-radius:50%;background:#64b137;margin-right:6px;vertical-align:.06em}
 .mp-priorities tbody tr:nth-child(2) th::before {background:#ecaf03}
 .mp-priorities tbody tr:nth-child(3) th::before {background:#cf463e}
@@ -485,26 +485,32 @@ html[lang=es] #timeline {--pan-hint:"Desliza para mover"}
 /* Keep scientific images on their own light backing so labels and colors stay intact. */
 @media screen {
   [data-theme=dark] #timeline {
-    --green:var(--accent);--slate:var(--muted);--hair:#374b59;
-    --track:#415868;--marker:#79b2bd;
+    --green:var(--ink);--slate:var(--muted);--hair:#393939;
+    --track:#4a4a4a;--marker:#929292;--progress:#bcbcbc;
+    --ring:#ededed;--separator:#8a8a8a;
   }
   [data-theme=dark] .mt-date {color:var(--muted)}
-  [data-theme=dark] .mt-text {color:#bccdda}
-  [data-theme=dark] .mt-note {color:#dce9ee;border-color:#50bdaf}
+  [data-theme=dark] .mt-venue {color:#c8c8c8}
+  [data-theme=dark] .mt-text {color:#c7c7c7}
+  [data-theme=dark] .mt-note {color:var(--accent);border-color:#adadad}
   [data-theme=dark] .mt-dot {border-color:var(--marker)}
-  [data-theme=dark] .mt-past .mt-dot {background:#183e43;border-color:#58b6ad}
-  [data-theme=dark] #timeline .mt-controls button {border-color:#577785}
-  [data-theme=dark] #timeline .mt-controls .mt-playback:not(:hover) {background:#16323d;border-color:#477581}
+  [data-theme=dark] .mt-past .mt-dot {background:var(--progress);border-color:var(--progress)}
+  [data-theme=dark] #timeline .mt-controls button {border-color:var(--control-line)}
+  [data-theme=dark] #timeline .mt-controls .mt-playback:not(:hover) {background:var(--wash);border-color:var(--control-line)}
   [data-theme=dark] #timeline .mt-controls button:hover {border-color:var(--green)}
   [data-theme=dark] #timeline button:focus-visible,
-  [data-theme=dark] #timeline:focus-visible {outline-color:#f6bc64}
-  [data-theme=dark] .mp-tile figcaption {background:#1b303e;color:#e3eef4}
+  [data-theme=dark] #timeline:focus-visible {outline-color:var(--ink)}
+  [data-theme=dark] .mp-tile figcaption {background:#242424;color:var(--ink)}
   [data-theme=dark] .mp-tile {background:var(--wash)}
   [data-theme=dark] .mp-tile:not(.mp-table) .mp-art {background:white;color-scheme:light}
   [data-theme=dark] .mp-table table {color:var(--ink)}
   [data-theme=dark] .mp-table :is(th,td) {border-bottom-color:var(--hair)}
   [data-theme=dark] .mp-selected .mp-detail {color:var(--ink)}
-  [data-theme=dark] .mp-key::before {box-shadow:0 0 0 1px #a1b4c4}
+  [data-theme=dark] .angle-picker input:hover {background:rgba(0,0,0,.06)}
+  [data-theme=dark] .angle-picker input:checked {background:rgba(0,0,0,.09);box-shadow:inset 0 -3px #333}
+  [data-theme=dark] #timeline .angle-picker input:focus-visible {outline-color:#333}
+  /* The data keys correspond to series in the original scientific figures. */
+  [data-theme=dark] .mp-key::before {box-shadow:0 0 0 1px #aaa}
   [data-theme=dark] .angle-values [data-angle=nr] {color:#99c4ff}
   [data-theme=dark] .angle-values [data-angle=gcn] {color:#ffb087}
 }

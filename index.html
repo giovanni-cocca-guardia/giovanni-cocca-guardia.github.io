@@ -198,7 +198,7 @@
   function applyTheme() {
     const dark = preference === 'dark' || (preference !== 'light' && system.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
-    bar.content = dark ? '#0d1721' : '#ffffff';
+    bar.content = dark ? '#0d0d0d' : '#ffffff';
     if (!button) return;
     button.setAttribute('aria-pressed', String(dark));
     button.title = root.lang === 'es'
@@ -707,23 +707,28 @@ footer { background: rgba(var(--paper-rgb),.93); }
 @media screen {
   :root[data-theme=dark] {
     color-scheme:dark;
-    --ink:#edf4f8;
-    --muted:#b6c6d3;
-    --accent:#70ded1;
-    --link-hover:#acfff1;
-    --line:#2b3d4b;
-    --paper-rgb:13,23,33;
-    --wash:#162634;
-    --control-line:#415b6b;
-    --control-hover:#203c47;
-    --on-accent:#08222b;
+    --ink:#f5f5f5;
+    --muted:#bdbdbd;
+    --accent:#e2e2e2;
+    --link-hover:#fff;
+    --line:#303030;
+    --paper-rgb:13,13,13;
+    --wash:#191919;
+    --control-line:#666;
+    --control-hover:#303030;
+    --on-accent:#0d0d0d;
   }
-  [data-theme=dark] .button {background:var(--accent);color:var(--on-accent)}
-  [data-theme=dark] .button:hover {background:var(--link-hover)}
-  [data-theme=dark] .contact {background:#132633;border-top:1px solid var(--line)}
-  [data-theme=dark] .tag {background:#183b42;color:#a4eee3}
+  [data-theme=dark] .portrait img {filter:grayscale(1)}
+  [data-theme=dark] .button {background:var(--ink);color:var(--on-accent)}
+  [data-theme=dark] .button:hover {background:#d2d2d2}
+  [data-theme=dark] .contact {background:var(--wash);border-top:1px solid var(--line)}
+  [data-theme=dark] .contact p {color:var(--muted)}
+  [data-theme=dark] .contact a {color:var(--ink)}
+  [data-theme=dark] :is(.links,.contact) a:hover {color:var(--link-hover);text-decoration-thickness:2px}
+  [data-theme=dark] .tag {background:#2b2b2b;color:var(--accent)}
   [data-theme=dark] .tool {border-radius:3px}
-  [data-theme=dark] :focus-visible {outline-color:#f8bc68}
+  [data-theme=dark] ::selection {background:#dcdcdc;color:#111}
+  :root[data-theme=dark] :focus-visible {outline-color:var(--ink)}
 }
 </style>
 </head>
@@ -1112,7 +1117,7 @@ waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><spa
         depth, perspective, size: node.size
       };
     });
-    const rgb = document.documentElement.dataset.theme === 'dark' ? '88,196,201' : '0,108,120';
+    const rgb = document.documentElement.dataset.theme === 'dark' ? '160,160,160' : '0,108,120';
     ctx.lineWidth = .85;
     edges.forEach(([i,j]) => {
       const a=points[i], b=points[j];
