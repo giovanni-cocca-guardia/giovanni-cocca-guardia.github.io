@@ -12,7 +12,7 @@
   const leftOf=i=>cards[i].offsetLeft;
   // Give each slide a full interval after navigation or interaction.
   const status=one('.mt-status');
-  const interval=2000;
+  const interval=6000;
   let inView=false, hovering=false, pressing=false, autoplayTimer;
   const playback=one('.mt-playback');
   const spanish=()=>document.documentElement.lang==='es';

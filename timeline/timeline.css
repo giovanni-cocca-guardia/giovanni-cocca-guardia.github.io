@@ -35,7 +35,6 @@ header {background:white}
 .mt-slide {display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);grid-template-areas:"figure copy";gap:clamp(22px,3.2vw,45px);align-items:center;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;flex:0 0 100%;min-width:0;padding:4px 0}
 .mt-view {grid-area:figure;min-width:0}
 .mt-copy {grid-area:copy;min-width:0;align-self:center}
-.mt-kicker {color:var(--green);text-transform:uppercase;letter-spacing:.115em;font-size:.745rem;font-weight:700;line-height:1.52;margin:0 0 10px}
 .mt-copy h3 {font:400 clamp(1.64rem,2.59vw,2.1rem)/1.12 Georgia,serif;letter-spacing:-.029em;text-wrap:balance;margin:0 0 15px}
 .mt-presentation {color:var(--green);font-size:.9rem;line-height:1.45;font-weight:500;text-wrap:pretty;margin:0 0 12px}
 .mt-text,.mt-note {color:#39515c;font-size:clamp(.94rem,1.25vw,1.01rem);line-height:1.56;text-wrap:pretty;margin:0}
@@ -54,7 +53,6 @@ header {background:white}
  .mt-heading {gap:15px}
  .mt-copy h3 {font-size:1.57rem}
  .mt-text,.mt-note {font-size:.89rem;line-height:1.44}
- .mt-kicker {font-size:.66rem}
  .mt-slide {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
  .mt-count {display:none}
  .mt-reference {margin-top:14px}
@@ -74,7 +72,6 @@ header {background:white}
  .mt-slide {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"figure" "copy";align-items:start;gap:18px}
  .mt-copy {align-self:start}
  .mt-copy h3 {font-size:clamp(1.48rem,5.7vw,1.75rem);margin:0 0 9px;text-wrap:pretty}
- .mt-kicker {margin:0 0 6px}
  .mt-note {margin-top:12px}
  .mt-text,.mt-note {font-size:.905rem;line-height:1.48}
  .mt-reference {font-size:.72rem;padding-right:20px}
@@ -336,7 +333,6 @@ header {background:white}
  .mt-copy h3[data-length=long],.mt-copy h3[data-length=medium] {font-size:clamp(1.32rem,5.35vw,1.6rem);margin-bottom:10px}
 }
 @media(min-width:761px) and (max-width:960px){
- .mt-copy:has(h3[data-length=long]) .mt-kicker {letter-spacing:.065em}
  .mt-copy:has(h3[data-length=long]) :is(.mt-note,.mt-text) {font-size:.875rem;line-height:1.4}
 }
 /* The doctoral figures use the same labels and scales at every zoom level. */
@@ -363,15 +359,14 @@ header {background:white}
 .mp-key::before {content:"";width:22px;height:3px;background:#112451;border-radius:3px}
 .mp-noise::before {background:#db4609}
 @media(max-width:760px) {
- .mt-slide:not(.mt-expanded) {grid-template-areas:none;grid-template-rows:repeat(7,max-content);align-content:start;row-gap:0}
+ .mt-slide:not(.mt-expanded) {grid-template-areas:none;grid-template-rows:repeat(6,max-content);align-content:start;row-gap:0}
  .mt-slide:not(.mt-expanded) .mt-copy {display:contents}
- .mt-kicker {grid-area:1 / 1}
- .mt-copy h3 {grid-area:2 / 1}
- .mt-presentation {grid-area:3 / 1;font-size:.875rem;margin-bottom:10px}
- .mt-slide:not(.mt-expanded) .mt-view {grid-area:4 / 1;margin:3px 0 13px}
- .mt-text {grid-area:5 / 1}
- .mt-note {grid-area:6 / 1}
- .mt-reference {grid-area:7 / 1}
+ .mt-copy h3 {grid-area:1 / 1}
+ .mt-presentation {grid-area:2 / 1;font-size:.875rem;margin-bottom:10px}
+ .mt-slide:not(.mt-expanded) .mt-view {grid-area:3 / 1;margin:3px 0 13px}
+ .mt-text {grid-area:4 / 1}
+ .mt-note {grid-area:5 / 1}
+ .mt-reference {grid-area:6 / 1}
  .mp-phd {grid-template-rows:minmax(0,1.9fr) minmax(0,1fr)}
  :is(.mp-undergraduate,.mp-masters,.mp-phd) .mp-selected .mp-detail {font-size:.82rem}
  .mp-phd .mp-landscape .mp-detail span:first-child {flex-basis:100%}
