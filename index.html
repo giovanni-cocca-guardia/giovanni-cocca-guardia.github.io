@@ -689,8 +689,8 @@ footer { background: rgba(255,255,255,.93); }
    <div class="mt-copy">
     <h3 id="mt-title-0" data-length="medium">Topological study and application of neural networks associated with the graph of a power system</h3>
     <p class="mt-presentation">This work is part of my undergraduate thesis.</p>
-    <p class="mt-text">I used 120,000 simulated cases to train and test a graph attention network that predicts voltage magnitude and phase at all 39 buses. In the six snapshots, node color shows voltage and line color shows loading.</p>
-    <p class="mt-note">The network averaged 10.6 ms per case, compared with 14.4 ms for Newton–Raphson.</p>
+    <p class="mt-text">I trained and tested a graph attention network on 120,000 simulated operating conditions for the IEEE 39-bus system. The model estimated voltage magnitude and phase angle at each bus.</p>
+    <p class="mt-note">Even in simulations where Newton–Raphson failed to converge, the trained network produced power-flow estimates for all 39 buses.</p>
     <p class="mt-reference"><span>10 Jul 2023</span> <span>Pontificia Universidad Católica de Valparaíso</span></p>
    </div>
    <div class="mt-view mp-undergraduate"><figure class="mp-tile mp-buses mp-print">
@@ -714,8 +714,8 @@ footer { background: rgba(255,255,255,.93); }
    <div class="mt-copy">
     <h3 id="mt-title-1" data-length="standard">Comparing Graph Neural Network and Newton-Raphson for Power Flow</h3>
     <p class="mt-presentation">This work was presented at the 42nd IEEE International Conference of the Chilean Computer Science Society (SCCC 2023).</p>
-    <p class="mt-text">In my undergraduate research, I used a graph neural network to estimate bus voltages and compared the results with Newton–Raphson solutions.</p>
-    <p class="mt-note">In a follow-up study, we trained a graph transformer on both high- and low-voltage grids. The R² scores shown here cover the high-voltage test cases.</p>
+    <p class="mt-text">In one of our first studies of electrical circuits as graphs, we modeled CIGRE’s meshed high-voltage grid. We used Newton–Raphson power-flow solutions as a reference.</p>
+    <p class="mt-note">In related preliminary tests, a graph attention network (GAT) used information from neighboring buses to estimate voltage magnitude and phase angle at each bus.</p>
     <p class="mt-reference"><span>Oct 2023</span> <span>Concepción, Chile</span><a class="source-link" href="https://events.vtools.ieee.org/m/360268" target="_blank" rel="noopener noreferrer" aria-label="Conference details · SCCC 2023 (opens in a new tab)">Conference details<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
    </div>
    <div class="mt-view mp-sccc"><figure class="mp-tile mp-wide mp-print">
@@ -723,17 +723,17 @@ footer { background: rgba(255,255,255,.93); }
  <div class="mp-art"><span class="mp-plates"><span class="mp-photo "><img src="timeline/hv-network.webp" alt="CIGRE high-voltage transmission network in a single-line diagram." draggable="false" decoding="async"></span><span class="mp-photo "><img src="timeline/hv-graph.webp" alt="The equivalent graph represents buses as nodes and branches as edges." draggable="false" decoding="async"></span></span></div>
 </figure>
 <figure class="mp-tile  mp-still">
- <figcaption>Bus voltages · test sample 1<button type="button" class="mp-zoom" aria-label="Enlarge Bus voltages · test sample 1" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
- <div class="mp-art"><span class="mp-photo "><img src="timeline/hv-sample.png" alt="Follow-up study, figure 10. Graph transformer and Newton–Raphson estimates nearly overlap for this high-voltage test case." draggable="false" decoding="async"></span></div>
+ <figcaption>GAT · Local attention<button type="button" class="mp-zoom" aria-label="Enlarge GAT · Local attention" aria-pressed="false" title="Enlarge figure"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button></figcaption>
+ <div class="mp-art"><span class="mp-photo "><img src="timeline/hv-sample.png" alt="Conceptual GAT diagram. Bus i weights information from its neighbors j, k and l to estimate its voltage magnitude and phase angle." draggable="false" decoding="async"></span></div>
 </figure>
-<figure class="mp-tile mp-table mp-accuracy"><figcaption>Follow-up study · HV test set</figcaption><div class="mp-art"><table aria-label="Follow-up study · HV test set"><thead><tr><th scope="col">Voltage</th><th scope="col">R²</th></tr></thead><tbody><tr><th scope="row">Magnitude</th><td>0.994</td></tr><tr><th scope="row">Phase angle</th><td>0.999</td></tr></tbody></table></div></figure></div>
+<figure class="mp-tile mp-table mp-accuracy"><figcaption>Circuit to graph</figcaption><div class="mp-art"><table aria-label="Circuit to graph"><thead><tr><th scope="col">Circuit</th><th scope="col">Graph</th></tr></thead><tbody><tr><th scope="row">Bus</th><td>Node</td></tr><tr><th scope="row">Line</th><td>Edge</td></tr><tr><th scope="row">Transformer</th><td>Edge</td></tr></tbody></table></div></figure></div>
  </article>
 <article class="mt-slide" id="rt-power-flow" aria-labelledby="mt-title-2" data-kind="events" inert>
    <div class="mt-copy">
     <h3 id="mt-title-2" data-length="standard">Supervised Learning for Power Flow with Graph Transformer Network Architecture</h3>
-    <p class="mt-presentation">This work was presented at the Summer School in Computational Intelligence (EVIC 2023).</p>
-    <p class="mt-text">I used 200,000 simulated graphs with a fixed topology to train and evaluate a transformer that predicts voltage magnitude and phase at each bus.</p>
-    <p class="mt-note">First prize in the EVIC 2023 poster competition. The transformer averaged 2.11 ms per case, compared with 15.34 ms for Newton–Raphson.</p>
+    <p class="mt-presentation">This work won first prize in the poster competition at the Summer School in Computational Intelligence (EVIC 2023).</p>
+    <p class="mt-text">I trained and evaluated a graph transformer on 200,000 simulations of a fixed grid. The five edge features were resistance, reactance, susceptance, tap ratio and phase shift.</p>
+    <p class="mt-note">The transformer cut average computation time per case by 86% compared with Newton–Raphson. On the test set, mean absolute errors were 0.309 kV for voltage magnitude and 0.510° for phase angle.</p>
     <p class="mt-reference"><span>Dec 2023</span> <span>Santiago, Chile</span><a class="source-link" href="https://idia.uchile.cl/2023/12/exitosa-edicion-numero-20-de-la-escuela-de-verano-en-inteligencia-computacional/#attachment_1601:~:text=el%20primer%20lugar%20lo%20gan%C3%B3%20Giovanni%20Cocca" target="_blank" rel="noopener noreferrer" aria-label="Poster award · EVIC 2023 (opens in a new tab)">Poster award<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
    </div>
    <div class="mt-view mp-power-flow"><figure class="mp-tile mp-wide mp-still">
@@ -753,8 +753,8 @@ footer { background: rgba(255,255,255,.93); }
    <div class="mt-copy">
     <h3 id="mt-title-3" data-length="medium">Assessing the Energy Impact and Carbon Footprint of AI Model Training: A Case Study Using GPU Servers</h3>
     <p class="mt-presentation">This work was presented at the XV Latin American Congress on Generation and Transmission of Electrical Energy (CLAGTEE 2024).</p>
-    <p class="mt-text">We monitored two NVIDIA H100 GPUs at PUCV for a week and matched their power use to the carbon intensity of Chile’s grid. Shading marks the period from 6 pm to 3 am.</p>
-    <p class="mt-note">The GPUs used 40.81 kWh over the week, with estimated emissions of 9.52 kg CO₂e.</p>
+    <p class="mt-text">We monitored two NVIDIA H100 GPUs at PUCV for a week. To estimate emissions, we matched their electricity use to Chile’s grid carbon intensity at the time of use.</p>
+    <p class="mt-note">The two GPUs used 40.81 kWh that week, accounting for an estimated 9.52 kg of CO₂e. Emissions peaked between 6 p.m. and 3 a.m., when fossil fuels dominated generation.</p>
     <p class="mt-reference"><span>Nov 2024</span> <span>Mar del Plata, Argentina</span><a class="source-link" href="https://clagtee.fi.mdp.edu.ar/full-papers-search-engine/papers/ID071.pdf" target="_blank" rel="noopener noreferrer" aria-label="Full paper (PDF) · CLAGTEE 2024 (opens in a new tab)">Full paper (PDF)<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
    </div>
    <div class="mt-view mp-energy"><figure class="mp-tile mp-wide mp-still">
@@ -774,8 +774,8 @@ footer { background: rgba(255,255,255,.93); }
    <div class="mt-copy">
     <h3 id="mt-title-4" data-length="long">Simplified Physical Stability Assessment of Chilean Mine Waste Storage Facilities Using GIS and AI: Application in the Antofagasta Region</h3>
     <p class="mt-presentation">I co-authored a paper based on my master’s thesis, published in IEEE Access on 16 January 2025.</p>
-    <p class="mt-text">I used Sentinel-2 imagery to map waste rock and leaching waste deposits. I then combined their outlines with six GIS layers to assess physical stability and set inspection priorities.</p>
-    <p class="mt-note">Of the 124 deposits we assessed in Antofagasta, 105 received moderate inspection priority. Only one, a leaching waste deposit, received high priority.</p>
+    <p class="mt-text">I mapped 124 waste rock and leaching waste deposits in Antofagasta using Sentinel-2 imagery. I combined their outlines with six GIS layers to assess physical stability and prioritize inspections.</p>
+    <p class="mt-note">Of the six deposits identified in a single satellite image of Chuquicamata, five received moderate inspection priority and one received low priority.</p>
     <p class="mt-reference"><span>Dec 2024</span> <span>Pontificia Universidad Católica de Valparaíso</span><a class="source-link" href="https://ieeexplore.ieee.org/abstract/document/10843715" target="_blank" rel="noopener noreferrer" aria-label="Read the IEEE Access paper (opens in a new tab)">Read the IEEE Access paper<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
    </div>
    <div class="mt-view mp-masters"><figure class="mp-tile mp-assess mp-still">
@@ -795,7 +795,7 @@ waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><spa
     <h3 id="mt-title-5" data-length="long">Symmetry-Enhanced AI: Improving Mine Waste Storage Facilities Detection and Segmentation for Simplified Physical Stability Assessment in Chile</h3>
     <p class="mt-presentation">This work was presented at the Latin American Meeting in Artificial Intelligence (KHIPU 2025).</p>
     <p class="mt-text">Tailings facilities vary in shape, color and orientation. We rotated each Sentinel-2 image together with its mask to teach the model how the boundary should move.</p>
-    <p class="mt-note">In the KHIPU experiment, rotation augmentation increased segmentation mean average precision from 0.555 to 0.922.</p>
+    <p class="mt-note">For segmentation, training with rotations increased mean average precision (mAP) by 36.7 percentage points and average recall (AR) by 20.7 points.</p>
     <p class="mt-reference"><span>Mar 2025</span> <span>Santiago, Chile</span><a class="source-link" href="https://khipu.ai/khipu2025/poster-sessions-2025/#:~:text=Symmetry%2DEnhanced%20AI%3A%20Improving%20Mine%20Waste%20Storage%20Facilities" target="_blank" rel="noopener noreferrer" aria-label="Poster 131 abstract · KHIPU 2025 (opens in a new tab)">Poster 131 abstract<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
    </div>
    <div class="mt-view mp-symmetry"><figure class="mp-tile mp-examples">
@@ -813,7 +813,7 @@ waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><spa
     <h3 id="mt-title-6" data-length="long">Symmetry-Enhanced AI and GIS Framework Using Open Data for Simplified Physical Stability Assessment of Tailings Storage Facilities in Chile</h3>
     <p class="mt-presentation">This work was published in the IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (IEEE JSTARS).</p>
     <p class="mt-text">We used Sentinel-2 imagery to map tailings facilities in Chile. We combined these maps with GIS layers and the national inventory to identify which sites to inspect first.</p>
-    <p class="mt-note">The red outlines extend 1 km beyond each purple mask to capture nearby features such as faults.</p>
+    <p class="mt-note">Among the facilities we could assess, the system assigned the same inspection priority as geotechnical experts in 83% of cases in Antofagasta and 87% in Valparaíso.</p>
     <p class="mt-reference"><span>20 Jul 2026</span> <span>doi 10.1109/JSTARS.2026.3715431</span><a class="source-link" href="https://doi.org/10.1109/JSTARS.2026.3715431" target="_blank" rel="noopener noreferrer" aria-label="Read paper · IEEE JSTARS 2026 (opens in a new tab)">Read paper<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
    </div>
    <div class="mt-view mp-jstars"><figure class="mp-tile mp-methodology mp-still">
@@ -834,7 +834,7 @@ waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><spa
     <h3 id="mt-title-7" data-length="medium">A Physics-AI Framework for Video-Assisted Electric Potential Mapping Using 2D FEM: A Tesla Coil Case Study</h3>
     <p class="mt-presentation">This work was presented at the XVI Latin American Congress on Electricity Generation and Transmission (CLAGTEE 2026).</p>
     <p class="mt-text">We estimated electric potential from the geometry of a Tesla coil and a metal ruler. We then tested whether visual features from DINOv3 or I-JEPA could improve that estimate.</p>
-    <p class="mt-note">Across 92 video frames, the physical adapter matched the finite element simulations most closely. Its mean absolute error was 0.0182 LED-equivalent volts.</p>
+    <p class="mt-note">Across four test videos, the physical adapter had the lowest mean absolute error against the finite element simulations. It used less than 1% of the parameters of either hybrid model.</p>
     <p class="mt-reference"><span>Oct 2026</span> <span>Santiago, Chile</span><a class="source-link" href="https://www.clagtee2026.org/actas/CLAGTEE2026_Book_of_Abstracts.pdf#page=121" target="_blank" rel="noopener noreferrer" aria-label="Abstract (PDF) · CLAGTEE 2026 (opens in a new tab)">Abstract (PDF)<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.75 12.5 3.5M4.75 3.5h7.75v7.75"/></svg></a></p>
    </div>
    <div class="mt-view mp-tesla"><figure class="mp-tile mp-adapters mp-still">
@@ -868,7 +868,7 @@ waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><spa
     <h3 id="mt-title-8" data-length="standard">Ongoing Doctoral Research</h3>
     <p class="mt-presentation">This work is part of my doctoral research proposal.</p>
     <p class="mt-text">I study how energy-based models can help assess the physical stability of mine waste facilities in Chile. I examine how these models learn relationships across different data sources and modalities.</p>
-    <p class="mt-note">For cases A and B, I vary one input at a time and hold the others fixed. Each curve traces how the two model outputs change together.</p>
+    <p class="mt-note">In preliminary tests, changing either variable 2 or variable 3 shifted case A into a different category. Case B kept its original classification in both tests.</p>
     <p class="mt-reference"><span>Dec 2026</span> <span>Pontificia Universidad Católica de Valparaíso</span></p>
    </div>
    <div class="mt-view mp-phd"><figure class="mp-tile mp-trajectory mp-still">
