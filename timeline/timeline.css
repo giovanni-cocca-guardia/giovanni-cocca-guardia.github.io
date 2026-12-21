@@ -16,7 +16,7 @@ header {background:white}
 .mt-ruler {margin:24px 0 26px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
 .mt-ruler::-webkit-scrollbar,.mt-track::-webkit-scrollbar {display:none}
 #timeline ol {list-style:none;display:flex;isolation:isolate;position:relative}
-#timeline li {flex:1 0 102px;min-width:0;position:relative}
+#timeline li {flex:1 0 calc(100% / 9);min-width:0;position:relative;scroll-snap-align:start}
 #timeline li::before,#timeline li::after {position:absolute;content:'';height:2px;background:#cddbdd;top:41px;left:0;right:50%;z-index:-1}
 #timeline li::after {left:50%;right:0}
 #timeline li.mt-first:before,#timeline li.mt-last:after {display:none}
@@ -44,7 +44,6 @@ header {background:white}
 .mt-reference span + span:before {content:'·';padding:0 7px;color:#6d9299}
 .mt-status {position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 @media(max-width:1140px){
- #timeline li {flex-basis:99px}
  .mt-slide {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
  .mt-copy h3 {font-size:1.78rem}
  .mt-note,.mt-text {font-size:.91rem}
@@ -64,7 +63,6 @@ header {background:white}
  .mt-controls {grid-area:1/2;gap:5px}
  #timeline .mt-controls button {width:36px;height:36px}
  .mt-ruler {margin:9px 0 8px}
- #timeline li {flex-basis:88px}
  #timeline li button {gap:6px;grid-template-rows:18px 14px 18px}
  #timeline li::before,#timeline li::after {top:37px}
  .mt-date {font-size:.71rem}
@@ -88,12 +86,11 @@ header {background:white}
 .mt-track.mt-drag {cursor:grabbing;scroll-snap-type:none;user-select:none}
 .mt-track.mt-drag * {cursor:grabbing}
 .mt-ruler {scroll-snap-type:x mandatory;container-type:inline-size}
-#timeline li {flex:1 0 10%;scroll-snap-align:start}
-@container (max-width:979px){#timeline li {flex-basis:12.5%}}
-@container (max-width:789px){#timeline li {flex-basis:16.666667%}}
-@container (max-width:590px){#timeline li {flex-basis:20%}}
-@container (max-width:475px){#timeline li {flex-basis:25%}}
-@container (max-width:345px){#timeline li {flex-basis:33.333333%}}
+/* Keep complete milestones visible as the horizontal timeline narrows. */
+@container (max-width:941px){#timeline li {flex-basis:calc(100% / 7)}}
+@container (max-width:705px){#timeline li {flex-basis:20%}}
+@container (max-width:470px){#timeline li {flex-basis:25%}}
+@container (max-width:395px){#timeline li {flex-basis:calc(100% / 3)}}
 @media(min-width:761px) and (max-height:790px) {
  #timeline {padding:23px 0;--frame:clamp(268px,40vh,315px)}
  .mt-ruler {margin:13px 0 14px}
@@ -276,25 +273,8 @@ header {background:white}
  .mp-tesla .mp-field:not(.mp-selected) figcaption {padding-left:3px;padding-right:1px;font-size:clamp(.55rem,2.38vw,.69rem)}
  .mp-tesla .mp-analysis:not(.mp-selected) figcaption {padding-left:5px}
 }
-/* Two later qualifications share their column with the related conference. */
-.mt-degree {display:none}
-#timeline li button + button {display:flex;align-items:center;justify-content:center;width:100%;padding:2px 0 5px}
-#timeline li button + button > :not(.mt-degree) {display:none}
-#timeline li button + button .mt-degree {display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 7px;border-radius:5px;background:#ecf5f5;color:#185d66;font-size:.715rem;font-weight:575;line-height:1.2;white-space:nowrap}
-#timeline .mt-degree span:last-child {font-variant-numeric:tabular-nums;font-size:.69rem;font-weight:500}
-#timeline li button + button:is(:hover,[aria-current]) .mt-degree {background:var(--green);color:white}
-#timeline li:has(button+button[aria-current]) .mt-dot {background:var(--green);border-color:var(--green);box-shadow:0 0 0 3px white,0 0 0 5px #66aaa7}
 #timeline button[data-kind=education] .mt-dot {border-radius:3px}
 #timeline .mt-ruler {margin:12px 0 13px}
-@container (min-width:1031px){#timeline li button + button .mt-degree {font-size:.68rem;padding-inline:5px;gap:4px}}
-@container (max-width:1000px){
- #timeline li button + button .mt-degree {gap:3px;padding:5px;font-size:.68rem}
- .mt-degree svg {width:14px}
-}
-@container (max-width:800px) {
- #timeline .mt-degree svg {display:none}
- #timeline .mt-degree span:last-child {font-size:.62rem}
-}
 @media(max-width:960px) {
  .mt-heading {gap:10px}
  .mt-venue {font-size:.75rem}
@@ -303,8 +283,6 @@ header {background:white}
 @media(max-width:760px) {
  #timeline .mt-ruler {margin:8px 0 7px}
  .mt-venue {font-size:clamp(.68rem,2.65vw,.74rem)}
- #timeline li button + button .mt-degree {font-size:.625rem;gap:3px;padding:5px 3px}
- #timeline li button + button {padding:0 0 3px}
 
  :is(.mp-undergraduate,.mp-masters,.mp-phd) .mp-selected.mp-still .mp-photo {width:100%;height:100%}
  :is(.mp-undergraduate,.mp-masters,.mp-phd) .mp-selected.mp-still img {height:100%}
@@ -321,14 +299,6 @@ header {background:white}
 .mt-copy:has(h3[data-length=long]) .mt-text {font-size:clamp(.9rem,1.18vw,.98rem);line-height:1.48}
 .mt-copy:has(h3[data-length=long]) .mt-note {margin-top:13px;line-height:1.44}
 .mt-copy:has(h3[data-length=long]) .mt-reference {margin-top:14px}
-.mt-degree > span {white-space:normal}
-@container (max-width:1030px) {
- #timeline li button + button .mt-degree {display:grid;gap:1px;grid-template-rows:auto auto;padding:3px 5px}
- #timeline .mt-degree svg {display:none}
-}
-@container (max-width:395px) {
- #timeline li {flex-basis:33.333333%}
-}
 @media(max-width:760px){
  .mt-copy h3[data-length=long],.mt-copy h3[data-length=medium] {font-size:clamp(1.32rem,5.35vw,1.6rem);margin-bottom:10px}
 }
