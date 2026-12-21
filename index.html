@@ -184,7 +184,48 @@
   ]
 }
 </script>
-<meta name="theme-color" content="#132e3a">
+<meta name="theme-color" content="#ffffff">
+<script>
+// Apply the saved or system theme before the browser paints the page.
+(() => {
+  const key = 'gcg-theme';
+  const root = document.documentElement;
+  const bar = document.querySelector('meta[name="theme-color"]');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let preference, button;
+  try { preference = localStorage.getItem(key); } catch {}
+
+  function applyTheme() {
+    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    bar.content = dark ? '#0d1721' : '#ffffff';
+    if (!button) return;
+    button.setAttribute('aria-pressed', String(dark));
+    button.title = root.lang === 'es'
+      ? (dark ? 'Activar modo claro' : 'Activar modo oscuro')
+      : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  applyTheme();
+  system.addEventListener('change', applyTheme);
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = event.newValue;
+      applyTheme();
+    }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    button = document.querySelector('.theme-toggle');
+    button.addEventListener('click', () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      try { localStorage.setItem(key, preference); } catch {}
+    });
+    document.addEventListener('site-language-change', applyTheme);
+    applyTheme();
+    button.hidden = false;
+  }, {once:true});
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23132e3a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='36' fill='white'%3EG%3C/text%3E%3C/svg%3E" type="image/svg+xml">
 <style>
 :root {
@@ -192,7 +233,12 @@
   --muted: #50616b;
   --accent: #006c78;
   --line: #d9e1e5;
-  --paper: #fff;
+  color-scheme: light;
+  --paper-rgb: 255,255,255;
+  --paper: rgb(var(--paper-rgb));
+  --control-line: #bed1d4;
+  --control-hover: #e5f2f2;
+  --on-accent: white;
   --wash: #f2f6f8;
   --section-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
 }
@@ -205,7 +251,7 @@ body {
   font: 1rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 a { color: var(--accent); text-underline-offset: .22em; }
-a:hover { color: #003e48; }
+a:hover { color: var(--link-hover,#003e48); }
 a:focus-visible, summary:focus-visible {
   outline: 3px solid #cc7500;
   outline-offset: 5px;
@@ -214,7 +260,7 @@ a:focus-visible, summary:focus-visible {
   position: absolute;
   top: -80px;
   left: 20px;
-  background: white;
+  background: var(--paper);
   padding: 10px;
   z-index: 10;
 }
@@ -224,7 +270,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: rgba(255, 255, 255, .97);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .header-inner {
@@ -465,12 +511,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
 main.wrap {
   position: relative;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,.68) 8%, rgba(255,255,255,.68) 92%, rgba(255,255,255,.28));
+  background: linear-gradient(90deg, rgba(var(--paper-rgb),.28), rgba(var(--paper-rgb),.68) 8%, rgba(var(--paper-rgb),.68) 92%, rgba(var(--paper-rgb),.28));
 }
 .contact, footer { position: relative; z-index: 1; }
-footer { background: rgba(255,255,255,.93); }
+footer { background: rgba(var(--paper-rgb),.93); }
 @media (max-width: 620px) {
-  main.wrap { background: rgba(255,255,255,.70); }
+  main.wrap { background: rgba(var(--paper-rgb),.70); }
   #graph-space { opacity: .8; }
 }
 @media print {
@@ -525,7 +571,7 @@ footer { background: rgba(255,255,255,.93); }
 /* Direct citations in the research timeline and conference record. */
 .source-link {display:inline-flex;align-items:center;gap:.35rem;width:fit-content;min-height:31px;margin:3px 0 0;font:600 .875rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.21em}
 .source-link svg {width:15px;height:15px;flex-shrink:0}
-.source-link:hover {color:#003f48;text-decoration-thickness:2px}
+.source-link:hover {color:var(--link-hover,#003f48);text-decoration-thickness:2px}
 #timeline .mt-reference .source-link {display:flex;font-size:.85rem;margin-top:6px}
 .profile-actions {display:contents}
 .hero-fields .eyebrow {text-wrap:balance}
@@ -610,16 +656,15 @@ footer { background: rgba(255,255,255,.93); }
   .hero .role {font-size:.835rem}
 }
 /* Language selection is also visible when the mobile menu is closed. */
-.language-switch:not([hidden]) {display:inline-flex;align-items:center;flex-shrink:0;gap:1px;padding:2px;border:1px solid #bed1d4;border-radius:24px;background:#fff}
+.language-switch:not([hidden]) {display:inline-flex;align-items:center;flex-shrink:0;gap:1px;padding:2px;border:1px solid var(--control-line);border-radius:24px;background:var(--paper)}
 .language-switch button {appearance:none;background:none;color:var(--accent);border:none;border-radius:20px;padding:0;min-width:36px;height:30px;cursor:pointer;font:650 .76rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.language-switch button:hover {background:#e5f2f2}
-.language-switch button[aria-pressed=true] {color:white;background:var(--accent)}
+.language-switch button:hover {background:var(--control-hover)}
+.language-switch button[aria-pressed=true] {color:var(--on-accent);background:var(--accent)}
 .language-switch button:focus-visible {outline:2px solid #b06902;outline-offset:2px}
 @media screen and (min-width:881px) {
   .header-inner nav {margin-left:auto;column-gap:clamp(11px,calc(6vw - 43px),25px)}
 }
 @media screen and (max-width:880px) {
-  .language-switch {grid-column:2;grid-row:1}
   .header-inner {column-gap:clamp(6px,2vw,13px)}
   .language-switch button {min-width:34px;height:32px}
 }
@@ -630,11 +675,55 @@ footer { background: rgba(255,255,255,.93); }
 @media print {
   .language-switch:not([hidden]) {display:none}
 }
-@media screen and (min-width:881px) and (max-width:929px) {
+@media screen and (min-width:881px) and (max-width:995px) {
+  header .wrap {padding-inline:clamp(18px,50vw - 420px,40px)}
   .header-inner {gap:10px}
   .header-inner nav {column-gap:10px}
   .header-inner nav a {font-size:.81rem}
   .header-inner .wordmark {font-size:.88rem;white-space:nowrap}
+}
+/* Both preferences remain accessible with the mobile menu closed. */
+.header-tools {display:flex;align-items:center;flex:none;gap:9px}
+.theme-toggle:not([hidden]) {
+  appearance:none;display:grid;place-items:center;width:36px;height:36px;
+  padding:0;border:1px solid var(--control-line);border-radius:50%;
+  color:var(--accent);background:var(--paper);cursor:pointer
+}
+.theme-toggle:hover {background:var(--control-hover);border-color:var(--accent)}
+.theme-toggle:focus-visible {outline:2px solid #b06902;outline-offset:2px}
+.theme-toggle[aria-pressed=false] .sun,.theme-toggle[aria-pressed=true] .moon {display:none}
+@media screen and (max-width:1040px) {
+  .header-tools {gap:6px}
+}
+@media screen and (max-width:880px) {
+  .header-tools {grid-column:2;grid-row:1}
+  .theme-toggle:not([hidden]) {width:38px;height:38px}
+  .header-inner .wordmark {font-size:clamp(.78rem,3.52vw,.94rem);text-wrap:balance}
+}
+@media screen and (max-width:364px) {
+  .header-tools {gap:4px}
+  .theme-toggle:not([hidden]) {width:34px;height:34px}
+}
+@media screen {
+  :root[data-theme=dark] {
+    color-scheme:dark;
+    --ink:#edf4f8;
+    --muted:#b6c6d3;
+    --accent:#70ded1;
+    --link-hover:#acfff1;
+    --line:#2b3d4b;
+    --paper-rgb:13,23,33;
+    --wash:#162634;
+    --control-line:#415b6b;
+    --control-hover:#203c47;
+    --on-accent:#08222b;
+  }
+  [data-theme=dark] .button {background:var(--accent);color:var(--on-accent)}
+  [data-theme=dark] .button:hover {background:var(--link-hover)}
+  [data-theme=dark] .contact {background:#132633;border-top:1px solid var(--line)}
+  [data-theme=dark] .tag {background:#183b42;color:#a4eee3}
+  [data-theme=dark] .tool {border-radius:3px}
+  [data-theme=dark] :focus-visible {outline-color:#f8bc68}
 }
 </style>
 </head>
@@ -642,9 +731,20 @@ footer { background: rgba(255,255,255,.93); }
 <canvas id="graph-space" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><div class="header-inner"><a class="wordmark" href="#main" aria-label="Giovanni Cocca-Guardia, home">Giovanni Cocca-Guardia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button><nav id="primary-nav" aria-label="Main navigation"><a href="#timeline">Timeline</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#education">Education</a><a href="#teaching">Teaching</a><a href="#conferences">Conferences</a><a href="#contact">Contact</a></nav>
+<div class="header-tools">
 <div class="language-switch" role="group" aria-label="Language" hidden>
   <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true" title="English">EN</button>
   <button type="button" lang="es" data-lang="es" aria-label="Español" aria-pressed="false" title="Español">ES</button>
+</div>
+<button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    <g class="sun">
+      <circle cx="12" cy="12" r="4.3"/>
+      <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/>
+    </g>
+  </svg>
+</button>
 </div></div></div></header>
 <main id="main" class="wrap">
 <div class="hero"><div class="hero-fields"><p class="eyebrow">Electrical Engineering: Artificial Intelligence and Automation Specialization</p><ul class="hero-specialties" aria-label="Research topics"><li>Remote Sensing</li><li>Generative AI</li><li>Physics AI</li><li>Graph Neural Networks</li><li>Efficient Machine Learning</li></ul></div><figure class="portrait"><img src="giovanni-cocca-guardia.jpg" width="300" height="354" alt="Portrait of Giovanni Cocca-Guardia"><figcaption class="portrait-credentials"><span class="degree-name">Electrical Civil Engineer</span><span class="degree-detail">M.Sc. in Electrical Engineering</span></figcaption></figure><div class="hero-copy"><h1>Giovanni <span>Cocca-Guardia</span></h1><p class="role">PhD Candidate in Electrical Engineering</p><div class="intro"><p>I study how physics can guide machine learning. I’ve used graph neural networks to estimate voltages in power grids and combined satellite imagery with geographic data to assess the stability of tailings storage facilities in Chile.</p><p>I’m a researcher at the Robotics and Vision Laboratory at Pontificia Universidad Católica de Valparaíso (PUCV).</p></div><div class="profile-actions"><div class="links"><a href="https://orcid.org/0009-0006-4962-0659">ORCID</a><a href="https://scholar.google.com/citations?user=Te23tr8AAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/alfergar-lk">LinkedIn</a><a href="https://github.com/Templariem">GitHub</a><a href="https://www.researchgate.net/profile/Giovanni-Cocca-Guardia">ResearchGate</a></div><a class="button" href="Giovanni_Cocca_Guardia_CV.pdf" download="Giovanni_Cocca_Guardia_CV.pdf">Download CV <span aria-hidden="true">↓</span></a></div></div></div>
@@ -1012,18 +1112,19 @@ waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><spa
         depth, perspective, size: node.size
       };
     });
+    const rgb = document.documentElement.dataset.theme === 'dark' ? '88,196,201' : '0,108,120';
     ctx.lineWidth = .85;
     edges.forEach(([i,j]) => {
       const a=points[i], b=points[j];
       const opacity = .22 + (2-a.depth-b.depth) * .045;
-      ctx.strokeStyle = `rgba(0,108,120,${opacity})`;
+      ctx.strokeStyle = `rgba(${rgb},${opacity})`;
       ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
     });
     points.sort((a,b) => b.depth-a.depth).forEach(point => {
       const radius = point.size * point.perspective;
-      ctx.fillStyle = 'rgba(0,108,120,.045)';
+      ctx.fillStyle = `rgba(${rgb},.045)`;
       ctx.beginPath(); ctx.arc(point.x,point.y,radius*3.5,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle = `rgba(0,108,120,${.36 + (1-point.depth)*.13})`;
+      ctx.fillStyle = `rgba(${rgb},${.36 + (1-point.depth)*.13})`;
       ctx.beginPath(); ctx.arc(point.x,point.y,radius,0,Math.PI*2); ctx.fill();
     });
   }
