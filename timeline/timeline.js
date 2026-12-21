@@ -14,10 +14,43 @@
   const status=one('.mt-status');
   const interval=2000;
   let inView=false, hovering=false, pressing=false, autoplayTimer;
+  const playback=one('.mt-playback');
+  const spanish=()=>document.documentElement.lang==='es';
+  // An explicit choice survives navigation, zooming and temporary hover pauses.
+  let manualChoice=null;
+  const playing=()=>manualChoice ?? !motion.matches;
+  function labelPlayback(){
+    const enabled=playing();
+    const label=spanish()?(enabled?'Pausar':'Reanudar'):(enabled?'Pause':'Resume');
+    playback.dataset.playing=String(enabled);
+    one('span',playback).textContent=label;
+    playback.title=label+(spanish()?' la línea temporal':' timeline');
+    playback.setAttribute('aria-label',playback.title);
+    playback.hidden=false;
+  }
+  function labelFigure(btn){
+    const open=btn.getAttribute('aria-pressed')==='true';
+    const back=spanish()?'Volver al mosaico':'Return to mosaic';
+    const enlarge=spanish()?'Ampliar ':'Enlarge ';
+    btn.title=open?back:(spanish()?'Ampliar figura':'Enlarge figure');
+    btn.setAttribute('aria-label',open?back:enlarge+one('figcaption',btn.closest('figure')).textContent.trim());
+  }
+  playback.addEventListener('click',()=>{
+    manualChoice=!playing();
+    labelPlayback();
+    scheduleSlide();
+  });
+  document.addEventListener('site-language-change',()=>{
+    labelPlayback();
+    all('.mp-zoom').forEach(labelFigure);
+    mark(current,true);
+  });
+  labelPlayback();
+  all('.mp-zoom').forEach(labelFigure);
   function scheduleSlide(){
     clearTimeout(autoplayTimer);
-    const paused=!inView || document.hidden || motion.matches || hovering || pressing ||
-      one(':focus-visible') || one('.mt-expanded');
+    const paused=!playing() || !inView || document.hidden || hovering || pressing ||
+      one(':focus-visible:not(.mt-playback)') || one('.mt-expanded');
     status.setAttribute('aria-live',paused?'polite':'off');
     if(!paused)autoplayTimer=setTimeout(()=>step(1),interval);
   }
@@ -42,7 +75,11 @@
   window.addEventListener('blur',release);
   root.addEventListener('focusin',scheduleSlide);
   root.addEventListener('focusout',()=>queueMicrotask(scheduleSlide));
-  motion.addEventListener('change',scheduleSlide);
+  motion.addEventListener('change',()=>{
+    if(motion.matches && manualChoice===true)manualChoice=null;
+    labelPlayback();
+    scheduleSlide();
+  });
   document.addEventListener('visibilitychange',scheduleSlide);
   window.addEventListener('pageshow',scheduleSlide);
   window.addEventListener('pagehide',()=>clearTimeout(autoplayTimer));
@@ -70,7 +107,7 @@
     });
     one('.mt-count').innerHTML='<strong>'+pad(i+1)+'</strong> / '+pad(cards.length);
     scheduleSlide();
-    status.textContent=(i+1)+' of '+cards.length+'. '+dates[i].getAttribute('aria-label');
+    status.textContent=(i+1)+(spanish()?' de ':' of ')+cards.length+'. '+dates[i].getAttribute('aria-label');
     alignMarker(i,instant);
   }
   function zoom(card,open,figure){
@@ -81,8 +118,7 @@
     target.classList.toggle('mp-selected',open);
     const btn=one('.mp-zoom',target);
     btn.setAttribute('aria-pressed',String(open));
-    btn.title=open?'Return to mosaic':'Enlarge figure';
-    btn.setAttribute('aria-label',open?'Return to mosaic':('Enlarge '+one('figcaption',target).textContent.trim()));
+    labelFigure(btn);
     const art=one('.mp-art',target);
     if(open){
       const image=one('img',art);

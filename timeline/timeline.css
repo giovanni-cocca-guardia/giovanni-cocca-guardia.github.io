@@ -257,7 +257,7 @@ header {background:white}
 }
 @media(max-width:580px) and (orientation:portrait) {
  :is(.mp-methodology,.mp-adapters,.mp-assess,.mp-gat,.mp-sweep,.mp-runtime).mp-selected figcaption {font-size:.7rem;display:grid;grid-template-columns:1fr auto 28px;gap:6px}
- :is(.mp-methodology,.mp-adapters,.mp-assess,.mp-gat,.mp-sweep,.mp-runtime).mp-selected figcaption::after {content:"Swipe to pan";color:var(--green);font-size:.63rem;white-space:nowrap;font-weight:500}
+ :is(.mp-methodology,.mp-adapters,.mp-assess,.mp-gat,.mp-sweep,.mp-runtime).mp-selected figcaption::after {content:var(--pan-hint,"Swipe to pan");color:var(--green);font-size:.63rem;white-space:nowrap;font-weight:500}
  :is(.mp-methodology,.mp-adapters,.mp-assess,.mp-gat,.mp-sweep,.mp-runtime).mp-selected button {order:1}
 }
 
@@ -458,6 +458,20 @@ header {background:white}
  .mp-phd .mp-trajectory.mp-selected .mp-photo {width:max(100%,min(535px,55vh));height:auto}
  .mp-phd .mp-trajectory.mp-selected img {height:auto}
  .mp-trajectory.mp-selected figcaption {font-size:.7rem;display:grid;grid-template-columns:1fr auto 28px;gap:6px}
- .mp-trajectory.mp-selected figcaption::after {content:"Swipe to pan";color:var(--green);font-size:.63rem;white-space:nowrap;font-weight:500}
+ .mp-trajectory.mp-selected figcaption::after {content:var(--pan-hint,"Swipe to pan");color:var(--green);font-size:.63rem;white-space:nowrap;font-weight:500}
  .mp-trajectory.mp-selected button {order:1}
 }
+
+/* Keep the controls in the same place when the action changes. */
+#timeline .mt-controls .mt-playback[hidden],
+.mt-playback[data-playing=true] .mt-play-icon,
+.mt-playback[data-playing=false] .mt-pause-icon {display:none}
+#timeline .mt-controls .mt-playback:not(:hover) {border-color:#91b9bc;color:var(--green);background:#f0f8f8}
+@media (min-width:621px) {
+  #timeline .mt-controls .mt-playback {display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:24px;font-size:.875rem;font-weight:600;width:118px}
+}
+@media (max-width:620px) {
+  .mt-playback span {display:none}
+}
+html[lang=es] #timeline {--pan-hint:"Desliza para mover"}
+.mp-priorities thead th {white-space:pre-line}
