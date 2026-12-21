@@ -105,8 +105,6 @@ header {background:white}
  .mt-reference,.mt-note {margin-top:14px}
 }
 
-.mp-heading {margin-right:auto}
-.mp-heading p {color:var(--green);margin:0 0 5px;font-size:.71rem;text-transform:uppercase;letter-spacing:.155em;font-weight:700;line-height:1.35}
 #timeline .mt-controls button:disabled {cursor:default;opacity:.38;color:var(--ink);background:white;border-color:var(--hair)}
 .mt-ruler {margin:18px 0 21px}
 .mt-view {--mp-height:clamp(424px,49vh,488px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);gap:1px;height:var(--mp-height);position:relative;isolation:isolate;background:var(--hair);padding:1px;border-radius:5px;overflow:hidden;align-self:center}
@@ -191,7 +189,6 @@ header {background:white}
  .mp-table table {font-size:.76rem}
 }
 @media(max-width:760px){
- .mp-heading p {font-size:.62rem;margin-bottom:3px}
  .mt-ruler {margin:7px 0 10px}
  .mt-view {--mp-height:clamp(340px,86vw,430px)}
  .mp-tile {grid-template-rows:32px minmax(0,1fr)}
