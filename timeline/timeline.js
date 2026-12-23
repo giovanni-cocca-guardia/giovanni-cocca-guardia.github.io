@@ -28,13 +28,6 @@
     playback.setAttribute('aria-label',playback.title);
     playback.hidden=false;
   }
-  function labelFigure(btn){
-    const open=btn.getAttribute('aria-pressed')==='true';
-    const back=spanish()?'Volver al mosaico':'Return to mosaic';
-    const enlarge=spanish()?'Ampliar ':'Enlarge ';
-    btn.title=open?back:(spanish()?'Ampliar figura':'Enlarge figure');
-    btn.setAttribute('aria-label',open?back:enlarge+one('figcaption',btn.closest('figure')).textContent.trim());
-  }
   playback.addEventListener('click',()=>{
     manualChoice=!playing();
     labelPlayback();
@@ -42,32 +35,16 @@
   });
   document.addEventListener('site-language-change',()=>{
     labelPlayback();
-    all('.mp-zoom').forEach(labelFigure);
     mark(current,true);
   });
   labelPlayback();
-  all('.mp-zoom').forEach(labelFigure);
-  // Table II, SCCC 2023. Compare one pair of phase angles at a time.
-  const picker=one('.angle-picker');
-  if(picker){
-    const panel=picker.closest('figure');
-    function showAngles(){
-      const bus=one('input:checked',picker);
-      const nr=Number(bus.dataset.nr), gcn=Number(bus.dataset.gcn);
-      const degrees=value=>value.toFixed(2).replace('-', '−').replace('.',spanish()?',':'.')+'°';
-      const values={bus:bus.value,nr:degrees(nr),gcn:degrees(gcn),gap:degrees(Math.abs(nr-gcn))};
-      all('[data-angle]',panel).forEach(el=>el.textContent=values[el.dataset.angle]);
-    }
-    picker.addEventListener('change',showAngles);
-    document.addEventListener('site-language-change',showAngles);
-    showAngles();
-  }
   function scheduleSlide(){
     clearTimeout(autoplayTimer);
     const paused=!playing() || !inView || document.hidden || hovering || pressing ||
-      one(':focus-visible:not(.mt-playback)') || one('.mt-expanded');
+      one(':focus-visible:not(.mt-playback)') || document.querySelector('.plot-modal[open]') || one('.plot-scrub:focus,.network-select:focus,.reveal:focus,.ruler-mm:focus,.fem-controls button:focus,.wheel-box button:focus,.fit-toggle:focus,.fit-slider:focus,.study-motion:focus,.values button:focus,.flow-switch:focus');
     status.setAttribute('aria-live',paused?'polite':'off');
-    if(!paused)autoplayTimer=setTimeout(()=>step(1),interval);
+    const time=cards[current].querySelector('[data-study=jstars],[data-study=phd]')?15500:cards[current].querySelector('[data-study=tesla]')?11900:interval;
+    if(!paused)autoplayTimer=setTimeout(()=>step(1),time);
   }
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
@@ -95,6 +72,7 @@
     labelPlayback();
     scheduleSlide();
   });
+  document.addEventListener('plot-state',scheduleSlide);
   document.addEventListener('visibilitychange',scheduleSlide);
   window.addEventListener('pageshow',scheduleSlide);
   window.addEventListener('pagehide',()=>clearTimeout(autoplayTimer));
@@ -125,29 +103,8 @@
     status.textContent=(i+1)+(spanish()?' de ':' of ')+cards.length+'. '+dates[i].getAttribute('aria-label');
     alignMarker(i,instant);
   }
-  function zoom(card,open,figure){
-    const target=figure||one('.mp-selected',card);
-    if(!target)return;
-    card.classList.toggle('mt-expanded',open);
-    scheduleSlide();
-    target.classList.toggle('mp-selected',open);
-    const btn=one('.mp-zoom',target);
-    btn.setAttribute('aria-pressed',String(open));
-    labelFigure(btn);
-    const art=one('.mp-art',target);
-    if(open){
-      const image=one('img',art);
-      if(target.classList.contains('mp-still')){
-        const ratio=image.naturalWidth/image.naturalHeight;
-        art.style.setProperty('--zoom-size',Math.min(1050,Math.max(425,ratio*325))+'px');
-        art.tabIndex=0;
-        art.scrollLeft=0;art.scrollTop=0;
-      }
-    }else{art.removeAttribute('tabindex');}
-  }
   function go(i,immediate=false){
     if(!cards[i])return;
-    if(i!==current)zoom(cards[current],false);
     const fast=immediate||motion.matches||Math.abs(current-i)!==1;
     const delta=Math.abs(track.scrollLeft-leftOf(i));
     waiting=!fast&&delta>1?i:null;
@@ -156,7 +113,7 @@
   }
   let drag=null,suppress=false;
   track.addEventListener('pointerdown',e=>{
-    if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a,.mt-expanded'))return;
+    if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a,input,video,.plot-scrub,.network-select,.bus-tables'))return;
     suppress=false;
     drag={x:e.clientX,y:e.clientY,index:current,scroll:track.scrollLeft,active:false};
   });
@@ -200,7 +157,6 @@
       waiting=null;
     }
     if(nearest!==current){
-      zoom(cards[current],false);
       mark(nearest);
     }
   }
@@ -213,46 +169,12 @@
   ['touchstart','wheel','pointerdown'].forEach(type=>track.addEventListener(type,()=>{waiting=null},{passive:true}));
   root.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return;
-    if(e.key==='Escape'){
-      const back=e.target.closest('.mp-selected')?.querySelector('.mp-zoom');
-      zoom(cards[current],false);
-      back?.focus({preventScroll:true});
-      return;
-    }
-    if(e.target.matches('input')||e.target.closest('.mt-expanded .mp-art'))return;
+    if(e.target.closest('input,select,video,[role=slider],[data-grid]'))return;
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
     e.preventDefault();
     if(e.key==='Home'||e.key==='End')go(e.key==='Home'?0:cards.length-1);
     else step(e.key==='ArrowLeft'?-1:1);
     if(e.target.closest('[data-point],article'))dates[current].focus({preventScroll:true});
-  });
-  cards.forEach(card=>{
-    all('.mp-tile:not(.mp-table)',card).forEach(figure=>{
-      const btn=one('.mp-zoom',figure);
-      const art=one('.mp-art',figure);
-      const toggle=()=>zoom(card,!card.classList.contains('mt-expanded'),figure);
-      btn.addEventListener('click',toggle);
-      let pan=null, moved=false;
-      art.addEventListener('pointerdown',e=>{
-        moved=false;
-        if(e.pointerType!=='mouse'||e.button!==0||!card.classList.contains('mt-expanded')||e.target.closest('.angle-picker'))return;
-        pan={x:e.clientX,y:e.clientY,l:art.scrollLeft,t:art.scrollTop};
-        art.setPointerCapture(e.pointerId);
-      });
-      art.addEventListener('pointermove',e=>{
-        if(!pan)return;
-        const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
-        if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return;
-        moved=true;art.scrollLeft=pan.l-dx;art.scrollTop=pan.t-dy;
-      });
-      art.addEventListener('lostpointercapture',()=>{pan=null});
-      art.addEventListener('click',e=>{
-        if(moved||e.target.closest('.angle-picker'))return;
-        const b=art.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;
-        toggle();
-        if(card.classList.contains('mt-expanded'))art.scrollLeft=x*art.scrollWidth-art.clientWidth/2;
-      });
-    });
   });
   function locate(){
     const key=location.hash.slice(1);

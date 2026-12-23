@@ -1,0 +1,797 @@
+/* Local scientific figures. SVG geometry and type use the active site palette. */
+:root {
+ --plot-fill:#fcfcfc;--plot-rule:#d1d1d1;--plot-grid:#dedede;
+ --plot-b:#646464;--plot-quiet:#545454;--plot-hover:#ededed;
+}
+:root[data-theme=dark] {
+ --plot-fill:#131313;--plot-rule:#424242;--plot-grid:#343434;
+ --plot-b:#bcbcbc;--plot-quiet:#c1c1c1;--plot-hover:#292929;
+}
+.mt-view {
+ display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+ gap:1px;padding:1px;border-radius:6px;overflow:hidden;background:var(--plot-rule);
+}
+.mt-view:is([data-study=sccc],[data-study=symmetry],[data-study=jstars],[data-study=energy],[data-study=tesla]) {
+ grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.mt-view[data-study=phd] {grid-template-columns:1.22fr 1fr 1fr}
+.research-chart {
+ min-width:0;display:flex;flex-direction:column;
+ background:var(--plot-fill);color:var(--ink);margin:0;position:relative;
+ font-variant-numeric:tabular-nums;isolation:isolate
+}
+.research-chart figcaption,.plot-modal .modal-head {
+ padding:13px clamp(14px,1.55vw,23px) 10px;
+ display:flex;align-items:center;gap:10px;line-height:1.22;font-size:.965rem;
+ font-weight:625;letter-spacing:-.016em
+}
+.plot-letter {font:500 .74rem/1 ui-monospace,Menlo,monospace;color:var(--plot-quiet);border:1px solid var(--plot-rule);padding:5px 6px;border-radius:3px;flex:none}
+#timeline .plot-pop,.plot-modal .close-plot {
+ cursor:pointer;border:0;appearance:none;display:grid;place-items:center;
+ width:34px;height:34px;margin-left:auto;margin-right:-6px;flex:none;
+ background:none;color:var(--plot-quiet);border-radius:50%
+}
+#timeline .plot-pop:hover,.plot-modal .close-plot:hover {background:var(--plot-hover);color:var(--ink)}
+.plot-pop svg,.close-plot svg,.view-method svg {display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+.plot-body {
+ display:grid;align-items:center;flex:1 1 auto;min-width:0;
+ padding:0 clamp(10px,1.15vw,17px) 9px;position:relative
+}
+.plot-body>svg {width:100%;display:block;overflow:visible;max-height:366px;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.plot-body text {font-variant-numeric:tabular-nums}
+.plot-body .big {font-family:Georgia,serif;letter-spacing:-.04em;font-weight:400}
+.plot-body .tick {font:500 12.5px ui-monospace,Menlo,monospace;letter-spacing:-.025em}
+.plot-body .series {font-weight:620}
+.plot-body .axis-title {font-weight:540;fill:var(--plot-quiet)}
+.plot-body .hint {font-size:13px;fill:var(--plot-quiet)}
+.plot-scrub {cursor:crosshair;touch-action:pan-y}
+.plot-scrub:focus-visible {outline:2px solid var(--ink);outline-offset:2px;border-radius:3px}
+.research-chart .plot-source {
+ display:flex;align-items:center;padding:10px clamp(14px,1.55vw,23px);
+ margin-top:auto;border-top:1px solid var(--plot-grid);color:var(--plot-quiet);
+ min-height:41px;font-size:.765rem;line-height:1.4;font-weight:450;letter-spacing:.005em
+}
+#timeline .mt-reference .view-method {
+ display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:.84rem;
+ line-height:1.3;font-weight:580;min-height:26px;margin-left:auto;
+}
+.view-method svg {width:15px;height:15px}
+#timeline .view-method:hover {text-decoration:underline;text-underline-offset:3px}
+.mt-reference {align-items:baseline}
+#timeline .mt-slide {padding-bottom:7px}
+.plot-modal {
+ border:1px solid var(--plot-rule);padding:0;background:var(--plot-fill);color:var(--ink);
+ width:min(960px,94vw);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;
+ margin:auto;border-radius:9px;box-shadow:0 24px 94px rgba(0,0,0,.25)
+}
+.plot-modal::backdrop {background:rgba(0,0,0,.66);backdrop-filter:blur(5px)}
+html:has(.plot-modal[open]) {overflow:hidden}
+.plot-modal .modal-head {position:sticky;top:0;background:var(--plot-fill);border-bottom:1px solid var(--plot-grid);z-index:1;padding:11px 20px}
+.plot-modal .plot-body {padding:18px clamp(10px,3vw,35px)}
+.plot-modal .plot-body>svg {max-height:68vh}
+.plot-modal .method-images {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--plot-rule)}
+.plot-modal .method-images img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;max-height:68vh;background:white}
+.plot-modal .method-images img:only-child,.plot-modal .method-images img:last-child:nth-child(3),
+.plot-modal .method-images[data-mode=masters] img,.plot-modal .method-images[data-mode=tesla] img {grid-column:1/-1}
+.plot-modal .method-images[data-mode=tesla] img:first-child {max-height:44vh;object-fit:contain;background:#101010}
+.plot-modal .method-images[data-mode=symmetry] img {max-height:38vh;object-fit:cover}
+@media(max-width:1010px){
+ .mt-view[data-study=phd]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mt-view[data-study=phd] figure:first-child {grid-column:1/-1}
+ .research-chart figcaption{font-size:.9rem;gap:8px}
+ .mt-view:not([data-study=phd]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .plot-letter {padding:4px 5px}
+}
+@media(max-width:760px) {
+ #timeline .mt-reference .view-method {margin:3px 15px 0 0;min-height:38px}
+ #timeline .mt-reference .source-link {display:inline-flex;margin:3px 16px 0 0}
+ #timeline .mt-reference span:nth-child(2)::after {content:"";display:block}
+ #timeline .research-chart figcaption {padding:9px 15px 7px;min-height:50px;line-height:1.2}
+ .research-chart .plot-source {min-height:36px;font-size:.735rem;padding:8px 14px}
+ .plot-body>svg {max-height:290px}
+ .plot-body {padding-inline:9px}
+ .plot-modal .method-images:not([data-mode=symmetry]) {display:block}
+ .plot-modal .method-images img {max-height:none;height:auto}
+}
+@media(max-width:730px){
+ #timeline .mt-view {grid-template-columns:minmax(0,1fr)}
+ .mt-view[data-study=phd] figure:first-child {grid-column:auto}
+ .plot-modal {width:96vw;max-width:96vw}
+ .plot-modal .plot-body {padding:15px 8px}
+}
+@media(max-width:420px) {
+ .plot-body .tick {font-size:14px}
+ .plot-body .series,.plot-body .axis-title {font-size:15px}
+ .plot-modal .plot-body{overflow-x:auto}
+ .plot-modal .plot-body>svg {min-width:470px}
+}
+.plot-scrub>svg {display:block;width:100%;max-height:366px;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.plot-modal .plot-scrub>svg {max-height:68vh}
+@media (max-width:760px) {.plot-scrub>svg{max-height:290px}}
+@media (max-width:420px) {.plot-modal .plot-scrub {min-width:470px}}
+/* The figure references stay with their headings, ahead of the graphics. */
+.research-chart figcaption {padding-bottom:0}
+.research-chart .plot-source {
+ order:0;margin:0 0 12px;padding-block:0 12px;min-height:0;border:0;
+ border-bottom:1px solid var(--plot-grid)
+}
+.research-chart .plot-body {order:1}
+.plot-modal .research-chart .plot-source {padding-top:12px;margin-bottom:0}
+@media(max-width:760px){
+ #timeline .research-chart figcaption {padding-bottom:0;padding-top:6px;min-height:44px}
+ .research-chart .plot-source {padding-bottom:10px;margin-bottom:10px}
+}
+/* Only the doctoral slide has a third plot. When it wraps to another row,
+   reserve that space only while it is selected. The slide width stays fixed. */
+@media(max-width:1010px) {
+ #rt-phd[inert] {contain:size}
+}
+
+/* Keep the site neutral. The scientific palette is local to the figures. */
+:root {
+ --sky:#1763c1; --sea:#047b73; --rust:#c54d16; --iris:#744abc;
+ --gold:#db981a; --coral:#c53853;
+}
+:root[data-theme=dark] {
+ --sky:#73b8ff; --sea:#44d4b0; --rust:#ffa160; --iris:#b498ff;
+ --gold:#f5be4d; --coral:#ff728b;
+}
+#timeline .mt-view[data-study] {
+ grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);
+ grid-template-rows:auto auto;align-items:stretch;
+}
+#timeline .mt-view[data-study] figure:first-child {grid-area:1/1/3/2}
+#timeline .mt-view[data-study] figure:nth-child(2) {grid-area:1/2}
+#timeline .mt-view[data-study] figure:nth-child(3) {grid-area:2/2}
+#timeline .research-chart:not(:first-child) .plot-body {padding-bottom:10px}
+#timeline .research-chart:not(:first-child) .plot-body svg {max-height:clamp(215px,20vw,262px)}
+#timeline .research-chart:first-child .plot-body>svg {max-height:570px}
+#timeline .research-chart figcaption {min-height:47px}
+#timeline .research-chart .plot-source {margin-bottom:9px}
+.plot-body svg {font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:block}
+.plot-body .series {font-weight:620}
+.plot-body .network-select {outline-offset:3px;touch-action:pan-y}
+.network-select:focus-visible {outline:2px solid var(--sky);border-radius:4px}
+.network-select svg,.paper-flow svg,.experiment svg {width:100%;display:block}
+.network-select svg {max-height:560px}
+.power-node {cursor:pointer}
+.power-node:hover circle:first-child {fill:var(--sky);fill-opacity:.32}
+.map-pair,.sites-mosaic,.paper-flow,.experiment {width:100%;min-width:0;align-self:center}
+.plot-body img {width:100%;user-select:none;display:block;object-fit:cover}
+.split-map {position:relative;margin:0 auto;max-width:100%;width:435px;aspect-ratio:549/642;overflow:hidden;border-radius:4px;isolation:isolate}
+.split-map img {position:absolute;inset:0;height:100%;object-fit:fill}
+
+.split-map .reveal {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.split-map:focus-within {outline:2px solid var(--sky);outline-offset:2px}
+.split-pin {position:absolute;pointer-events:none;inset:0 auto 0 var(--cut);width:2px;background:white;box-shadow:0 0 3px #0008}
+.split-pin span {display:grid;place-items:center;background:white;color:#111;position:absolute;top:50%;left:1px;width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%;font:700 22px/1 -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 1px 10px #0005}
+.map-legend {display:flex;align-items:center;justify-content:center;gap:7%;margin:12px 0 4px;line-height:1.3;font-size:.84rem;font-weight:550}
+.map-legend span {display:inline-flex;gap:7px;align-items:center}
+.map-legend i {display:block;width:12px;height:12px;border-radius:2px}
+.plot-modal .paper-flow,.plot-modal .experiment,.plot-modal .sites-mosaic,.plot-modal .split-map {width:100%;margin:auto;max-width:min(760px,72dvh)}
+.plot-modal .experiment img {aspect-ratio:4/3;object-fit:contain}
+.plot-modal .experiment svg {max-width:640px}
+.plot-modal .network-select svg {max-height:74dvh}
+@media(max-width:1050px){
+ #timeline .mt-view[data-study]{grid-template-columns:minmax(0,1.17fr) minmax(0,1fr)}
+ #timeline .research-chart .plot-source {min-height:36px;line-height:1.32;font-size:.73rem;padding-bottom:7px}
+ #timeline .research-chart figcaption {padding-top:6px}
+ #timeline .research-chart .plot-body {padding-inline:9px}
+}
+@media(max-width:920px) and (min-width:731px) {
+ #timeline .mt-view[data-study]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #timeline .mt-view[data-study] figure:first-child{grid-area:1/1/2/-1}
+ #timeline .mt-view[data-study] figure:nth-child(2){grid-area:2/1}
+ #timeline .mt-view[data-study] figure:nth-child(3){grid-area:2/2}
+ #timeline .mt-view[data-study] figure:first-child .plot-body>svg,#timeline .network-select svg {max-height:453px}
+ #timeline :is(.sites-mosaic,.map-pair,.paper-flow,.experiment){margin:auto;max-width:420px}
+}
+@media(max-width:730px) {
+ #timeline .mt-view[data-study] {display:flex;flex-direction:column;gap:1px}
+ #timeline .research-chart:not(:first-child) .plot-body svg {max-height:300px}
+ #timeline .research-chart .plot-source {min-height:0;margin-bottom:8px}
+ #timeline .mt-view :is(.sites-mosaic,.map-pair,.paper-flow,.experiment) {margin:auto;max-width:460px}
+ .map-legend {font-size:.77rem}
+ .plot-modal .network-select {min-width:515px}
+ .plot-modal .paper-flow {min-width:455px}
+ #timeline .research-chart figcaption {font-size:.9rem}
+}
+/* The publication's raster key is replaced by the bilingual legend beneath the map. */
+.split-map .segment {clip-path:polygon(var(--cut) 0,100% 0,100% 74%,max(68%,var(--cut)) 74%,max(68%,var(--cut)) 100%,var(--cut) 100%)}
+
+/* Scientific plates · isolated from the rest of the page, including the doctoral figures. */
+:root {--mast-figure:#223e60;--bar-red:#ee5746;--bar-purple:#7841a1}
+:root[data-theme=dark]{--mast-figure:#284766;--bar-red:#ff7466;--bar-purple:#b27ae1}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) figure:first-child {grid-area:1/1}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) figure:nth-child(2) {grid-area:1/2}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) figure:nth-child(3) {grid-area:2/1/3/-1}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) .network-select svg {max-height:420px}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) figure .plot-body {display:flex;flex-direction:column;justify-content:center}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) figure:nth-child(3) .plot-source {margin-bottom:0;border:0}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) figure:nth-child(3) figcaption {min-height:38px;padding-top:5px}
+#timeline .mt-view:is([data-study=undergraduate],[data-study=sccc]) figure:nth-child(3) .plot-body {padding-bottom:15px}
+.power-stage{width:100%;display:flex;flex-direction:column;flex:1;justify-content:center;gap:5px}
+.network-drawing{flex:1;position:relative;display:grid;place-items:center;min-width:0}
+.network-select{width:100%;position:relative}
+.map-stage .network-select{border-radius:4px;overflow:hidden}
+.map-stage .network-select svg{background:#0e2833}
+.geo-key,.grid-key,.bus-readout,.bus-near{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.32;font-size:clamp(.74rem,1.01vw,.86rem);font-weight:550}
+.grid-key{justify-content:space-between;padding:3px 4px 6px}
+.geo-key {position:absolute;top:4%;left:3%;background:#071925e3;padding:6px 11px;border-radius:3px;color:white;font-weight:600;pointer-events:none;gap:12px}
+.geo-key span,.grid-key span{display:inline-flex;align-items:center;gap:5px}
+.geo-key span:before,.grid-key span:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--key)}
+.grid-key .key-line:before,.grid-key .key-transformer:before{border-radius:0;width:18px;height:0;border-top:2px solid var(--plot-quiet)}
+.grid-key .key-transformer:before {border-top:2px dashed var(--iris)}
+.bus-readout,.bus-near{justify-content:space-between;padding:7px 4px 0}
+.bus-readout {border-top:1px solid var(--plot-grid);font-variant-numeric:tabular-nums;font-size:clamp(.76rem,1.04vw,.93rem)}
+.bus-near{font-size:.77rem;color:var(--plot-quiet);min-height:34px;padding:0 4px 3px}
+.flow-switch {font:inherit;cursor:pointer;min-height:30px;background:var(--plot-hover);color:var(--ink);border:1px solid var(--plot-rule);border-radius:5px;padding:4px 10px}
+.flow-switch:hover {border-color:var(--plot-quiet)}
+.flow-arrow {display:none}
+.flux {animation:transit var(--period) linear infinite;animation-delay:var(--stagger);pointer-events:none}
+@keyframes transit{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+.no-particles .flux {display:none;animation:none}
+.no-particles .flow-arrow {display:inline}
+.mt-slide[inert] .flux {animation-play-state:paused}
+.bus-tables{display:grid;min-width:0;width:100%;gap:clamp(8px,1.5vw,22px)}
+.bus-tables.multi{grid-template-columns:repeat(3,minmax(0,1fr))}
+.values {width:100%;font-size:.845rem;border-collapse:collapse;line-height:1.25;letter-spacing:0;font-variant-numeric:tabular-nums;align-self:center}
+.values :is(td,th) {padding:5px 6px;text-align:right;white-space:nowrap;border:0;border-bottom:1px solid var(--plot-grid);color:var(--ink);font-weight:480}
+.values th{font-weight:650}
+.values thead th {background:var(--plot-hover);color:var(--plot-quiet)}
+.values th:first-child,.values td:first-child{text-align:left}
+.values tbody tr:nth-child(even) {background:color-mix(in srgb,var(--plot-fill) 52%,var(--plot-hover))}
+.values button {color:var(--ink);background:none;border:0;padding:0;white-space:nowrap;font:inherit;display:inline-flex;align-items:baseline;justify-content:space-between;gap:5px;min-width:57px;cursor:pointer}
+.values button small {font-weight:650;font-size:.84em;color:var(--bus-hue)}
+.values [data-pick]{cursor:pointer}
+.values [data-pick]:hover {background:var(--plot-hover)}
+.values tbody tr.selected-bus{background:color-mix(in srgb,var(--bus-hue) 17%, var(--plot-fill));box-shadow:inset 3px 0 var(--bus-hue)}
+.values .selected-bus :is(th,td) {font-weight:650}
+.values:is(.ieee,.cigre) :is(th,td) {padding:4px 7px}
+.values.cigre :is(td,th):is(:nth-child(2),:nth-child(5)){border-left:1px solid var(--plot-grid)}
+.values.cigre thead tr:first-child th {text-align:center;color:var(--ink)}
+.values.cigre tbody td:nth-child(4){color:var(--sky)}
+.values.cigre tbody td:nth-child(7){color:var(--rust)}
+.values.cigre :is(td,th){width:14.285%}
+.values.cigre thead tr:first-child th:not(:first-child){width:auto}
+.extra-results{padding:22px 5%;max-width:850px;margin:auto}
+.extra-results h3{font-size:1rem;margin-bottom:12px}
+.extra-results .plot-body{margin:auto;max-width:440px}
+#timeline .mt-view[data-study=power-flow]{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+#timeline .mt-view[data-study=power-flow] figure:first-child{grid-area:1/1/2/-1}
+#timeline .mt-view[data-study=power-flow] figure:nth-child(2){grid-area:2/1}
+#timeline .mt-view[data-study=power-flow] figure:nth-child(3){grid-area:2/2}
+.poster-top {display:grid;grid-template-columns:430fr 250fr 430fr;align-items:center;justify-content:center;gap:0;max-width:1150px;width:100%;margin:auto}
+.poster-top>svg{width:100%;height:auto}
+.values.evic{font-size:clamp(.78rem,1.21vw,1rem)}
+.values.evic :is(th,td){text-align:center;padding:7px 3px}
+.values.evic thead tr:first-child th:not(:first-child){background:var(--mast-figure);color:#fff}
+.values.evic thead tr:first-child th:first-child {background:transparent}
+.values.evic tbody th{font-weight:700;text-align:right;padding-right:10px}
+.values.evic thead tr:last-child th:first-child {background:var(--mast-figure);color:white}
+.values.evic :is(th,td):nth-child(even){border-left:1px solid var(--plot-rule)}
+.values.evic tbody td:nth-child(n+6){background:color-mix(in srgb,var(--sky) 6%,transparent)}
+.values.evic thead tr:first-child th {border-left:1px solid var(--plot-rule)}
+#timeline .mt-view[data-study=masters] .map-pair {max-width:295px;width:100%;margin:auto}
+#timeline .mt-view[data-study=masters] .map-legend{margin:7px 0 0}
+#timeline .mt-view:is([data-study=masters],[data-study=jstars]) figure:first-child .plot-body>svg {max-height:680px}
+#timeline .mt-view[data-study=jstars] figure:nth-child(2) .plot-body>svg {max-height:320px}
+.values.classify {font-size:clamp(.76rem,1.19vw,.965rem)}
+.values.classify :is(td,th){padding:9px 8px}
+.values.classify tbody tr:last-child :is(th,td) {font-weight:700;border-top:1px solid var(--ink)}
+.values.classify i{display:inline-block;background:var(--p);width:.77em;height:.77em;margin-right:7px;border-radius:50%}
+.rotation-study{width:100%}
+.rotation-study>svg{width:100%;display:block}
+.angle-ctrl{display:flex;align-items:center;gap:12px;font-size:.86rem;font-weight:600;justify-content:center;padding:7px 5px 1px;line-height:1.35}
+.turn-angle{width:0;flex:1;min-width:60px;accent-color:var(--sky);height:30px;cursor:ew-resize;touch-action:pan-y}
+.angle-ctrl output{min-width:42px;text-align:right;color:var(--sky)}
+.plot-modal .rotation-study,.plot-modal .power-stage{max-width:min(75vh,750px);margin:auto}
+.plot-modal .values{font-size:.96rem}
+.plot-modal .values:is(.ieee,.cigre) :is(td,th){padding:6px 8px}
+.plot-modal .bus-tables.multi .values{font-size:.86rem}
+@media(max-width:1030px){
+ .values:is(.ieee,.cigre) :is(th,td){font-size:.77rem;padding:5px 4px}
+ .values button {min-width:45px}
+ .bus-readout{gap:5px}
+ .values.evic :is(th,td){padding:6px 2px}
+ .values.classify :is(th,td){padding:7px 3px}
+ .plot-modal .bus-tables.multi{grid-template-columns:1fr}
+}
+@media (min-width:731px) and (max-width:920px){
+ #timeline .mt-view[data-study=power-flow]{grid-template-columns:minmax(0,1.68fr) minmax(0,1fr)}
+ #timeline .mt-view[data-study=power-flow] figure:nth-child(2) .plot-body{padding-inline:5px}
+ #timeline .mt-view[data-study=power-flow] .values.evic {font-size:.73rem}
+ .bus-tables.multi{gap:7px}
+ .values.ieee :is(th,td){font-size:clamp(.655rem,1.4vw,.8rem);padding:5px 2px}
+ .values.ieee button{min-width:37px;gap:2px}
+ .grid-key,.geo-key{font-size:.66rem;gap:5px}
+ .grid-key span{gap:3px}
+ .grid-key span:before {width:7px;height:7px}
+ .bus-readout{font-size:.72rem}
+ #timeline .mt-view[data-study=symmetry] .rotation-study{max-width:460px;margin:auto}
+ #timeline .mt-view:is([data-study=jstars],[data-study=masters]) figure:first-child .plot-body>svg {max-height:520px}
+}
+@media(max-width:730px){
+ .grid-key,.geo-key{font-size:clamp(.64rem,2.52vw,.8rem);gap:5px}
+ .geo-key{padding:4px 7px}
+ .grid-key span{gap:4px}
+ .bus-near{font-size:.73rem}
+ .grid-key span:before {width:7px;height:7px}
+ .grid-key .key-line:before,.grid-key .key-transformer:before{width:12px}
+ .bus-tables.multi{display:block;max-height:397px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-top:34px}
+ .bus-tables.multi table{width:100%}
+ .bus-tables.multi thead{position:sticky;top:0;z-index:1}
+ .bus-tables.multi tr{scroll-margin-block:33px}
+ .values button{min-width:53px}
+ .values.ieee :is(th,td){font-size:.83rem;padding:6px}
+ .values.cigre :is(th,td){font-size:clamp(.67rem,2.6vw,.85rem);padding:7px 1px}
+ .values.cigre button{min-width:41px;gap:2px}
+ .values.evic {font-size:clamp(.69rem,2.74vw,.94rem)}
+ .values.evic :is(th,td){padding:6px 1px}
+ .values.evic tbody th {padding-right:3px}
+ .values.classify :is(th,td){padding:7px 3px}
+ .poster-top {grid-template-columns:1fr;gap:13px;max-width:440px}
+ .poster-top svg:nth-child(2){max-height:300px}
+ .poster-top .outer-arrows{display:none}
+ .plot-modal .poster-top {min-width:350px;grid-template-columns:1fr}
+ #timeline .mt-view[data-study=power-flow] figure:nth-child(2) .plot-body,#timeline .mt-view[data-study=sccc] figure:nth-child(3) .plot-body{padding-inline:6px}
+ .plot-modal .bus-tables.multi{max-height:none}
+ .plot-modal .values{min-width:510px}
+ .plot-modal .bus-tables.multi .values{min-width:342px}
+ .plot-modal .rotation-study{min-width:420px}
+ .angle-ctrl{font-size:.8rem;gap:8px}
+ .bus-readout {font-size:.74rem}
+ #timeline .mt-view[data-study=masters] .map-pair {max-width:340px}
+}
+@media(max-width:365px) {
+ .values.cigre :is(th,td){font-size:.61rem}
+ .values.cigre button {min-width:37px}
+ .values.evic {font-size:.627rem}
+ .values.classify {font-size:.7rem}
+ .values.classify :is(th,td){padding-inline:2px}
+ .grid-key{font-size:.61rem}
+ .grid-key span{gap:2px}
+ .bus-readout {font-size:.675rem}
+}
+
+@media(max-width:730px) {
+ .values.evic{table-layout:fixed}
+ .values.evic thead tr:first-child th{white-space:normal;overflow-wrap:normal}
+ .values.evic thead tr:first-child th:first-child{width:17%}
+ .values.evic thead tr:first-child th:not(:first-child){font-size:.94em;line-height:1.22}
+}
+#timeline .flow-switch{border:1px solid var(--plot-rule);background:var(--plot-hover);padding:4px 10px;font-weight:550}
+#timeline .flow-switch:hover {border-color:var(--plot-quiet)}
+#timeline .mt-view[data-study=energy] figure:first-child .plot-body>svg{max-height:665px}
+#timeline .mt-view[data-study=tesla] figure:nth-child(2) .plot-body>svg{max-height:318px}
+@media (min-width:731px) and (max-width:920px) {#timeline .mt-view[data-study=energy] figure:first-child .plot-body>svg {max-height:465px}}
+/* Let the active mosaic set the height of the horizontal track. */
+#timeline .mt-slide[inert]:has(.mt-view[data-study]) {contain:size}
+#timeline .mt-slide[inert] .mt-view{pointer-events:none}
+/* Keep the key within the extent of the map, including at half-width in landscape. */
+.map-stage .network-drawing {display:flex;align-self:center;width:100%;max-width:552px;flex:none;margin-block:auto}
+.map-stage .geo-key {top:4%;left:3%}
+.plot-modal .map-stage .network-drawing {max-width:none}
+#timeline .mt-view[data-study=undergraduate] .network-select svg{overflow:visible}
+
+/* CLAGTEE 2026 · Experiment and adapters above three co-registered FEM plots. */
+:root {--conductor:#efa758;--ruler:#9fb6c8;--flow-paper:#f3f6f8;--field-ink:#17334c}
+:root[data-theme=dark] {--conductor:#ffb962;--ruler:#8299ab;--flow-paper:#101c27;--field-ink:#d2e4f1}
+#timeline .mt-view[data-study=tesla]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto}
+#timeline .mt-view[data-study=tesla] figure:first-child{grid-area:1/1/2/4}
+#timeline .mt-view[data-study=tesla] figure:nth-child(2){grid-area:1/4/2/7}
+#timeline .mt-view[data-study=tesla] figure:nth-child(3){grid-area:2/1/3/3}
+#timeline .mt-view[data-study=tesla] figure:nth-child(4){grid-area:2/3/3/5}
+#timeline .mt-view[data-study=tesla] figure:nth-child(5){grid-area:2/5/3/7}
+.coil-shot {display:flex;width:100%;align-self:stretch;align-items:center;justify-content:center}
+.coil-shot img{width:100%;max-height:318px;aspect-ratio:1.54;object-position:50% 54%;border-radius:3px}
+#timeline .mt-view[data-study=tesla] figure:is(:first-child,:nth-child(2)) .plot-body {padding:0 16px 14px}
+#timeline .mt-view[data-study=tesla] figure:nth-child(n+3) .plot-body {display:flex;align-items:start;padding:0 8px 12px}
+#timeline .mt-view[data-study=tesla] figure:nth-child(n+3) .plot-source {margin-bottom:0;min-height:33px}
+.coil-field {width:100%;max-width:655px;justify-self:center;margin:auto}
+#timeline .mt-view[data-study=tesla] .coil-field svg,.coil-field>svg {max-height:none;width:100%;display:block;cursor:crosshair}
+.coil-reading{border-top:1px solid var(--plot-grid);margin:7px 6px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:.793rem;line-height:1.36;font-weight:500;color:var(--plot-quiet);padding:10px 0 0}
+.coil-reading .coil-value{font-weight:625;color:var(--ink)}
+.plot-modal .coil-shot img{max-height:72dvh;width:100%;aspect-ratio:4/3;object-fit:contain}
+.plot-modal .coil-field{max-width:min(650px,60dvh)}
+.plot-modal .coil-reading{font-size:.94rem}
+@media(min-width:731px) and (max-width:1000px){
+ #timeline .mt-view[data-study=tesla] figure figcaption{font-size:.84rem;gap:6px;padding-inline:10px;min-height:56px}
+ #timeline .mt-view[data-study=tesla] figure .plot-source{font-size:.7rem;padding-inline:10px;min-height:41px}
+ #timeline .mt-view[data-study=tesla] figure:nth-child(n+3) .plot-source {min-height:43px}
+ #timeline .mt-view[data-study=tesla] figure:nth-child(n+3) .plot-body{padding-inline:1px}
+ .coil-reading {display:grid;gap:2px;font-size:.74rem}
+}
+@media(max-width:730px){
+ #timeline .mt-view[data-study=tesla]{display:flex;flex-direction:column}
+ #timeline .mt-view[data-study=tesla] figure:nth-child(n+3) .plot-source {min-height:0}
+ #timeline .mt-view[data-study=tesla] figure:nth-child(n+3) .plot-body {padding-bottom:14px}
+ #timeline .mt-view[data-study=tesla] figure:is(:first-child,:nth-child(2)) .plot-body {padding-inline:10px}
+ .coil-reading {font-size:.78rem}
+ .plot-modal .coil-field {max-width:100%;min-width:335px}
+}
+
+
+.coil-field:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:3px}
+
+
+/* Paired views of CIGRE HV. */
+.cigre-key,.cigre-key span{display:flex;align-items:center;justify-content:center}
+.cigre-key{font-size:clamp(.68rem,.98vw,.82rem);gap:clamp(6px,1vw,16px);min-height:32px;flex-wrap:wrap;line-height:1.25;margin-bottom:4px}
+.cigre-key span{gap:4px}
+.cigre-key svg {width:21px;height:18px}
+.cigre-stage .bus-near{font-variant-numeric:tabular-nums;color:var(--ink);font-size:.86rem}
+.values.cigre thead tr:first-child th:nth-child(2){background:color-mix(in srgb,var(--sky) 9%,var(--plot-fill))}
+.values.cigre thead tr:first-child th:nth-child(3){background:color-mix(in srgb,var(--rust) 9%,var(--plot-fill))}
+.values.cigre td[style]{background:linear-gradient(currentColor,currentColor) right bottom/var(--d) 2px no-repeat}
+.values.cigre thead :is(th,td){font-size:inherit}
+.values.cigre tbody td:nth-child(4),.values.cigre tbody td:nth-child(7){font-weight:600}
+#timeline .mt-view[data-study=energy]{grid-template-columns:1fr 1.36fr}
+#timeline .mt-view[data-study=energy] figure:first-child {grid-area:1/1}
+#timeline .mt-view[data-study=energy] figure:nth-child(2){grid-area:1/2/3/3}
+#timeline .mt-view[data-study=energy] figure:nth-child(3){grid-area:2/1}
+.week{max-width:685px;width:100%;margin:auto}
+#timeline .mt-view[data-study=energy] figure .week>svg,.week>svg{width:100%;max-height:none;height:auto;cursor:crosshair}
+.week-tracker{pointer-events:none}
+.energy-result,.training-note,.adapter-foot,.priority-tally{font-size:.8rem;line-height:1.42;color:var(--plot-quiet)}
+.energy-result {margin:12px 3px 5px;padding:4px 12px;border-left:3px solid var(--iris);color:var(--ink);font-size:.88rem}
+.training-note{margin:10px 3px 3px}
+.values.models .family th{color:var(--sky);background:color-mix(in srgb,var(--sky) 7%,var(--plot-fill));font-weight:650;padding-block:8px}
+.values.models .family:nth-of-type(7) th{color:var(--iris);background:color-mix(in srgb,var(--iris) 7%,var(--plot-fill))}
+.values.models td,.values.models th {padding:6px 8px}
+.values.models th[scope]{font-weight:510}
+.plot-modal .values.models{font-size:.96rem}
+.priority-strip{display:flex;width:100%;border-radius:3px;height:10px;overflow:hidden;gap:1px;margin:5px 0 8px}
+.priority-tally{margin-bottom:14px}
+.priority-tally b{color:var(--ink);font-size:1.05rem;margin-right:4px}
+#timeline .mt-view[data-study=symmetry]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#timeline .mt-view[data-study=symmetry] figure:first-child {grid-area:1/1}
+#timeline .mt-view[data-study=symmetry] figure:nth-child(2){grid-area:1/2}
+#timeline .mt-view[data-study=symmetry] figure:nth-child(3){grid-area:2/1/3/-1}
+#timeline .mt-view[data-study=symmetry] figure:nth-child(2) .plot-body>svg {max-height:452px}
+.wheel-box{display:grid;justify-items:center;width:100%;max-width:580px;margin:auto}
+.wheel-box>svg{width:100%;height:auto;overflow:visible}
+.mask-orbit{transform-origin:263px 187px;animation:orbit 32s linear infinite}
+@keyframes orbit{to{transform:rotate(1turn)}}
+.still .mask-orbit,.mt-slide[inert] .mask-orbit{animation-play-state:paused}
+button[data-run]{color:var(--ink);cursor:pointer;min-height:35px;background:var(--plot-fill);border:1px solid var(--plot-rule);border-radius:5px;font:600 .8rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;padding:7px 11px}
+button[data-run]:hover{border-color:var(--ink);background:var(--plot-hover)}
+#timeline .mt-view[data-study=tesla] figure:nth-child(n+3){grid-row:3/4}
+#timeline .mt-view[data-study=tesla] figure:nth-child(2) .plot-body {row-gap:10px;align-content:center}
+.adapter-foot{margin:1px 3px 4px;text-align:center}
+.adapter-foot b,.values.adapter tbody tr:first-child :is(td:last-child,th){color:var(--sea);font-weight:670}
+.values.adapter tbody tr:first-child{background:color-mix(in srgb,var(--sea) 8%,var(--plot-fill))}
+.values.adapter :is(td,th){padding:7px 5px}
+.fem-controls{grid-area:2/1/3/-1;background:var(--plot-fill);display:flex;align-items:center;justify-content:space-between;gap:16px;line-height:1.45;padding:12px 20px;font-size:.855rem;font-variant-numeric:tabular-nums}
+.fem-controls label{display:flex;gap:22px;align-items:center;flex:1;min-width:0}
+.ruler-mm{margin:0;min-width:40px;flex:1;cursor:ew-resize;accent-color:var(--ink);height:26px}
+.fem-controls output{font-weight:680;min-width:62px;text-align:right}
+.fem-controls small{font-size:.77rem;color:var(--plot-quiet);border-left:1px solid var(--plot-rule);padding-left:16px}
+.plot-modal .fem-controls{position:sticky;bottom:0;border-top:1px solid var(--plot-grid)}
+@media(max-width:995px){
+ .cigre-key{gap:4px;font-size:.7rem}
+ .cigre-key svg{width:16px;height:14px}
+ .cigre-key span{gap:3px}
+ .values.models :is(td,th),.values.adapter :is(td,th){font-size:.76rem;padding:6px 3px}
+ .fem-controls{column-gap:10px;padding:10px 12px;font-size:.8rem}
+ .fem-controls label{gap:10px}
+ .fem-controls small{font-size:.69rem;padding-left:8px}
+}
+@media(max-width:730px){
+ .cigre-key{gap:6px;min-height:30px;font-size:.69rem}
+ #timeline .mt-view[data-study=energy] figure .plot-body{padding-inline:9px}
+ #timeline .mt-view[data-study=energy] figure:nth-child(2) .plot-body{padding-inline:5px}
+ .energy-result{font-size:.79rem;margin-top:8px}
+ .values.models :is(td,th),.values.adapter :is(td,th){font-size:clamp(.66rem,3.12vw,.87rem)}
+ #timeline .mt-view[data-study=symmetry] figure:nth-child(3) .plot-body{padding-inline:6px}
+ .fem-controls{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:6px 12px;order:1;padding:13px;background:var(--plot-hover)}
+ .fem-controls label{grid-area:1/1/2/3;display:grid;grid-template-columns:1fr 62px;gap:5px}
+ .fem-controls input{grid-area:2/1/3/3;width:100%}
+ .fem-controls output{grid-area:1/2/2/3;align-self:start}
+ .fem-controls button{grid-area:2/2/3/3}
+ .fem-controls small{grid-area:2/1/3/2;padding:0;border:0}
+ #timeline .mt-view[data-study=tesla] figure:nth-child(n+3){order:2}
+ .plot-modal .fem-controls{position:static}
+}
+
+#timeline .fem-controls button[data-run],#timeline .wheel-box button[data-run]{border:1px solid var(--plot-rule);color:var(--ink);background:var(--plot-fill);padding:7px 11px;line-height:1.25}
+#timeline button[data-run]:hover{border-color:var(--ink);background:var(--plot-hover)}
+#timeline .fem-controls button[data-run],#timeline .wheel-box button[data-run]{font-size:.81rem;font-weight:580}
+
+@media(max-width:365px){.cigre-key{font-size:.62rem;gap:2px}.cigre-key svg{width:14px}}
+
+/* The two research workflows share layout and typography. Their images, panels
+   and assessment methods remain specific to each study. */
+#timeline .mt-view[data-study=jstars]{display:block}
+#timeline .mt-view[data-study=masters]{grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr)}
+#timeline .mt-view[data-study=masters] figure:first-child{grid-area:1/1/2/-1}
+#timeline .mt-view[data-study=masters] figure:nth-child(2){grid-area:2/1}
+#timeline .mt-view[data-study=masters] figure:nth-child(3){grid-area:2/2}
+#timeline .mt-view[data-study=masters] .map-pair{max-width:255px}
+#timeline .mt-view[data-study=masters] figure:nth-child(3) .plot-body{align-content:center;padding-inline:clamp(12px,2.5vw,39px)}
+#timeline .mt-view[data-study=masters] .values.classify :is(td,th){padding-block:clamp(8px,.94vw,15px)}
+#timeline .mt-view:is([data-study=masters],[data-study=jstars]) figure:first-child .plot-body{display:block;padding:0 clamp(11px,1.5vw,23px) 13px}
+#timeline .mt-view:is([data-study=masters],[data-study=jstars]) figure:first-child .plot-source{margin-bottom:0}
+.plot-modal:has(.live-method){width:min(1400px,96vw)}
+.plot-modal .plot-body:has(.live-method){display:block;padding:0 2% 16px}
+.live-method{position:relative;width:100%;min-width:0;container-type:inline-size;--lane:#233b5e;--muted-arrow:#687d90;--wf-blue:#24619d;--wf-rust:#ad4709;--wf-violet:#6c388d;--wf-rule:var(--plot-grid);text-align:center;color:var(--ink);line-height:1.24;font-variant-numeric:tabular-nums}
+[data-theme=dark] .live-method{--lane:#efeff4;--muted-arrow:#8d9ba8;--wf-blue:#84c0ff;--wf-rust:#ffaf6f;--wf-violet:#d0a3ff}
+.live-method .artwork-defs{position:absolute;pointer-events:none;inset:0;width:0;height:0}
+.wf-seq{display:flex;justify-content:space-between;position:relative;align-items:stretch;gap:clamp(3px,.65cqw,11px);padding:clamp(14px,1.58cqw,27px) 0}
+.wf-seq:last-child{padding-bottom:6px}
+.wf-seq+.wf-seq{border-top:1px solid var(--wf-rule)}
+.wf-back{flex-direction:row-reverse}
+.wf-block{flex:1 1 0;min-width:0;display:grid;grid-template-rows:minmax(1.65em,auto) 1fr auto;align-items:center;font-size:clamp(12px,1.2cqw,17px)}
+.wf-heading{color:var(--lane);font-weight:670;letter-spacing:-.018em;font-size:clamp(13px,1.36cqw,19px);align-self:start;line-height:1.2}
+.wf-foot{font-weight:600;letter-spacing:-.01em;color:var(--ink);font-size:clamp(11px,1.12cqw,16px);padding-top:.5em;align-self:end}
+.wf-foot:empty{padding:0}
+.wf-image{display:flex;align-items:center;justify-content:center;gap:4%;min-width:0;line-height:1.28;padding-top:.4em}
+.wf-arrow{width:clamp(16px,2.1cqw,31px);height:auto;flex:none;align-self:center;color:var(--muted-arrow)}
+.wf-back>.wf-arrow{transform:rotate(180deg)}
+.wf-art,.wf-net,.wf-ring{display:block;width:100%;max-width:100%;height:auto;min-width:0}
+.wf-net{max-width:175px}
+.wf-art:not(.scene){overflow:hidden}
+.scene{border-radius:2px}
+.satellite-pair{flex-grow:1.25}
+.earth{width:35%}.satellite-pair .scene{width:61%}
+.symmetry-views{flex-grow:1.05}
+.wf-ring{max-width:135px}
+.wf-ring .mask-orbit{transform-origin:263px 187px}
+.model-visual{flex-grow:1.3}
+.scene-node{flex-grow:1.05}
+.scene-node .scene{width:min(87%,117px)}
+.topographic{flex-grow:3.52}
+.topographic .wf-net{width:30%;flex:none}
+.topographic .wf-foot{color:var(--wf-rust)}
+.terrain-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;width:100%;min-width:0}
+.terrain-grid>div{min-width:0;display:grid;grid-template-rows:1fr auto;align-items:center;padding:4px 3px;border:1.5px solid transparent;gap:.33em}
+.terrain-grid .terrain-chosen{border-color:var(--wf-rust);background:color-mix(in srgb,var(--wf-rust) 7%,transparent);border-radius:5px}
+.terrain-grid span {font-size:clamp(10px,.96cqw,14px);min-height:2.1em;line-height:1.08;display:grid;place-items:center;letter-spacing:-.01em}
+.terrain-chosen span{font-weight:700;color:var(--wf-rust)}
+.assess-line{align-items:stretch}
+.open-geo{flex-grow:1.65}
+.geo-inputs{width:min(93%,199px)}
+.score-cube{flex-grow:1.3}
+.cube{width:min(78%,111px)}
+.score-indices{flex-grow:3.76}
+.wf-indices{display:grid;gap:clamp(6px,.9cqw,14px);width:100%}
+.wf-score{--tone:var(--wf-blue);display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;font-size:clamp(12px,1.18cqw,17px);color:var(--tone);border-left:4px solid var(--tone);background:color-mix(in srgb,var(--tone) 9%,var(--plot-fill));line-height:1.45;padding:.42em 0}
+.wf-score:nth-child(2){--tone:var(--wf-rust)}
+.wf-score>div{padding:0 .85em}
+.wf-score>div:first-child{font-weight:620}
+.wf-score>div+div{border-left:1px solid color-mix(in srgb,var(--tone) 40%,transparent)}
+.wf-score b{display:inline-block;margin-right:.53em;font-size:1.17em}
+.wf-score small{display:block;font-weight:500;font-size:.94em;color:var(--ink)}
+.hcs-status{flex-grow:1.72}
+.wf-priority{width:100%;max-width:245px;background:#683c88;color:#fff;border-top:4px solid #ac84ce;font-size:clamp(14px,1.51cqw,23px);text-align:left;padding:.9em .76em;font-weight:620;line-height:1.3}
+[data-theme=dark] .wf-priority{background:#482966;border-color:#b893e0}
+.wf-priority>div{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:.5em;font-size:1.1em;font-weight:700}
+.assistant{flex-grow:1.2}
+.assistant-icon{width:65%;max-width:91px}
+.records{flex-grow:1.35}
+.db-marks{width:94%;max-width:165px}
+[data-theme=dark] .live-method :is(.db-marks,.assistant-icon,.report-icon,.earth,.cube){filter:drop-shadow(0 0 1px #bbb)}
+.chat-example{flex:7.6 1 0;min-width:0;display:grid;grid-template-columns:1fr 1.08fr;gap:3.2%;text-align:left;font-size:clamp(12px,1.16cqw,16px)}
+.chat-example .wf-heading{margin-bottom:1em}
+.chat-line{position:relative;width:fit-content;max-width:96%;padding:.55em .88em;line-height:1.35;letter-spacing:-.006em;border-radius:.88em .88em .1em .88em;margin-left:auto;color:var(--ink);background:color-mix(in srgb,var(--wf-blue) 9%,var(--plot-fill))}
+.bot-says,.report-text{margin-left:0;margin-top:.83em;border-radius:.88em .88em .88em .1em;background:color-mix(in srgb,var(--wf-violet) 9%,var(--plot-fill));min-width:84%}
+.bot-says strong{display:block;color:var(--wf-violet);margin-bottom:.15em}
+.report-text{display:flex;align-items:start;padding:.66em .86em;font-size:.95em;min-width:92%;gap:.63em}
+.report-text>div{flex:1}
+.report-icon{flex:none;width:1.38em}
+[data-theme=dark] .report-icon{filter:invert(1)}
+.report-text strong{font-size:1.04em;color:var(--lane)}
+.report-row{margin:.13em 0;}
+.report-row:before{content:"";background:var(--wf-violet);display:inline-block;height:.35em;width:.35em;border-radius:50%;vertical-align:.18em;margin-right:.48em}
+
+
+.typing{position:absolute;top:1.07em;left:1em;display:flex;gap:.27em;color:var(--wf-violet);opacity:0}
+.typing i{width:.36em;height:.36em;background:currentColor;border-radius:50%;animation:typing-bounce .6s ease-in-out infinite alternate}
+.typing i:nth-child(2){animation-delay:.13s}.typing i:last-child{animation-delay:.26s}
+@keyframes typing-bounce{to{transform:translateY(-4px)}}
+
+.sr-wf{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.mt-slide[inert] .work-flow :is(.wf-ring .mask-orbit,.typing i){animation:none}
+.mt-slide[inert] .work-flow .typing{opacity:0}
+[data-static-motion] .typing{opacity:0!important}
+[data-static-motion] :is(.wf-ring .mask-orbit,.typing i){animation:none!important}
+.live-method .wf-seq:not(:last-child):after{position:absolute;content:"";height:9px;width:9px;bottom:-6px;right:7%;border-right:1.8px solid var(--muted-arrow);border-bottom:1.8px solid var(--muted-arrow);transform:rotate(45deg);background:var(--plot-fill);z-index:1}
+.live-method .wf-seq.wf-back:after{left:7%;right:auto}
+/* Stacked pairs retain left-to-right reading order when a lane wraps. */
+@container (max-width:930px){
+ .wf-block{font-size:12px}
+ .wf-heading{font-size:13px}
+ .terrain-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ .terrain-grid>div{grid-template-rows:1fr auto;gap:1px;padding:2px}
+ .terrain-grid svg{width:auto;height:36px;justify-self:center}
+ .terrain-grid span{min-height:1.1em}
+ .wf-score>div{padding:0 .44em}
+ .wf-score{font-size:11.5px}
+ .wf-block.ms-masks{flex-grow:2.25}
+ .wf-block.ms-layers{flex-grow:2.5}
+ .gis-mosaic>div{grid-template-columns:1fr;text-align:center;gap:2px}
+ .gis-mosaic>div svg{max-width:52px;justify-self:center}
+ .mask-pairs>div{grid-template-columns:1fr 12px 1fr;gap:2px 4px}
+ .mask-pairs span{grid-column:1/-1;justify-self:center}
+ .mask-pairs .wf-arrow{width:10px}
+ .risk-scale,.score-rows{font-size:11px}
+ .wf-arrow{width:15px}
+ .ms-inspect{flex-grow:1.5}
+ .chat-example{font-size:12px}
+}
+@container (max-width:740px){
+ .wf-seq{display:grid;grid-template-columns:minmax(0,1fr) 21px minmax(0,1fr);gap:16px 8px;align-items:stretch}
+ .wf-seq>.wf-arrow:nth-child(4n){display:none}
+ .wf-seq .wf-block{max-width:260px;width:100%;justify-self:center;min-height:130px}
+ .wf-back>.wf-arrow{transform:none}
+ .wf-seq .wf-block.topographic,.wf-seq .wf-block.ms-inspect,.chat-example{grid-column:1/-1;max-width:none}
+ .topographic .wf-image{gap:3%;max-width:500px;justify-self:center}
+ .terrain-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .terrain-grid span{min-height:2.1em}
+ .terrain-grid svg{width:100%;height:auto;max-width:73px}
+ .wf-seq .ms-inspect .risk-scale{grid-template-columns:repeat(5,1fr);gap:6px}
+ .ms-inspect .risk-scale>div{display:grid;text-align:center;align-content:start;justify-items:center}
+ .ms-inspect .risk-scale i{width:100%;height:5px}
+ .wf-seq .wf-block.ms-inspect{min-height:auto}
+ .gis-mosaic{gap:6px}
+ .gis-mosaic span{font-size:10px}
+ .ms-scene .scene,.scene-node .scene,.cube,.assistant-icon{max-width:100px}
+ .wf-ring{max-width:123px}
+ .wf-net{max-width:158px}
+ .wf-seq.assess-line{grid-template-columns:minmax(0,1.33fr) 16px minmax(0,1fr)}
+ .wf-score{grid-template-columns:1fr;gap:.5em}
+ .wf-score>div+div{padding-top:.16em;border-left:none;color:var(--ink)}
+ .wf-score b{margin-right:.2em}
+ .wf-priority{font-size:14px}
+ .wf-priority>div{flex-wrap:wrap}
+ .chat-example{gap:1em}
+ .wf-seq .wf-heading,.chat-example .wf-heading{font-size:14px}
+ .wf-seq .wf-foot{font-size:12px}
+ .live-method .wf-seq:not(:last-child):after,.live-method .wf-seq.wf-back:after{left:calc(50% - 4px);right:auto}
+ .chat-line{font-size:13px}
+ .wf-seq .wf-block.score-indices{max-width:350px}
+ .wf-seq .wf-block.ms-score{max-width:350px}
+}
+@container (max-width:485px){
+ .wf-seq{column-gap:5px;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr)}
+ .wf-seq .wf-heading{font-size:13px}
+ .wf-seq .wf-foot{font-size:11.5px}
+ .chat-example{grid-template-columns:1fr;gap:20px}
+ .chat-example .wf-heading{margin-bottom:10px}
+ .chat-line{min-width:77%}
+ .terrain-grid{grid-template-columns:repeat(4,1fr)}
+ .terrain-grid>div{padding:3px 1px}
+ .terrain-grid span{letter-spacing:-.03em;font-size:10px}
+ .topographic .wf-net{display:none}
+ .gis-mosaic{grid-template-columns:repeat(2,1fr);gap:6px 3px}
+ .wf-seq .wf-block{min-height:110px}
+ .ms-inspect .risk-scale{font-size:10px;line-height:1.15}
+ .wf-seq.matrix-line{grid-template-columns:minmax(0,.9fr) 14px minmax(0,1.1fr)}
+ .wf-indices{gap:6px}
+ .wf-seq.assess-line{column-gap:4px}
+ .wf-score{font-size:11px}
+ .wf-priority{font-size:13px}
+ .wf-heading{overflow-wrap:anywhere}
+}
+@media(max-width:730px){
+ #timeline .mt-view[data-study=masters] figure:nth-child(3) .plot-body{padding-inline:7px}
+}
+@media(max-width:410px){
+ .plot-modal .values.classify{min-width:0}
+ .plot-modal .plot-body:has(.values.classify){padding:8px}
+}
+/* Two equally scaled charts, with both training conditions adjacent. */
+.kh-comparison{--bar-reference:#61798c;width:100%;container-type:inline-size;padding:4px 0 0}
+[data-theme=dark] .kh-comparison{--bar-reference:#a1b5c4}
+.metric-key{display:flex;justify-content:center;align-items:center;gap:clamp(13px,4vw,42px);font-size:clamp(.72rem,1.28cqw,.92rem);font-weight:550;margin:3px 0 13px}
+.metric-key span{display:inline-flex;align-items:center;gap:7px}
+.metric-key span:before{content:"";background:var(--bar-reference);height:11px;width:16px;border-radius:2px}
+.metric-key span+span:before{background:var(--iris)}
+.kh-pair{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.metric-chart{text-align:center;min-width:0;padding:6px 2% 3px;color:var(--ink)}
+.metric-chart+.metric-chart{border-left:1px solid var(--plot-grid)}
+.metric-chart strong{font-size:clamp(.9rem,1.54cqw,1.08rem);font-weight:630}
+#timeline .mt-view[data-study=symmetry] .metric-chart>svg,.metric-chart>svg{max-height:302px;width:100%;height:auto;display:block}
+@container (max-width:684px){
+ .kh-pair{grid-template-columns:minmax(0,1fr)}
+ .metric-chart+.metric-chart{border:0;border-top:1px solid var(--plot-grid);padding-top:13px;margin-top:10px}
+ .metric-chart{padding-inline:0}
+ .metric-key{font-size:.7rem;gap:16px;flex-wrap:wrap}
+ .metric-key span:before{width:11px;height:10px}
+}
+#timeline .study-motion,.plot-modal .study-motion{min-height:30px;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;background:var(--plot-hover);color:var(--ink);border:1px solid var(--plot-rule);font:550 .77rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:5px;padding:6px 10px;white-space:nowrap;margin-left:auto;cursor:pointer}
+#timeline .study-motion:hover,.plot-modal .study-motion:hover{border-color:var(--plot-quiet)}
+.research-chart .plot-source:has(.study-motion){gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+#timeline .mt-view[data-study=sccc] figure:first-child .plot-source{min-height:42px}
+[data-theme=dark] .plot-body .wf-art.assistant-icon{filter:drop-shadow(0 0 1px #aaa)}
+
+
+
+/* CIGRE message passing. A unit path length keeps the timing independent of scale. */
+.bus-message path{animation:message-hop var(--period) linear var(--lead) infinite}
+@keyframes message-hop{from{stroke-dashoffset:0}to{stroke-dashoffset:var(--travel)}}
+.mt-slide[inert] .bus-message path,[data-static-motion] .bus-message path{animation-play-state:paused}
+.cigre-stage .neighbor-list{color:var(--plot-quiet);font-size:.8rem;white-space:nowrap}
+.cigre-stage .bus-near{gap:7px;padding-block:3px}
+.values.cigre tbody tr.neighbor-bus>th{background:color-mix(in srgb,var(--bus-hue) 10%,transparent);box-shadow:inset 3px 0 var(--bus-hue)}
+@media(max-width:1030px){.cigre-stage .neighbor-list{width:100%;text-align:left}.cigre-stage .bus-near{font-size:.79rem}}
+/* Master’s defense, Fig. 8. Same baselines for all six stages. */
+.masters-flow .method-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(12px,1.16cqw,16px);text-align:left;line-height:1.24}
+.method-cell{display:grid;grid-template-rows:auto 1fr;gap:1.05em;min-width:0;padding:1.4em min(1.6cqw,22px)}
+.method-cell:not(:nth-child(3n+1)){border-left:1px solid var(--plot-grid)}
+.method-cell:nth-child(n+4){border-top:1px solid var(--plot-grid)}
+.cell-heading{display:flex;gap:.69em;align-items:center;color:var(--lane);font-size:1.15em;letter-spacing:-.02em;font-weight:675}
+.cell-heading span{color:var(--wf-blue);font:600 .84em/1.2 ui-monospace,Menlo,monospace;letter-spacing:-.05em}
+.cell-art{display:grid;align-items:center;min-width:0;width:100%;max-width:420px;margin:auto}
+.ms-input{display:grid;grid-template-columns:minmax(0,.88fr) 8% minmax(0,1.2fr);gap:4%;align-items:center;min-width:0}
+.ms-input>div{min-width:0;display:grid;grid-template-rows:clamp(75px,9cqw,139px) 1.6em;align-items:center;justify-items:center;text-align:center;font-weight:560}
+.ms-input .scene{border-radius:2px;width:100%;max-width:135px;align-self:center;height:auto}
+.ms-input .wf-net{width:100%}
+.cell-art .wf-arrow{width:100%;max-width:29px;margin-inline:auto}
+.ms-stack{display:grid;gap:.72em}
+.ms-stack>div{display:grid;align-items:center;grid-template-columns:1.12fr 1fr .27fr 1fr;column-gap:4.2%;min-width:0}
+.ms-stack>div>span{border-left:3px solid #73a83e;padding:.24em 0 .24em .5em;line-height:1.14;font-weight:600}
+.ms-stack>div+div>span{border-color:#d99833}
+.ms-stack .wf-art{border-radius:2px;height:auto;max-height:none}
+.ms-stack>div>svg:last-child{background:#080808}
+.ms-overlay>div>.wf-art{background:#080808}
+.layer-pile{width:85%;padding-top:10px;align-self:center}
+.layer-pile .wf-art{border:1px solid var(--plot-quiet);box-shadow:2px -2px #f8da84,3px -3px #474747,6px -6px #b1d6c8,7px -7px #474747,10px -10px #9cc2e2,11px -11px #474747}
+.six-maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em .5em;width:100%;font-size:.92em}
+.six-maps>div{display:grid;justify-items:center;gap:.35em;font-weight:550}
+.six-maps .wf-art{max-width:74px;width:min(95%,5.6cqw);border-radius:2px;outline:1px solid var(--plot-grid)}
+.ms-scorecard,.ms-grades{display:grid;width:100%;font-size:.97em;line-height:1.24}
+.ms-scorecard>div,.grade-line{display:flex;min-height:2.23em;align-items:center;padding:.33em .44em;gap:.7em}
+.ms-scorecard>div+div,.grade-line+.grade-line{border-top:1px solid var(--plot-grid)}
+.ms-scorecard b{font-weight:650;color:var(--wf-blue)}
+.ms-scorecard .sum-score{border-color:transparent;font-weight:680;justify-content:center;background:color-mix(in srgb,var(--sea) 9%,var(--plot-fill));color:var(--sea);letter-spacing:.01em}
+.grade-line{display:grid;grid-template-columns:1fr 1fr;padding-inline:0;column-gap:.45em}
+.grade-line span{display:flex;align-items:center;gap:.38em}
+.grade-line b{width:1.34em;text-align:center;color:var(--plot-quiet);font-weight:575;flex:none}
+.grade-line i{width:8px;height:8px;border-radius:2px;background:var(--grade);flex:none}
+.grade-caption{font-weight:640;color:var(--plot-quiet);font-size:.93em;background:var(--plot-hover);min-height:2.4em;padding-left:.26em}
+@container(max-width:900px){
+ .masters-flow .method-steps{grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(12px,1.68cqw,15px)}
+ .method-cell{padding:1.25em 2.2cqw}
+ .method-cell:not(:nth-child(3n+1)){border-left:0}
+ .method-cell:nth-child(even){border-left:1px solid var(--plot-grid)}
+ .method-cell:nth-child(n+3){border-top:1px solid var(--plot-grid)}
+ .six-maps .wf-art{width:min(90%,8cqw)}
+ .ms-input>div{grid-template-rows:12cqw 1.6em}
+}
+@container(max-width:557px){
+ .masters-flow .method-steps{grid-template-columns:1fr;font-size:clamp(12px,3.95cqw,15px)}
+ .masters-flow .method-cell{padding:1em .35em;gap:.88em;border-left:none}
+ .method-cell+.method-cell{border-top:1px solid var(--plot-grid)}
+ .cell-art,.cell-heading{max-width:355px;width:100%;margin:auto}
+ .ms-input>div{grid-template-rows:min(30cqw,124px) 1.6em}
+ .six-maps .wf-art{width:min(77%,21cqw)}
+}
+
+
+/* The anonymized 05B training sequence is computed separately from the fixed landscape. */
+.energy-fit{width:100%;max-width:820px;min-width:0;margin:auto;container-type:inline-size;font-variant-numeric:tabular-nums}
+.fit-heading,.fit-control,.fit-metrics{margin-inline:2.3%;color:var(--ink)}
+.fit-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:9px;font-size:clamp(.8rem,2.85cqw,1.03rem)}
+.fit-heading strong{font-weight:650}
+#timeline .fit-toggle,.plot-modal .fit-toggle{background:var(--plot-hover);border-radius:5px;border:1px solid var(--plot-rule);padding:7px 12px;cursor:pointer;font-size:.8rem;color:var(--ink);font-weight:550;line-height:1.24}
+#timeline .fit-toggle:hover,.plot-modal .fit-toggle:hover{border-color:var(--plot-quiet)}
+.fit-plot{position:relative;width:100%;aspect-ratio:3/2}
+#timeline .fit-plot>svg,.fit-plot>svg,.fit-plot canvas{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;min-width:0}
+.fit-metrics{display:grid;grid-template-columns:1fr 1.2fr 1fr;border-block:1px solid var(--plot-grid);padding-block:11px;text-align:center;font-size:clamp(.685rem,2.45cqw,.86rem);color:var(--plot-quiet);font-weight:530;line-height:1.32}
+.fit-metrics>div+div{border-left:1px solid var(--plot-grid)}
+.fit-metrics strong{display:block;margin-top:4px;font-size:clamp(1rem,3.75cqw,1.35rem);letter-spacing:-.02em;font-weight:660;color:var(--ink)}
+.fit-control{padding:12px 0 8px}
+.fit-slider{width:100%;appearance:auto;display:block;margin:0;accent-color:var(--ink);cursor:ew-resize;height:24px}
+.fit-control>div{display:grid;grid-template-columns:repeat(4,1fr) 0;text-align:left;color:var(--plot-quiet);font-size:.77rem;line-height:1.2;margin:3px 5px}
+.fit-control>div>span:last-child{justify-self:end;white-space:nowrap}
+.plot-modal .fit-plot svg{overflow:visible}
+.plot-modal .route-comparison{border-top:1px solid var(--plot-rule)}
+.plot-modal .route-comparison .plot-source{border:0}
+@container(max-width:360px){.fit-metrics{font-size:10.5px}.fit-control>div{font-size:.7rem}}
+
+
+.work-flow .wf-ring{background:#fafafa;border-radius:50%;box-shadow:0 0 0 1px #9994}
+.work-flow .wf-ring text{fill:#171717}
+.work-flow .wf-ring>circle{stroke:#bdbdbd}

@@ -3,7 +3,9 @@
   'use strict';
   const spanish = {
     "Skip to content": "Saltar al contenido",
-    "Menu": "Menú",
+    "Index": "Índice",
+    "Profile": "Perfil",
+    "Section index": "Índice de secciones",
     "Dark mode": "Modo oscuro",
     "Timeline": "Hitos",
     "Publications": "Publicaciones",
@@ -357,7 +359,7 @@
   group.hidden = false;
   const readLanguage = () => new URL(location.href).searchParams.get('lang') === 'es' ? 'es' : 'en';
   changeLanguage(readLanguage());
-  addEventListener('popstate', () => changeLanguage(readLanguage()));
+  if (/^https?:$/.test(location.protocol)) addEventListener('popstate', () => changeLanguage(readLanguage()));
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const language = button.dataset.lang;
