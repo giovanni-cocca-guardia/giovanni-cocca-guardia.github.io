@@ -4,6 +4,7 @@
   const spanish = {
     "Skip to content": "Saltar al contenido",
     "Menu": "Menú",
+    "Dark mode": "Modo oscuro",
     "Timeline": "Hitos",
     "Publications": "Publicaciones",
     "Research": "Investigación",

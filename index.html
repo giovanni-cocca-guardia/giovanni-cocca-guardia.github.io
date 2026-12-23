@@ -5,6 +5,46 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d0d0d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Use the dark design until a visitor explicitly chooses a theme.
+(() => {
+  const key = 'gcg-theme';
+  const root = document.documentElement;
+  const bar = document.querySelector('meta[name="theme-color"]');
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  let button;
+
+  function labelButton() {
+    const dark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    button.title = root.lang === 'es'
+      ? (dark ? 'Activar modo claro' : 'Activar modo oscuro')
+      : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  function applyTheme(value) {
+    const light = value === 'light';
+    root.dataset.theme = scheme.content = light ? 'light' : 'dark';
+    bar.content = light ? '#ffffff' : '#0d0d0d';
+    if (button) labelButton();
+  }
+
+  try { applyTheme(localStorage.getItem(key)); } catch {}
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) applyTheme(event.newValue);
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    button = document.querySelector('.theme-toggle');
+    button.addEventListener('click', () => {
+      applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    });
+    document.addEventListener('site-language-change', labelButton);
+    labelButton();
+    button.hidden = false;
+  }, {once:true});
+})();
+</script>
 <title>Giovanni Cocca-Guardia | Electrical Engineering &amp; AI at PUCV</title>
 <meta name="description" content="Giovanni Cocca-Guardia is a PhD candidate in Electrical Engineering at PUCV, Chile. Explore his research on machine learning for power grids and remote sensing in mining.">
 <meta name="author" content="Giovanni Cocca-Guardia">
@@ -187,21 +227,21 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23132e3a'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='36' fill='white'%3EG%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23181818'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='36' fill='white'%3EG%3C/text%3E%3C/svg%3E" type="image/svg+xml">
 <style>
 :root {
-  color-scheme: dark;
-  --ink: #f5f5f5;
-  --muted: #bdbdbd;
-  --accent: #e2e2e2;
-  --link-hover: #fff;
-  --line: #303030;
-  --paper-rgb: 13,13,13;
+  color-scheme: light;
+  --ink: #151515;
+  --muted: #525252;
+  --accent: #252525;
+  --link-hover: #000;
+  --line: #dedede;
+  --paper-rgb: 255,255,255;
   --paper: rgb(var(--paper-rgb));
-  --wash: #191919;
-  --control-line: #666;
-  --control-hover: #303030;
-  --on-accent: #0d0d0d;
+  --wash: #f6f6f6;
+  --control-line: #858585;
+  --control-hover: #ededed;
+  --on-accent: #fff;
   --section-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
 }
 * { box-sizing: border-box; }
@@ -213,9 +253,9 @@ body {
   font: 1rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 a { color: var(--accent); text-underline-offset: .22em; }
-a:hover { color: var(--link-hover,#003e48); }
+a:hover { color: var(--link-hover); }
 a:focus-visible, summary:focus-visible {
-  outline: 3px solid #cc7500;
+  outline: 3px solid var(--ink);
   outline-offset: 5px;
 }
 .skip {
@@ -402,8 +442,8 @@ h3 { font-size: 1.125rem; line-height: 1.5; margin: 0 0 .5rem; font-weight: 650;
 .tag {
   font-size: .8125rem;
   display: inline-block;
-  background: #e8f1f3;
-  color: #24525b;
+  background: #ededed;
+  color: var(--accent);
   padding: 1px 7px;
   margin-left: 7px;
   border-radius: 3px;
@@ -412,8 +452,8 @@ h3 { font-size: 1.125rem; line-height: 1.5; margin: 0 0 .5rem; font-weight: 650;
 .contact { padding: 52px 0; background: var(--ink); color: white; }
 .contact .wrap { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
 .contact h2 { font-size: 1.8125rem; margin-bottom: 8px; }
-.contact a { color: #c0e8ee; overflow-wrap: anywhere; }
-.contact p { margin: 0; color: #c8d6dc; font-size: .9375rem; }
+.contact a { color: var(--ink); overflow-wrap: anywhere; }
+.contact p { margin: 0; color: var(--muted); font-size: .9375rem; }
 footer { padding: 22px 0; color: var(--muted); font-size: .875rem; }
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
 @media (max-width: 850px) {
@@ -449,15 +489,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
   html { scroll-behavior: auto; }
 }
 @media print {
-  :root {
-    color-scheme: light;
-    --ink: #172f3b;
-    --muted: #50616b;
-    --accent: #006c78;
-    --line: #d9e1e5;
-    --paper-rgb: 255,255,255;
-    --wash: #f2f6f8;
-  }
   header, .button, .skip { display: none; }
   .wrap { max-width: none; padding: 0; }
   .hero { padding: 10px 0; grid-template-columns: minmax(0, 1fr) 150px; grid-template-areas: "fields portrait" "copy portrait"; row-gap: 0; }
@@ -542,7 +573,7 @@ footer { background: rgba(var(--paper-rgb),.93); }
 /* Direct citations in the research timeline and conference record. */
 .source-link {display:inline-flex;align-items:center;gap:.35rem;width:fit-content;min-height:31px;margin:3px 0 0;font:600 .875rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.21em}
 .source-link svg {width:15px;height:15px;flex-shrink:0}
-.source-link:hover {color:var(--link-hover,#003f48);text-decoration-thickness:2px}
+.source-link:hover {color:var(--link-hover);text-decoration-thickness:2px}
 #timeline .mt-reference .source-link {display:flex;font-size:.85rem;margin-top:6px}
 .profile-actions {display:contents}
 .hero-fields .eyebrow {text-wrap:balance}
@@ -575,7 +606,7 @@ footer { background: rgba(var(--paper-rgb),.93); }
   .header-inner .nav-toggle:not([hidden]) {display:inline-flex;grid-column:3;grid-row:1;align-items:center;justify-content:flex-end;gap:7px;min-height:44px;background:none;padding:0 1px;color:var(--accent);font:600 .875rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:0;cursor:pointer}
   .nav-toggle::after {content:"";width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-right:2px}
   .nav-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
-  .nav-toggle:focus-visible {outline:2px solid #cc7500;outline-offset:2px}
+  .nav-toggle:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
   .header-inner nav {grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:6px 0 8px}
   .header-inner nav a {border-top:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.93rem}
   .header-inner .nav-toggle:not([hidden])[aria-expanded=false] + nav {display:none}
@@ -631,13 +662,12 @@ footer { background: rgba(var(--paper-rgb),.93); }
 .language-switch button {appearance:none;background:none;color:var(--accent);border:none;border-radius:20px;padding:0;min-width:36px;height:30px;cursor:pointer;font:650 .76rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .language-switch button:hover {background:var(--control-hover)}
 .language-switch button[aria-pressed=true] {color:var(--on-accent);background:var(--accent)}
-.language-switch button:focus-visible {outline:2px solid #b06902;outline-offset:2px}
+.language-switch button:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
 @media screen and (min-width:881px) {
   .header-inner nav {margin-left:auto;column-gap:clamp(11px,calc(6vw - 43px),25px)}
 }
 @media screen and (max-width:880px) {
   .header-inner {column-gap:clamp(6px,2vw,13px)}
-  .language-switch {grid-column:2;grid-row:1}
   .language-switch button {min-width:34px;height:32px}
 }
 @media screen and (max-width:364px) {
@@ -654,15 +684,51 @@ footer { background: rgba(var(--paper-rgb),.93); }
   .header-inner nav a {font-size:.81rem}
   .header-inner .wordmark {font-size:.88rem;white-space:nowrap}
 }
+/* Both preferences remain accessible with the mobile menu closed. */
+.header-tools {display:flex;align-items:center;flex:none;gap:9px}
+.theme-toggle:not([hidden]) {
+  appearance:none;display:grid;place-items:center;width:36px;height:36px;
+  padding:0;border:1px solid var(--control-line);border-radius:50%;
+  color:var(--accent);background:var(--paper);cursor:pointer
+}
+.theme-toggle:hover {background:var(--control-hover);border-color:var(--accent)}
+.theme-toggle:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+.theme-toggle[aria-pressed=false] .sun,.theme-toggle[aria-pressed=true] .moon {display:none}
+@media screen and (max-width:1040px) {
+  .header-tools {gap:6px}
+}
+@media screen and (max-width:880px) {
+  .header-tools {grid-column:2;grid-row:1}
+  .theme-toggle:not([hidden]) {width:38px;height:38px}
+  .header-inner .wordmark {font-size:clamp(.78rem,3.52vw,.94rem);text-wrap:balance}
+}
+@media screen and (max-width:364px) {
+  .header-tools {gap:4px}
+  .theme-toggle:not([hidden]) {width:34px;height:34px}
+}
 @media screen {
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --ink: #f5f5f5;
+    --muted: #bdbdbd;
+    --accent: #e2e2e2;
+    --link-hover: #fff;
+    --line: #303030;
+    --paper-rgb: 13,13,13;
+    --wash: #191919;
+    --control-line: #666;
+    --control-hover: #303030;
+    --on-accent: #0d0d0d;
+  }
   [data-theme=dark] .button {background:var(--ink);color:var(--on-accent)}
   [data-theme=dark] .button:hover {background:#d2d2d2}
-  [data-theme=dark] .contact {background:var(--wash);border-top:1px solid var(--line)}
-  [data-theme=dark] .contact p {color:var(--muted)}
-  [data-theme=dark] .contact a {color:var(--ink)}
-  [data-theme=dark] :is(.links,.contact) a:hover {color:var(--link-hover);text-decoration-thickness:2px}
+  .contact {background:var(--wash);color:var(--ink);border-top:1px solid var(--line)}
+  .contact p {color:var(--muted)}
+  .contact a {color:var(--ink)}
+  :is(.links,.contact) a:hover {color:var(--link-hover);text-decoration-thickness:2px}
   [data-theme=dark] .tag {background:#2b2b2b;color:var(--accent)}
-  [data-theme=dark] .tool {border-radius:3px}
+  .tool {border-radius:3px}
+  [data-theme=light] ::selection {background:#262626;color:#fff}
   [data-theme=dark] ::selection {background:#dcdcdc;color:#111}
   :root[data-theme=dark] :focus-visible {outline-color:var(--ink)}
 }
@@ -672,11 +738,21 @@ footer { background: rgba(var(--paper-rgb),.93); }
 <canvas id="graph-space" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><div class="header-inner"><a class="wordmark" href="#main" aria-label="Giovanni Cocca-Guardia, home">Giovanni Cocca-Guardia</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button><nav id="primary-nav" aria-label="Main navigation"><a href="#timeline">Timeline</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#education">Education</a><a href="#teaching">Teaching</a><a href="#conferences">Conferences</a><a href="#contact">Contact</a></nav>
+<div class="header-tools">
 <div class="language-switch" role="group" aria-label="Language" hidden>
   <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true" title="English">EN</button>
   <button type="button" lang="es" data-lang="es" aria-label="Español" aria-pressed="false" title="Español">ES</button>
 </div>
-</div></div></header>
+<button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    <g class="sun">
+      <circle cx="12" cy="12" r="4.3"/>
+      <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/>
+    </g>
+  </svg>
+</button>
+</div></div></div></header>
 <main id="main" class="wrap">
 <div class="hero"><div class="hero-fields"><p class="eyebrow">Electrical Engineering: Artificial Intelligence and Automation Specialization</p><ul class="hero-specialties" aria-label="Research topics"><li>Remote Sensing</li><li>Generative AI</li><li>Physics AI</li><li>Graph Neural Networks</li><li>Efficient Machine Learning</li></ul></div><figure class="portrait"><img src="giovanni-cocca-guardia.jpg" width="300" height="354" alt="Portrait of Giovanni Cocca-Guardia"><figcaption class="portrait-credentials"><span class="degree-name">Electrical Civil Engineer</span><span class="degree-detail">M.Sc. in Electrical Engineering</span></figcaption></figure><div class="hero-copy"><h1>Giovanni <span>Cocca-Guardia</span></h1><p class="role">PhD Candidate in Electrical Engineering</p><div class="intro"><p>I study how physics can guide machine learning. I’ve used graph neural networks to estimate voltages in power grids and combined satellite imagery with geographic data to assess the stability of tailings storage facilities in Chile.</p><p>I’m a researcher at the Robotics and Vision Laboratory at Pontificia Universidad Católica de Valparaíso (PUCV).</p></div><div class="profile-actions"><div class="links"><a href="https://orcid.org/0009-0006-4962-0659">ORCID</a><a href="https://scholar.google.com/citations?user=Te23tr8AAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/alfergar-lk">LinkedIn</a><a href="https://github.com/Templariem">GitHub</a><a href="https://www.researchgate.net/profile/Giovanni-Cocca-Guardia">ResearchGate</a></div><a class="button" href="Giovanni_Cocca_Guardia_CV.pdf" download="Giovanni_Cocca_Guardia_CV.pdf">Download CV <span aria-hidden="true">↓</span></a></div></div></div>
 
@@ -1043,7 +1119,7 @@ waste</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><spa
         depth, perspective, size: node.size
       };
     });
-    const rgb = '160,160,160';
+    const rgb = document.documentElement.dataset.theme === 'light' ? '110,110,110' : '160,160,160';
     ctx.lineWidth = .85;
     edges.forEach(([i,j]) => {
       const a=points[i], b=points[j];
