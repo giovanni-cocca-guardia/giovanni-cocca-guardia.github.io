@@ -170,19 +170,22 @@
   const hint=map?local('Approximate layout from Fig. 16 · NASA Blue Marble','Posiciones aproximadas de la fig. 16 · NASA Blue Marble'):
    ieee?local('Newton–Raphson · Active power direction on each branch','Newton–Raphson · Sentido de la potencia activa en cada rama'):
     local('Select a bus to link the diagram and the table','Elige una barra para vincular el esquema y la tabla');
-  return plot(title,hint,id=>{
+  return plot(title,hint,(id,update)=>{
    const pick=chosen[key],near=neighbours(key,pick),pts=map?geo:net.positions;
    const r=map?15.9:ieee?15.8:22;
    const w=map?760:600,h=map?578:ieee?473:400;
    let edges='',nodes='',particles='',bg='';
-   if(map)bg=`<image href="${src('new-england.jpg')}" width="760" height="578" preserveAspectRatio="none"/><rect width="760" height="578" fill="#122835" fill-opacity=".22"/>`;
+   if(map&&!update)bg=`<image href="${src('new-england.jpg')}" width="760" height="578" preserveAspectRatio="none"/><rect width="760" height="578" fill="#122835" fill-opacity=".22"/>`;
    const all=[...net.lines,...net.transformers];
    for(const [k,[a,b]] of all.entries()){
+    if(update&&a!==pick&&b!==pick&&a!==update.previous&&b!==update.previous)continue;
+    edges+=`<g data-branch="${k}">`;
     const [x,y]=pts[a-1],[u,v]=pts[b-1],live=pick===a||pick===b,t=k>=net.lines.length;
     const c=map?(live?'#ffe45b':t?'#e0beff':'#f3f9fc'):live?(t?purple:blue):t?tint(purple,82):accent(46);
     const d=(!ieee&&a===3&&b===4)?`M${x} ${y}Q439 ${k===3?103:157} ${u} ${v}`:`M${x} ${y}L${u} ${v}`;
     if(map||live)edges+=paint(d,map?'#09121e9c':tint(c,15),map?6:10);
     edges+=paint(d,c,live?4.1:map?2.7:2.3,'none',t?'stroke-dasharray="6 4"':'');
+    edges+='</g>';
     if(ieee&&!map){
      const [from,to,p]=flow.branches[k];
      if(from!==a||to!==b)throw Error('IEEE branch index');
@@ -191,11 +194,12 @@
        dx=sg*(u-x)/len,dy=sg*(v-y)/len,x0=(reverse?u:x)+dx*16,y0=(reverse?v:y)+dy*16;
      const duration=(.82+(len-32)/120).toFixed(2),amp=Math.min(1,Math.abs(p)/650);
      const color=t?purple:live?blue:orange;
-     particles+=`<g class="flux" style="--dx:${dx*(len-32)}px;--dy:${dy*(len-32)}px;--period:${duration}s;--stagger:-${((k*47)%97)/100*duration}s">${dot(x0,y0,2.8+1.45*amp,color,paper,1)}</g>`;
+     particles+=`<g class="flux" data-particle="${k}" style="--dx:${dx*(len-32)}px;--dy:${dy*(len-32)}px;--period:${duration}s;--stagger:-${((k*47)%97)/100*duration}s">${dot(x0,y0,2.8+1.45*amp,color,paper,1)}</g>`;
      particles+=`<g class="flow-arrow" transform="translate(${(x+u)/2},${(y+v)/2}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">${paint('M-3 -3.2L3 0L-3 3.2',color,2.1,paper)}</g>`;
     }
    }
    pts.forEach(([x,y],k)=>{
+    if(update&&!update.changed.has(k+1))return;
     const n=k+1,type=voltageType(key,n),c=map?({Slack:'#ffab58',PV:'#58edc5',PQ:'#80c9ff'})[type]:voltageCol(key,n),picked=n===pick;
     let s=dot(x,y,r+4,'transparent');
     if(picked)s+=dot(x,y,r+6.1,map?'#142e3a':tint(c,17),map?'#ffe45b':c,2.4);
@@ -228,7 +232,7 @@
   const grid=nodeGraph.sccc,pts=[[114,140],[208,140],[486,140],[394,140],[301,140],[208,257],[301,257],[114,364],[486,364],[35,140],[208,42],[565,140],[394,257]];
   const title=circuit?local('CIGRE · Single-line diagram','CIGRE · Esquema unilineal'):local('CIGRE · Graph representation','CIGRE · Representación en grafo');
   const sub=circuit?local('13 buses · 9 lines · 6 transformers','13 barras · 9 líneas · 6 transformadores'):local('Messages from adjacent buses','Mensajes desde las barras vecinas');
-  return plot(title,sub,()=>{
+  return plot(title,sub,(id,update)=>{
    const net='sccc',pick=chosen.sccc,near=neighbours(net,pick),kind=circuit?'circuit':'graph';
    const band=(x,y,w,h,col)=>rectangle(x,y,w,h,tint(col,5),8);
    let a=circuit?band(72,92,456,216,blue)+band(72,323,456,70,purple):'';
@@ -237,6 +241,8 @@
    let messages='';
    const hot=([i,j])=>i===pick||j===pick;
    for(const [k,edge] of [...grid.lines,...grid.transformers].entries()){
+    if(update&&!hot(edge)&&!edge.includes(update.previous))continue;
+    a+=`<g data-branch="${k}">`;
     const [m,n]=edge,[x,y]=pts[m-1],[u,v]=pts[n-1],t=k>=9,sel=hot(edge);
     const col=t?purple:sel?blue:accent(58);
     let pathD=`M${x} ${y}L${u} ${v}`;
@@ -261,16 +267,18 @@
        <path ${route} stroke="${paper}" stroke-width="12.3"/><path ${route} stroke="${t?purple:orange}" stroke-width="9.1"/></g>`;
     }
     if(circuit&&t)a+=trafo((x+u)/2,(y+v)/2,x===u?90:0,col);
+    a+='</g>';
    }
-   if(circuit){
+   if(circuit&&!update){
     for(const n of grid.loads){const [x,y]=pts[n-1];a+=arrow(x,y+12,x,y+44,mid,2.3)}
     for(const n of grid.generation){
      const [x,y]=pts[n-1],cx=n===11?x-60:x,cy=n===11?y:y+54;
      a+=line(x,y,cx,cy,teal,2)+dot(cx,cy,14,paper,teal,2.3)+at(cx,cy,paint('M-9 0Q-4 -12 0 0T9 0',teal,2.2));
     }
    }
-   a+=messages;
+   a+='<g class="messages">'+messages+'</g>';
    pts.forEach(([x,y],j)=>{
+    if(update&&!update.changed.has(j+1))return;
     const n=j+1,col=voltageCol(net,n),sel=pick===n,linked=near.includes(n);
     let panel=dot(x,y,26,'transparent');
     if(circuit)panel+=n===11||n===8||n===9?rectangle(x-16,y-4,32,8,sel?col:ink,1.5):rectangle(x-4,y-18,8,36,sel?col:ink,1.5);
@@ -352,24 +360,44 @@
  motionPref.addEventListener('change',e=>{animateFlow=!e.matches;refreshMotion()});
  function linkBus(k,n){
   n=Math.min(nodeGraph[k].positions.length,Math.max(1,n));
-  if(n===chosen[k])return;
+  const previous=chosen[k];
+  if(n===previous)return;
   chosen[k]=n;
+  const nearby=neighbours(k,n);
+  const changed=new Set([previous,n,...neighbours(k,previous),...nearby]);
+  const updates=new Map();
   for(const plane of document.querySelectorAll(`[data-network="${k}"]`)){
-   const area=plane.closest('[data-chart]');
-   const temp=document.createElement('template');
-   temp.innerHTML=items.get(area.dataset.chart).draw();
-   const updated=temp.content.querySelector('.network-select');
-   plane.replaceChildren(...updated.childNodes);
+   const key=plane.closest('[data-chart]').dataset.chart;
+   if(!updates.has(key)){
+    const temp=document.createElement('template');
+    temp.innerHTML=items.get(key).draw(null,{previous,changed});
+    updates.set(key,temp.content);
+   }
+   const fragment=updates.get(key),updated=fragment.querySelector('.network-select');
+   // Reuse the unaffected SVG nodes, map and particles in both views.
+   for(const el of updated.querySelectorAll('[data-branch],[data-bus],.messages')){
+    const selector=el.hasAttribute('data-branch')?'[data-branch="'+el.dataset.branch+'"]':
+     el.hasAttribute('data-bus')?'[data-bus="'+el.dataset.bus+'"]':'.messages';
+    plane.querySelector(selector).replaceWith(el.cloneNode(true));
+   }
+   for(const el of updated.querySelectorAll('[data-particle]')){
+    const dot=plane.querySelector('[data-particle="'+el.dataset.particle+'"] circle');
+    const color=el.querySelector('circle').getAttribute('fill');
+    dot.setAttribute('fill',color);
+    dot.parentElement.nextElementSibling.querySelector('path').setAttribute('stroke',color);
+   }
    for(const attr of ['aria-valuenow','aria-valuetext'])plane.setAttribute(attr,updated.getAttribute(attr));
    const stage=plane.closest('.power-stage');
-   for(const sel of ['.bus-readout','.bus-near'])stage.querySelector(sel).innerHTML=temp.content.querySelector(sel).innerHTML;
+   for(const sel of ['.bus-readout','.bus-near'])stage.querySelector(sel).replaceWith(fragment.querySelector(sel).cloneNode(true));
   }
   for(const row of document.querySelectorAll(`[data-grid="${k}"]`)){
-   const active=Number(row.dataset.pick)===n,b=row.querySelector('button');
-   if(k==='sccc')row.classList.toggle('neighbor-bus',neighbours(k,n).includes(Number(row.dataset.pick)));
+   const bus=Number(row.dataset.pick);
+   if(!changed.has(bus))continue;
+   const active=bus===n,b=row.querySelector('button');
+   if(k==='sccc')row.classList.toggle('neighbor-bus',nearby.includes(bus));
    row.classList.toggle('selected-bus',active);b.setAttribute('aria-pressed',String(active));b.tabIndex=active?0:-1;
   }
-  showBusRow();refreshMotion();
+  if(k==='grad'){showBusRow();refreshMotion()}
  }
  for(const parent of [root,dialog]){
   parent.addEventListener('click',event=>{
@@ -787,36 +815,106 @@
  const visible=new Set();
  const show=el=>el&&!el.closest('[inert]')&&!document.hidden&&visible.has(el);
 
- // The initial field is in plot-data. Fetch the 61 moving frames separately
- // so no other study has to wait for them. Offline exports inline the same data.
  const plateView=root.querySelector('[data-study=tesla]');
- let loadingFrames=false;
- function loadFrames(priority){
+ let initialLoad,loadingFrames=false,controlsReady=!!window.coilFrames;
+ const fetchScript=(src,priority)=>new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.async=true;script.fetchPriority=priority;script.src=src;
+  script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error('Field data unavailable'))};
+  document.head.append(script);
+ });
+ function prepareField(priority){
+  if(D.coil)return Promise.resolve();
+  if(!initialLoad)initialLoad=fetchScript(plateView.dataset.initialSrc,priority).catch(async()=>{
+   // The original self-contained data remain a fallback for an outdated cache.
+   await fetchScript('timeline/plot-data.js',priority);
+   D.coil=window.researchPlots.coil;
+  });
+  return initialLoad;
+ }
+ const waitingFrames=new Map();
+ function writeFrame(i,data){
+  const pending=waitingFrames.get(i);
+  if(pending){pending.resolve(data);waitingFrames.delete(i)}
+ }
+ function enableFrames(data){
+  const first=!controlsReady;controlsReady=true;
+  window.coilFrames=data;
+  for(const i of waitingFrames.keys())if(data[i])writeFrame(i,data[i]);
+  if(!first)return;
+  for(const box of [plateView,dialog]){
+   if(box.querySelector('.coil-field')&&!box.querySelector('.fem-controls'))box.insertAdjacentHTML('beforeend',controls());
+  }
+  updateButtons();tick();
+ }
+ // The binary file holds the very same deflate blocks as the offline JS.
+ // Four complete frames cover startup. A seek can await its specific frame.
+ async function readSequence(priority){
+  const response=await fetch(plateView.dataset.sequence,{priority});
+  if(!response.ok||!response.body)throw Error('Sequence unavailable');
+  const reader=response.body.getReader(),parts=[];
+  const header=new Uint8Array(4),length=new DataView(header.buffer);
+  let count=0,block=null;
+  while(parts.length<61){
+   const {done,value}=await reader.read();
+   if(done)throw Error('Incomplete sequence');
+   let offset=0;
+   while(offset<value.length){
+    const out=block||header;
+    const n=Math.min(out.length-count,value.length-offset);
+    out.set(value.subarray(offset,offset+n),count);offset+=n;count+=n;
+    if(count!==out.length)continue;
+    count=0;
+    if(!block){
+     const size=length.getUint32(0,true);
+     if(!size||size>300000||parts.length>=61)throw Error('Invalid block');
+     block=new Uint8Array(size);
+    }else{
+     parts.push(block);
+     writeFrame(parts.length-1,block);
+     if(parts.length===4)enableFrames(parts);
+     block=null;
+    }
+   }
+  }
+ }
+ async function loadFrames(priority){
   if(window.coilFrames||loadingFrames||!window.DecompressionStream||!plateView.dataset.framesSrc)return;
   loadingFrames=true;
-  const script=document.createElement('script');
-  script.async=true;script.fetchPriority=priority;
-  script.src=plateView.dataset.framesSrc;
-  script.onload=()=>{
-   if(!window.coilFrames)return;
-   for(const box of [plateView,dialog]){
-    if(box.querySelector('.coil-field')&&!box.querySelector('.fem-controls'))box.insertAdjacentHTML('beforeend',controls());
+  try{
+   if(location.protocol==='file:'||!plateView.dataset.sequence){
+    await fetchScript(plateView.dataset.framesSrc,priority);enableFrames(window.coilFrames);
+   }else await readSequence(priority);
+  }catch{
+   try{
+    await fetchScript(plateView.dataset.framesSrc,priority);
+    enableFrames(window.coilFrames);
+   }catch(error){
+    for(const pending of waitingFrames.values())pending.reject(error);
+    waitingFrames.clear();loadingFrames=false;
+    // Leave the last valid field on screen and allow a retry on return.
+    if(controlsReady){
+     window.coilFrames=null;controlsReady=false;clearTimeout(clockId);
+     for(const el of document.querySelectorAll('.fem-controls'))el.remove();
+    }
    }
-   updateButtons();tick();
-  };
-  script.onerror=()=>{loadingFrames=false;script.remove()};
-  document.head.append(script);
+  }
  }
- // Warm the next animation after the visible figures have finished loading.
- function prepareFrames(){
-  if(window.coilFrames||!window.DecompressionStream||navigator.connection?.saveData)return;
-  const observer=new IntersectionObserver(([entry])=>{
-   if(!entry.isIntersecting)return;
-   observer.disconnect();loadFrames('low');
-  },{rootMargin:'360px 0px'});
-  observer.observe(root);
+ async function frameBytes(i){
+  let part=window.coilFrames[i];
+  if(!part){
+   if(!waitingFrames.has(i)){
+    let resolve,reject;
+    const promise=new Promise((ok,no)=>{resolve=ok;reject=no});
+    waitingFrames.set(i,{resolve,reject,promise});
+   }
+   part=await waitingFrames.get(i).promise;
+  }
+  if(typeof part!=='string')return part;
+  const str=atob(part),bytes=new Uint8Array(str.length);
+  for(let j=0;j<str.length;j++)bytes[j]=str.charCodeAt(j);
+  return bytes;
  }
- window.addEventListener('load',prepareFrames,{once:true});
 
  function syncAnimations(){
   syncChats();playLandscape();
@@ -828,7 +926,12 @@
   for(const e of changes){if(e.isIntersecting&&e.intersectionRatio>=.08)visible.add(e.target);else visible.delete(e.target)}
   syncAnimations();
  },{threshold:[0,.08]});
- observePanel.observe(root.querySelector('[data-study=tesla]'));
+ observePanel.observe(plateView);
+ // CSS loops should not repaint off screen or behind the enlarged diagram.
+ const pausedPanels=new IntersectionObserver(changes=>{
+  for(const e of changes)e.target.classList.toggle('out-of-view',!e.isIntersecting);
+ });
+ for(const el of entries)if(['sccc','undergraduate','symmetry','jstars'].includes(el.dataset.study))pausedPanels.observe(el);
  const changing=new MutationObserver(syncAnimations);
  for(const deck of entries)changing.observe(deck.closest('article'),{attributes:true,attributeFilter:['inert']});
  document.addEventListener('plot-state',syncAnimations);
@@ -849,11 +952,12 @@
 
  // Each frame is an independently solved pair of 251 x 251 P1 samples.
  const frames=new Map(),N=251;
+ const lineCache=new Map();
  let tip=3,activeGrid=null,activePaths=null,requested=30,dir=1;
  let autoMap=!motionPref.matches,autoWheel=!motionPref.matches,clockId=0,armed=false,failed=false;
  async function decodeFrame(mm){
   if(frames.has(mm))return frames.get(mm);
-  const bytes=Uint8Array.from(atob(window.coilFrames[mm-30]),ch=>ch.charCodeAt(0));
+  const bytes=await frameBytes(mm-30);
   const packed=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
   const v=new Uint16Array(await new Response(packed).arrayBuffer());
   if(v.length!==2*N*N)throw Error('Invalid field size');
@@ -942,15 +1046,17 @@
    if(requested!==mm)return;
    tip=mm/10;activeGrid=values;
    delete coilLayers.potential;delete coilLayers.strength;
-   activePaths=traceLines(values,tip);
+   if(!lineCache.has(mm))lineCache.set(mm,streamlines(traceLines(values,tip)));
+   activePaths=lineCache.get(mm);
    for(const el of document.querySelectorAll('.coil-field')){
     const mode=el.dataset.field,group=el.querySelector('.flux-lines');
-    if(group)group.innerHTML=streamlines(activePaths);
+    if(group)group.innerHTML=activePaths;
     else el.querySelector('image').setAttribute('href',scalar(mode).url);
     el.querySelector('.plate-tip').setAttribute('transform','translate('+((tip-3)*13.2)+' 0)');
    }
    showControl();probe();
   }catch(e){
+   if(!controlsReady)return;
    failed=true;autoMap=false;console.error(e);
    for(const el of document.querySelectorAll('.fem-controls'))el.remove();
   }
@@ -981,25 +1087,51 @@
  motionPref.addEventListener('change',e=>{autoWheel=autoMap=!e.matches;updateButtons();syncAnimations();tick()});
 
 
- const coilLayers={};
- function scalar(key){
-  if(coilLayers[key])return coilLayers[key];
-  const field=key==='strength',data=activeGrid?null:atob(field?D.coil.norm:D.coil.phi);
+ const coilLayers={},colorTables={},rasterCache=new Map();
+ // Both scalar fields use 16-bit samples. Keep the original rounding
+ // (Uint8ClampedArray), including the saturated end of each color scale.
+ function colorTable(key){
+  if(colorTables[key])return colorTables[key];
+  const field=key==='strength';
   const palette=coilFields[key].map(v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)));
-  const canvas=document.createElement('canvas');canvas.width=canvas.height=251;
-  const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(251,251);
-  const values=new Float64Array(251*251);
-  for(let k=0;k<values.length;k++){
-   const v=(activeGrid?activeGrid[k+(field?N*N:0)]:data.charCodeAt(k*2)+256*data.charCodeAt(k*2+1))/(field?100:65535);
-   values[k]=v;
+  const bytes=new Uint8ClampedArray(65536*4);
+  for(let k=0;k<65536;k++){
+   const v=k/(field?100:65535);
    const idx=Math.min(1,field?Math.sqrt(v/100):v)*(palette.length-1);
    const n=Math.min(palette.length-2,Math.floor(idx)),t=idx-n;
-   const off=((250-Math.floor(k/251))*251+k%251)*4;
-   for(let i=0;i<3;i++)pixels.data[off+i]=palette[n][i]*(1-t)+palette[n+1][i]*t;
-   pixels.data[off+3]=255;
+   for(let i=0;i<3;i++)bytes[4*k+i]=palette[n][i]*(1-t)+palette[n+1][i]*t;
+   bytes[4*k+3]=255;
   }
-  ctx.putImageData(pixels,0,0);
-  return coilLayers[key]={data:values,url:canvas.toDataURL()};
+  return colorTables[key]=new Uint32Array(bytes.buffer);
+ }
+ function scalar(key){
+  if(coilLayers[key])return coilLayers[key];
+  const field=key==='strength',offset=field?N*N:0,scale=field?100:65535;
+  const cacheKey=key+':'+(activeGrid?Math.round(tip*10):'initial');
+  const data=activeGrid?null:atob(field?D.coil.norm:D.coil.phi);
+  const values=new Float64Array(N*N);
+  let url=rasterCache.get(cacheKey);
+  const canvas=url?null:document.createElement('canvas');
+  if(canvas)canvas.width=canvas.height=N;
+  const ctx=canvas?.getContext('2d'),pixels=ctx?.createImageData(N,N);
+  const output=pixels&&new Uint32Array(pixels.data.buffer);
+  const colors=colorTable(key);
+  for(let row=0;row<N;row++){
+   const start=row*N,end=(N-1-row)*N;
+   for(let col=0;col<N;col++){
+    const k=start+col;
+    const raw=activeGrid?activeGrid[k+offset]:data.charCodeAt(k*2)+256*data.charCodeAt(k*2+1);
+    values[k]=raw/scale;
+    if(output)output[end+col]=colors[raw];
+   }
+  }
+  if(!url){
+   ctx.putImageData(pixels,0,0);
+   url=canvas.toDataURL();
+   // At most two images per position, shared by the inline and enlarged plots.
+   rasterCache.set(cacheKey,url);
+  }
+  return coilLayers[key]={data:values,url};
  }
  const plateX=x=>53+(x+10)*13.2,plateY=y=>16+(24-y)*13.2;
  function streamlines(paths){
@@ -1029,8 +1161,8 @@
    a+=`<defs><clipPath id="${clip}"><rect x="53" y="16" width="330" height="330" rx="2"/></clipPath></defs><g clip-path="url(#${clip})">`;
    if(stream){
     a+=rectangle(53,16,330,330,'var(--flow-paper)');
-    if(!activePaths&&window.DecompressionStream)activePaths=traceLines(scalar('potential').data,tip);
-    a+='<g class="flux-lines">'+streamlines(activePaths||D.coil.paths)+'</g>';
+    if(!activePaths&&window.DecompressionStream)activePaths=streamlines(traceLines(scalar('potential').data,tip));
+    a+='<g class="flux-lines">'+(activePaths||streamlines(D.coil.paths))+'</g>';
    }else{
     a+=`<image x="52.34" y="15.34" width="331.32" height="331.32" preserveAspectRatio="none" href="${scalar(mode).url}"/>`;
    }
@@ -1144,58 +1276,77 @@
   const A=[.199-.024*fraction,.66-.37*fraction,ea],B=[.847-.008*other,.215+.48*other,eb];
   return {A,B};
  }
+ // Fixed projection and base energy. The two centers and their energies
+ // still change at every step. Reuse the row buffers across all frames.
+ let mesh;
+ function buildMesh(){
+  const nx=66,ny=46;
+  const base=(x,y)=>1.09+.19*Math.cos(x*4*Math.PI+.6)*Math.sin(y*2*Math.PI)+.16*Math.sin(x*7.1+y*4.2)+.18*y;
+  const X=Float64Array.from({length:nx+1},(_,i)=>i/nx);
+  const Y=Float64Array.from({length:ny+1},(_,j)=>j/ny);
+  const rows=Array.from(Y,y=>{
+   const x0=Float64Array.from(X,x=>67+376*x+112*y);
+   const y0=Float64Array.from(X,x=>321+38*x-111*y);
+   return {x0,y0,base:Float64Array.from(X,x=>base(x,y)),z:new Float64Array(nx+1),y:new Float64Array(nx+1)};
+  });
+  return {nx,ny,X,Y,rows,base,ax:new Float64Array(nx+1),bx:new Float64Array(nx+1)};
+ }
  function surfaceMesh(canvas,A,B){
-  // A pair of radial basis functions keeps the mesh on both energy values.
+  if(!mesh)mesh=buildMesh();
+  const {nx,ny,X,Y,rows,base,ax,bx}=mesh;
   const ctx=canvas.getContext('2d');
   ctx.setTransform(canvas.width/600,0,0,canvas.height/400,0,0);
   ctx.clearRect(0,0,600,400);
-  const base=(x,y)=>1.09+.19*Math.cos(x*4*Math.PI+.6)*Math.sin(y*2*Math.PI)+.16*Math.sin(x*7.1+y*4.2)+.18*y;
-  const kernel=(x,y,p)=>Math.exp(-8.5*(x-p[0])**2-5*(y-p[1])**2);
-  const overlap=kernel(A[0],A[1],B),da=A[2]-base(...A),db=B[2]-base(...B);
+  const overlap=Math.exp(-8.5*(A[0]-B[0])**2-5*(A[1]-B[1])**2);
+  const da=A[2]-base(A[0],A[1]),db=B[2]-base(B[0],B[1]);
   const alpha=(da-overlap*db)/(1-overlap**2),beta=db-overlap*alpha;
-  const energy=(x,y)=>Math.max(.035,base(x,y)+alpha*kernel(x,y,A)+beta*kernel(x,y,B));
-  const nx=66,ny=46;
-  const row=j=>Array.from({length:nx+1},(_,i)=>{
-   const u=i/nx,v=j/ny,z=energy(u,v);return [...fitPoint(u,v,z),z];
-  });
+  for(let i=0;i<=nx;i++){
+   ax[i]=-8.5*(X[i]-A[0])**2;bx[i]=-8.5*(X[i]-B[0])**2;
+  }
   ctx.lineCap='round';ctx.lineJoin='round';
-  let back=row(ny);
-  for(let j=ny-1;j>=0;j--){
-   const front=row(j),grad=ctx.createLinearGradient(front[0][0],0,front[nx][0],0);
+  for(let j=ny;j>=0;j--){
+   const front=rows[j],ay=5*(Y[j]-A[1])**2,by=5*(Y[j]-B[1])**2;
+   for(let i=0;i<=nx;i++){
+    const z=Math.max(.035,front.base[i]+alpha*Math.exp(ax[i]-ay)+beta*Math.exp(bx[i]-by));
+    front.z[i]=z;front.y[i]=front.y0[i]-93*z;
+   }
+   if(j===ny)continue;
+   const back=rows[j+1],grad=ctx.createLinearGradient(front.x0[0],0,front.x0[nx],0);
    ctx.beginPath();
    for(let i=0;i<=nx;i++){
-    const [x,y,z]=front[i];
-    grad.addColorStop(i/nx,fitColors[Math.min(300,Math.round(65*(z+back[i][2])))]);
-    ctx.lineTo(x,y);
+    grad.addColorStop(i/nx,fitColors[Math.min(300,Math.round(65*(front.z[i]+back.z[i])))]);
+    ctx.lineTo(front.x0[i],front.y[i]);
    }
-   for(let i=nx;i>=0;i--)ctx.lineTo(back[i][0],back[i][1]);
+   for(let i=nx;i>=0;i--)ctx.lineTo(back.x0[i],back.y[i]);
    ctx.closePath();ctx.fillStyle=ctx.strokeStyle=grad;ctx.lineWidth=1.12;ctx.fill();ctx.stroke();
    ctx.beginPath();
-   if(j%2===0)for(const [x,y] of back)ctx.lineTo(x,y);
-   for(let i=0;i<=nx;i+=2){ctx.moveTo(front[i][0],front[i][1]);ctx.lineTo(back[i][0],back[i][1])}
+   if(j%2===0)for(let i=0;i<=nx;i++)ctx.lineTo(back.x0[i],back.y[i]);
+   for(let i=0;i<=nx;i+=2){ctx.moveTo(front.x0[i],front.y[i]);ctx.lineTo(back.x0[i],back.y[i])}
    ctx.strokeStyle='rgba(8,46,73,.32)';ctx.lineWidth=.76;ctx.stroke();
-   back=front;
   }
+ }
+ function textIfDifferent(el,value){
+  if(el.textContent!==value)el.textContent=value;
  }
  function drawFit(el,stage,full=false){
   const {A,B}=fitValues(stage),ea=A[2],eb=B[2];
   const p=1/(1+Math.exp(ea-eb));
   const label=stage===0?local('Initial state','Estado inicial'):local('Step ','Ajuste ')+Math.ceil(stage)+local(' of 4',' de 4');
-  el.querySelector('.fit-heading strong').textContent=label;
+  textIfDifferent(el.querySelector('.fit-heading strong'),label);
   const slider=el.querySelector('.fit-slider');
   slider.value=Math.round(stage);slider.setAttribute('aria-valuetext',label);
   const metric=el.querySelectorAll('.fit-metrics strong');
-  metric[0].textContent=ea<eb?'A':ea>eb?'B':'A = B';
+  textIfDifferent(metric[0],ea<eb?'A':ea>eb?'B':'A = B');
   metric[0].style.color=ea<eb?teal:orange;
-  metric[1].textContent=num(100*p,1)+'%';metric[2].textContent=num(-Math.log(p),2);
+  textIfDifferent(metric[1],num(100*p,1)+'%');textIfDifferent(metric[2],num(-Math.log(p),2));
   const btn=el.querySelector('.fit-toggle');
-  btn.textContent=fitState.active?local('Ⅱ  Pause','Ⅱ  Pausar'):stage===4?local('↻  Replay','↻  Repetir'):local('▶  Play','▶  Reproducir');
+  textIfDifferent(btn,fitState.active?local('Ⅱ  Pause','Ⅱ  Pausar'):stage===4?local('↻  Replay','↻  Repetir'):local('▶  Play','▶  Reproducir'));
   btn.setAttribute('aria-pressed',String(fitState.active));
   el.querySelectorAll('.fit-marker').forEach((g,i)=>{
    const data=i?B:A;
    const [x,y]=fitPoint(...data);
    g.setAttribute('transform',`translate(${x} ${y})`);
-   g.querySelector('text').textContent=(i?'B  ':'A  ')+num(data[2],2);
+   textIfDifferent(g.querySelector('text'),(i?'B  ':'A  ')+num(data[2],2));
   });
   if(full||el.dataset.fitStage!==String(stage)){
    surfaceMesh(el.querySelector('canvas'),A,B);
@@ -1387,9 +1538,7 @@
   const control=(name==='jstars'||(name==='sccc'&&(modal||key==='sccc1')))?`<button type="button" class="study-motion" data-effect="${name}"></button>`:'';
   return `<div class="plot-source">${it.source}${control}</div><div class="plot-body" data-chart="${key}">${it.draw((modal?'large':'small')+key)}</div>`;
  }
- function render(){
-  items.clear();
-  for(const deck of entries){
+ function drawStudy(deck){
    const study=deck.dataset.study,card=deck.closest('article'),images=card.querySelector('.method-images');
    if(images&&study!=='jstars'){
     let btn=card.querySelector('.view-method');
@@ -1407,10 +1556,11 @@
     const action=local('Enlarge','Ampliar')+' · '+it.title;
     return `<figure class="research-chart"><figcaption><span class="plot-letter" aria-hidden="true">${String.fromCharCode(65+n)}</span>${it.title}<button class="plot-pop" type="button" aria-label="${action}" title="${action}" data-pop="${key}">${expand}</button></figcaption>${content(it,key)}</figure>`;
    }).join('');
-  }
-  root.querySelector('[data-study=tesla]').insertAdjacentHTML('beforeend',controls());
-  refreshEffects();updateButtons();syncAnimations();
-  showBusRow();refreshMotion();probe();
+   if(study==='tesla'){deck.insertAdjacentHTML('beforeend',controls());probe()}
+   if(study==='jstars'||study==='phd'||study==='sccc')refreshEffects();
+   if(study==='symmetry'||study==='tesla')updateButtons();
+   if(study==='undergraduate'){showBusRow();refreshMotion()}
+   syncAnimations();
  }
  root.addEventListener('click',e=>{
   const b=e.target.closest('[data-pop]');if(!b)return;
@@ -1419,18 +1569,79 @@
   open(head(it.title)+`<div class="research-chart">${content(it,key,true)}</div>`+previous);
  });
  window.addEventListener('resize',showBusRow);
- document.addEventListener('site-language-change',()=>{render()});
- // Start a direct visit to JSTARS with both images decoded. Never hold
- // up navigation if the visitor selects a different study while they load.
- if(location.hash==='#rt-jstars'){
-  const images=['jstars-methodology.webp','jstars-parts.png'].map(name=>document.querySelector('img[data-file="'+name+'"]'));
-  const selected=root.querySelector('#rt-jstars');
-  const start=()=>{
-   observer.disconnect();
-   if(!items.size)render();
+ // Keep the text of every milestone in the document. Draw its figures once
+ // per language, when selected or when it is the next likely destination.
+ const drawn=new WeakMap();
+ const ready=new Map();
+ function imagesFor(study,priority='low'){
+  if(!ready.has(study)){
+   const files=studyArtwork[study]||[];
+   const images=files.map(file=>document.querySelector('img[data-file="'+file+'"]'));
+   for(const img of images){img.fetchPriority=priority;img.loading='eager'}
+   ready.set(study,Promise.allSettled(images.map(img=>img.decode())));
+  }
+  return ready.get(study);
+ }
+ function mount(deck,priority='low'){
+  if(!deck||drawn.get(deck)===document.documentElement.lang)return;
+  const study=deck.dataset.study;
+  const paint=()=>{
+   const lang=document.documentElement.lang;
+   if(drawn.get(deck)===lang)return;
+   drawStudy(deck);drawn.set(deck,lang);
+   if(study==='tesla'&&deck===activeDeck)loadFrames('high');
   };
-  const observer=new MutationObserver(()=>{if(selected.inert)start()});
-  observer.observe(selected,{attributes:true,attributeFilter:['inert']});
-  Promise.allSettled(images.map(img=>img.decode())).then(start);
- }else render();
+  const images=imagesFor(study,priority);
+  if(study==='tesla'&&!D.coil){
+   prepareField(priority).then(paint,()=>{initialLoad=null});
+  }else if(study==='jstars'&&!drawn.has(deck)){
+   images.then(paint);
+  }else paint();
+ }
+ let activeDeck,nearTimeline=false,prepareTimer,warmTimer;
+ // After the active mosaic and its neighbors are ready, warm the remaining
+ // still assets at low priority. Never start the full sweep just for this.
+ function warmStillImages(){
+  if(!nearTimeline||document.hidden||navigator.connection?.saveData)return;
+  if(activeDeck===plateView&&window.coilFrames?.length!==61)return;
+  for(const study of Object.keys(studyArtwork))imagesFor(study);
+ }
+ const active=()=>entries.find(deck=>!deck.closest('[inert]'))||entries[0];
+ function prepareNeighbors(){
+  clearTimeout(prepareTimer);clearTimeout(warmTimer);
+  if(!nearTimeline||document.hidden||navigator.connection?.saveData)return;
+  const deck=activeDeck;
+  imagesFor(deck.dataset.study).then(()=>{
+   if(activeDeck!==deck||!nearTimeline)return;
+   clearTimeout(prepareTimer);
+   prepareTimer=setTimeout(()=>{
+    if(document.hidden||activeDeck!==deck||!nearTimeline)return;
+    const i=entries.indexOf(deck),n=entries.length;
+    mount(entries[(i+1)%n]);
+    mount(entries[(i+n-1)%n]);
+    if(deck.dataset.study==='jstars'&&!motionPref.matches)loadFrames('low');
+    warmTimer=setTimeout(warmStillImages,1150);
+   },240);
+  });
+ }
+ function selectStudy(){
+  activeDeck=active();
+  mount(activeDeck,'high');
+  if(activeDeck===plateView&&D.coil)loadFrames('high');
+  prepareNeighbors();
+ }
+ const nearby=new IntersectionObserver(([e])=>{
+  nearTimeline=e.isIntersecting;
+  prepareNeighbors();
+ },{rootMargin:'260px 0px'});
+ nearby.observe(root);
+ const anticipate=e=>{
+  const target=e.target.closest('[data-point]');
+  if(target)mount(entries[Number(target.dataset.point)],'high');
+ };
+ root.addEventListener('pointerover',anticipate,{passive:true});
+ root.addEventListener('focusin',anticipate);
+ root.addEventListener('study-change',selectStudy);
+ document.addEventListener('visibilitychange',prepareNeighbors);
+ selectStudy();
 })();

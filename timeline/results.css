@@ -795,3 +795,8 @@ button[data-run]:hover{border-color:var(--ink);background:var(--plot-hover)}
 .work-flow .wf-ring{background:#fafafa;border-radius:50%;box-shadow:0 0 0 1px #9994}
 .work-flow .wf-ring text{fill:#171717}
 .work-flow .wf-ring>circle{stroke:#bdbdbd}
+/* A paused animation keeps its phase as the reader scrolls past the timeline. */
+#timeline .mt-view.out-of-view :is(.flux,.mask-orbit,.bus-message path,.typing i),
+body:has(.plot-modal[open]) #timeline :is(.flux,.mask-orbit,.bus-message path,.typing i){
+ animation-play-state:paused
+}

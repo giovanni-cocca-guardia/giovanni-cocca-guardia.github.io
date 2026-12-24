@@ -102,6 +102,7 @@
     scheduleSlide();
     status.textContent=(i+1)+(spanish()?' de ':' of ')+cards.length+'. '+dates[i].getAttribute('aria-label');
     alignMarker(i,instant);
+    root.dispatchEvent(new Event('study-change'));
   }
   function go(i,immediate=false){
     if(!cards[i])return;
@@ -182,7 +183,7 @@
     if(i>=0)go(i,true);
     if(i>=0||key==='timeline'||key==='gallery')root.scrollIntoView({block:'start',behavior:'instant'});
   }
-  go(0,true);
+  go(Math.max(0,cards.findIndex(card=>card.id===location.hash.slice(1))),true);
   // Select a linked study as soon as the timeline is ready, even when
   // unrelated photos are still downloading.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',locate,{once:true});
