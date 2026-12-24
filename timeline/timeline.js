@@ -183,7 +183,10 @@
     if(i>=0||key==='timeline'||key==='gallery')root.scrollIntoView({block:'start',behavior:'instant'});
   }
   go(0,true);
-  addEventListener('load',locate,{once:true});
+  // Select a linked study as soon as the timeline is ready, even when
+  // unrelated photos are still downloading.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',locate,{once:true});
+  else locate();
   addEventListener('hashchange',locate);
   let prevWidth=track.clientWidth;
   if(window.ResizeObserver)new ResizeObserver(()=>{

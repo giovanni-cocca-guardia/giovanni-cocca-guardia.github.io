@@ -615,13 +615,15 @@
  // Each study keeps its own diagrams and values. Only the artwork is taken from
  // the source sheets. Labels, arrows, neural layers, indices and chat are live.
  function methodArt(id,masters=false){
-  const file=masters?'assessment-workflow.webp':'workshop-art.png';
+  const file=masters?'assessment-workflow.webp':'jstars-parts.png';
   const W=masters?1100:1350,H=masters?523:759.375;
-  const sheet=`<svg width="0" height="0" class="artwork-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    ${sample(id,file,W,H)}<defs><filter id="${id}matte" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -9 -9 -9 27 0"/></filter></defs></svg>`;
+  const sheet=`<svg width="0" height="0" class="artwork-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${sample(id,file,W,H)}</svg>`;
   const patch=(box,cl='',matte=false)=>{
    const [x,y,w,h]=box;
-   return `<svg class="wf-art ${cl}" aria-hidden="true" viewBox="${box.join(' ')}" width="${w}" height="${h}" overflow="hidden"><use href="#${id}" ${matte?'filter="url(#'+id+'matte)"':''}/></svg>`;
+   // Apply the matrix only to this icon, including a small antialiasing margin.
+   const key=id+'matte-'+x+'-'+y;
+   const filter=matte?`<defs><filter id="${key}" filterUnits="userSpaceOnUse" x="${x-2}" y="${y-2}" width="${w+4}" height="${h+4}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -9 -9 -9 27 0"/></filter></defs>`:'';
+   return `<svg class="wf-art ${cl}" aria-hidden="true" viewBox="${box.join(' ')}" width="${w}" height="${h}" overflow="hidden">${filter}<use href="#${id}" ${matte?'filter="url(#'+key+')"':''}/></svg>`;
   };
   return {sheet,patch};
  }
@@ -784,10 +786,42 @@
  }
  const visible=new Set();
  const show=el=>el&&!el.closest('[inert]')&&!document.hidden&&visible.has(el);
+
+ // The initial field is in plot-data. Fetch the 61 moving frames separately
+ // so no other study has to wait for them. Offline exports inline the same data.
+ const plateView=root.querySelector('[data-study=tesla]');
+ let loadingFrames=false;
+ function loadFrames(priority){
+  if(window.coilFrames||loadingFrames||!window.DecompressionStream||!plateView.dataset.framesSrc)return;
+  loadingFrames=true;
+  const script=document.createElement('script');
+  script.async=true;script.fetchPriority=priority;
+  script.src=plateView.dataset.framesSrc;
+  script.onload=()=>{
+   if(!window.coilFrames)return;
+   for(const box of [plateView,dialog]){
+    if(box.querySelector('.coil-field')&&!box.querySelector('.fem-controls'))box.insertAdjacentHTML('beforeend',controls());
+   }
+   updateButtons();tick();
+  };
+  script.onerror=()=>{loadingFrames=false;script.remove()};
+  document.head.append(script);
+ }
+ // Warm the next animation after the visible figures have finished loading.
+ function prepareFrames(){
+  if(window.coilFrames||!window.DecompressionStream||navigator.connection?.saveData)return;
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return;
+   observer.disconnect();loadFrames('low');
+  },{rootMargin:'360px 0px'});
+  observer.observe(root);
+ }
+ window.addEventListener('load',prepareFrames,{once:true});
+
  function syncAnimations(){
   syncChats();playLandscape();
-  const plate=root.querySelector('[data-study=tesla]');
-  const allow=(show(plate)&&!dialog.open)||(dialog.open&&!!dialog.querySelector('.coil-field')&&!document.hidden);
+  const allow=(show(plateView)&&!dialog.open)||(dialog.open&&!!dialog.querySelector('.coil-field')&&!document.hidden);
+  if(allow&&!armed)loadFrames('high');
   if(!!allow!==armed){armed=!!allow;tick()}
  }
  const observePanel=new IntersectionObserver(changes=>{
@@ -995,7 +1029,7 @@
    a+=`<defs><clipPath id="${clip}"><rect x="53" y="16" width="330" height="330" rx="2"/></clipPath></defs><g clip-path="url(#${clip})">`;
    if(stream){
     a+=rectangle(53,16,330,330,'var(--flow-paper)');
-    if(!activePaths&&window.coilFrames&&window.DecompressionStream)activePaths=traceLines(scalar('potential').data,tip);
+    if(!activePaths&&window.DecompressionStream)activePaths=traceLines(scalar('potential').data,tip);
     a+='<g class="flux-lines">'+streamlines(activePaths||D.coil.paths)+'</g>';
    }else{
     a+=`<image x="52.34" y="15.34" width="331.32" height="331.32" preserveAspectRatio="none" href="${scalar(mode).url}"/>`;
@@ -1386,5 +1420,17 @@
  });
  window.addEventListener('resize',showBusRow);
  document.addEventListener('site-language-change',()=>{render()});
- render();
+ // Start a direct visit to JSTARS with both images decoded. Never hold
+ // up navigation if the visitor selects a different study while they load.
+ if(location.hash==='#rt-jstars'){
+  const images=['jstars-methodology.webp','jstars-parts.png'].map(name=>document.querySelector('img[data-file="'+name+'"]'));
+  const selected=root.querySelector('#rt-jstars');
+  const start=()=>{
+   observer.disconnect();
+   if(!items.size)render();
+  };
+  const observer=new MutationObserver(()=>{if(selected.inert)start()});
+  observer.observe(selected,{attributes:true,attributeFilter:['inert']});
+  Promise.allSettled(images.map(img=>img.decode())).then(start);
+ }else render();
 })();
